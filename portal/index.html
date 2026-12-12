@@ -1,0 +1,3982 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Tecumseh Chess — Parent Portal</title>
+
+
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+  :root{
+    --bg:#202020; --surface:#202020; --surface2:#202020; --ink:#f1eeda; --muted:#c3cdb4; --line:#3d3d3d; --line2:#3d3d3d;
+    --green:#2f9e44; --green2:#66d98a; --deep2:#f3efdd; --sage:#66d98a; --sage-soft:#2f9e44;
+    --gold:#cdb276; --gold-dark:#cdb276; --gold-deep:#cdb276; --gold-bg:#3a3220; --radius:20px;
+    --shadow:0 10px 24px rgba(0,0,0,.35);
+  }
+  /* one fixed palette in both modes: the colours never change with the
+     phone's light/dark setting, so the page looks identical on every visit */
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#202020; --surface:#202020; --surface2:#202020; --ink:#f1eeda; --muted:#c3cdb4; --line:#3d3d3d; --line2:#3d3d3d; --green:#2f9e44; --green2:#66d98a; --deep2:#f3efdd; --sage:#66d98a; --sage-soft:#2f9e44; --gold:#cdb276; --gold-dark:#cdb276; --gold-deep:#cdb276; --gold-bg:#3a3220; --shadow:0 10px 24px rgba(0,0,0,.35); }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:"Nunito",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+  button{min-height:48px}
+  a{color:var(--green2)}
+  @media(prefers-color-scheme:dark){a{color:#66d98a}}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px calc(56px + max(env(safe-area-inset-bottom, 0px), 0px));position:relative}
+  /* top bar */
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 0 6px;gap:12px;flex-wrap:wrap;position:relative}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo-mark{width:46px;height:46px;border-radius:50%;border:2.5px solid var(--line2);object-fit:cover;background:#f8f3e6;flex-shrink:0;box-shadow:var(--shadow)}
+  .brand b{font-size:17px;letter-spacing:-.02em;display:block;line-height:1}
+  .brand span{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .pill{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--surface2);border:1px solid var(--line2);color:var(--green2);padding:8px 14px;border-radius:999px}
+  /* hero */
+  .hero{margin-top:14px;background:var(--green);color:#fff;border-radius:24px;padding:24px 22px 20px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-10px;top:0;width:150px;height:100%;opacity:.14;background:
+    conic-gradient(from 90deg at 50% 50%, #f8f3e4 90deg, transparent 0 180deg, #f8f3e4 0 270deg, transparent 0) 0 0/34px 34px}
+  .hero h1{font-family:"Fredoka","Nunito",sans-serif;font-weight:600;font-size:31px;line-height:1.1;margin:0 0 8px;position:relative;z-index:1}
+  .hero p{margin:0;color:#ffffff;font-size:15px;position:relative;z-index:1}
+  /* front page photo carousel from Instagram: swipe, arrows or dots */
+  .front-carousel{margin:14px 0 0;background:var(--surface);border:1.5px solid var(--line2);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+  .carousel-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .carousel-track::-webkit-scrollbar{display:none}
+  .carousel-slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;margin:0;min-width:0}
+  .carousel-slide img{width:100%;height:360px;object-fit:cover;object-position:center 26%;display:block}
+  .carousel-slide img.pos-mid{object-position:center 38%}
+  .carousel-slide img.pos-top{object-position:center 12%}
+  @media(max-width:560px){.carousel-slide img{height:300px}}
+  .carousel-slide figcaption{padding:12px 16px 4px;font-size:14px;color:var(--muted)}
+  .carousel-slide figcaption b{color:var(--ink);font-weight:700}
+  .carousel-bar{display:flex;justify-content:center;padding:10px 12px 2px}
+  .carousel-dots{display:flex;justify-content:center}
+  .dots-inner{display:flex;gap:2px;align-items:center;padding:2px 0}
+  .carousel-dot{width:24px;height:24px;min-height:24px;flex-shrink:0;border:none;background:transparent;padding:0;cursor:pointer;display:grid;place-items:center}
+  .carousel-dot::after{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--line);transition:all .25s ease}
+  .carousel-dot.on::after{background:var(--green);width:20px;border-radius:999px}
+  .carousel-foot{display:flex;align-items:center;justify-content:center;padding:2px 16px 14px;font-size:14px}
+  .carousel-foot a{font-weight:800;text-decoration:none;white-space:nowrap;color:var(--muted)}
+  .carousel-foot a:hover{text-decoration:underline}
+  /* section titles */
+  .step{display:flex;align-items:baseline;gap:10px;margin:30px 2px 12px}
+  .step .num{font-family:"Fredoka","Nunito",sans-serif;font-weight:600;font-size:22px;color:var(--gold-dark);line-height:1}
+  .step h2{font-family:"Fredoka","Nunito",sans-serif;font-weight:600;font-size:24px;margin:0;letter-spacing:-.01em;color:var(--green)}
+  .step p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+  /* cards + stack */
+  .stack{display:grid;gap:16px}
+  .card{background:var(--surface);border:1.5px solid var(--line2);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .card h3{margin:0 0 4px;font-size:18px;letter-spacing:-.02em}
+  .card .sub{margin:0 0 12px;font-size:14px;color:var(--muted)}
+  .card-label{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;font-weight:800}
+  /* finder */
+  .finder input{width:100%;min-height:58px;font-size:17px;font-family:inherit;font-weight:600;color:var(--ink);
+    padding:14px 16px;border-radius:14px;border:2px solid var(--line2);background:var(--surface2);outline:none}
+  .finder input:focus{border-color:var(--line2);background:var(--surface)}
+  .kid-list{display:none;gap:10px;margin-top:14px}
+  .search-hint{font-size:15px;color:var(--muted);background:var(--surface2);border:1px solid var(--line2);border-radius:12px;padding:14px 16px;margin-top:14px}
+  .preview-more{display:none;align-items:center;gap:10px;margin-top:12px;padding:2px 4px 0;color:var(--muted)}
+  .preview-more .dots{font-size:22px;letter-spacing:.18em;line-height:1;color:var(--muted);font-weight:800}
+  .preview-more span:last-child{font-size:14px;font-weight:600}
+  /* summary (top of student page) */
+  .sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .sum-item{background:var(--surface2);border:1px solid var(--line2);border-radius:14px;padding:14px}
+  .sum-item b{font-size:27px;display:block;line-height:1.1;letter-spacing:-.03em}
+  .sum-item b.small{font-size:19px;padding-top:5px}
+  .sum-item span{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .sum-wide{grid-column:1/-1}
+  .sum-wide p{margin:3px 0 0;font-size:17px;font-weight:700}
+  /* hero numbers: XP and streak up front */
+  .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
+  .hero-stat{background:var(--surface);border:1.5px solid var(--line2);color:#fff;border-radius:16px;padding:16px}
+  .hero-stat b{font-size:36px;display:block;line-height:1;letter-spacing:-.03em}
+  .hero-stat span{font-size:12px;font-weight:800;color:#cfe6d6;text-transform:uppercase;letter-spacing:.07em;display:block;margin-top:7px}
+  /* week streak text: original green (#0d6e2f, the same green used on
+     gold everywhere else on the page). No black outline, no colour
+     change, and no white glow behind the letters: the cream halo and
+     the card's inset glow are removed, leaving only the plain gold
+     card with the green text sitting directly on it. The number still
+     runs a touch larger and heavier. XP keeps its original colour. */
+  .hero-stat.gold{background:var(--gold);color:#0d6e2f;border:1px solid var(--gold-deep)}
+  .hero-stat.gold span{color:#0d6e2f;opacity:1}
+  .hero-stat.gold b{font-size:38px;font-weight:700}
+  .hero-stat.gold span{font-weight:800}
+  .xp-dropdown{margin:0 0 14px}
+  /* the XP calculation dropdown keeps the vibrant green outline */
+  .xp-dropdown .explain-btn{border-color:#1eab4f}
+  .xp-dropdown .explain-panel{border-color:#1eab4f}
+  .xp-dropdown .explain-btn{margin-top:0}
+  .xp-rows{display:grid;gap:10px;margin-top:12px}
+  .xp-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .xp-row .xp-what b{display:block;font-size:15px;line-height:1.25}
+  .xp-row .xp-what span{font-size:13.5px;color:var(--muted)}
+  .xp-row .xp-amt{font-size:16px;font-weight:800;white-space:nowrap;color:var(--green2)}
+  .xp-total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 2px 0;border-top:1px solid var(--line)}
+  .xp-total span{font-size:13px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .xp-total b{font-size:20px;letter-spacing:-.02em}
+  /* next goal progress */
+  .next-goal{background:var(--surface2);border:1px solid var(--line2);border-radius:14px;padding:14px;margin-bottom:12px;cursor:pointer}
+  .next-goal-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:9px}
+  .next-goal-head span{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);flex-shrink:0}
+  .next-goal-head b{font-size:15px;text-align:right}
+  /* personal bests */
+  .bests{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .best{background:var(--surface2);border:1px solid var(--line2);border-radius:14px;padding:13px 12px}
+  .best b{font-size:19px;display:block;line-height:1.2;letter-spacing:-.02em}
+  .best span{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;display:block;margin-top:5px}
+  @media(max-width:420px){.best b{font-size:16px}}
+  /* toggle tabs (leaderboard Rating / XP switch) */
+  .month-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .month-tab{flex:1 1 0;min-width:64px;min-height:44px;border-radius:12px;border:1.5px solid var(--line2);background:var(--surface2);color:var(--ink);font-family:inherit;font-weight:800;font-size:14px;cursor:pointer;padding:8px 4px}
+  .month-tab.on{background:var(--green);border-color:var(--green);color:#fff}
+  /* front page leaderboard: ranked by current rating or by XP, toggle at the top */
+  .lb-list{display:grid;gap:8px}
+  .lb-row{width:100%;display:flex;align-items:center;gap:12px;background:var(--surface2);border:1px solid var(--line2);border-radius:14px;padding:10px 14px;cursor:pointer;text-align:left;font-family:inherit;color:var(--ink)}
+  .lb-row .lb-rank{font-family:"Fredoka","Nunito",sans-serif;font-weight:600;font-size:18px;color:var(--muted);width:26px;text-align:center;flex-shrink:0}
+  .lb-row.top .lb-rank{color:var(--gold)}
+  .lb-row .avatar{width:40px;height:40px;font-size:15px}
+  .lb-row .lb-who{min-width:0}
+  .lb-row .lb-who b{display:block;font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lb-row .lb-who span{font-size:13px;color:var(--muted)}
+  .lb-row .lb-val{margin-left:auto;font-family:"Fredoka","Nunito",sans-serif;font-weight:600;font-size:19px;letter-spacing:-.01em;white-space:nowrap;flex-shrink:0}
+  .lb-row .lb-val small{display:block;font-family:"Nunito",sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-align:right}
+  .lb-note{font-size:13.5px;color:var(--muted);margin:12px 0 0}
+  /* collapsed leaderboard: an ellipsis row under the top 5, then the show-all button */
+  .lb-more{display:none;justify-content:center;padding:4px 0 0}
+  .lb-more.on{display:flex}
+  .lb-more .dots{font-size:22px;letter-spacing:.18em;line-height:1;color:var(--muted);font-weight:800}
+  .lb-show-btn{width:100%;margin-top:12px;min-height:48px;border-radius:999px;border:1.5px solid var(--line2);background:var(--surface2);color:var(--green2);font-family:"Fredoka","Nunito",sans-serif;font-size:15px;font-weight:600;cursor:pointer}
+  .lb-show-btn:hover{border-color:var(--green)}
+  /* monthly badge at the top of Achievements */
+  .month-badge{display:flex;gap:14px;align-items:center;background:var(--gold);border:1px solid var(--gold-deep);border-radius:16px;padding:14px 16px;margin-bottom:4px}
+  .month-badge .mb-ico{font-size:30px;line-height:1;color:#0d6e2f;flex-shrink:0}
+  .month-badge b{display:block;font-size:16px;line-height:1.3;color:#0d6e2f;font-family:"Fredoka","Nunito",sans-serif;font-weight:600}
+  .month-badge span{font-size:13.5px;color:#54451f}
+  .kid-btn{width:100%;min-height:70px;display:flex;align-items:center;gap:14px;background:var(--surface);border:2px solid var(--line2);
+    border-radius:20px;padding:12px 14px;cursor:pointer;text-align:left;font-family:inherit;color:var(--ink)}
+  .kid-btn.active{border-color:var(--line2);box-shadow:var(--shadow)}
+  .kid-btn .go{margin-left:auto;font-size:22px;color:var(--muted);flex-shrink:0}
+  .kid-btn.active .go{color:var(--green2)}
+  .avatar{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex-shrink:0;font-size:19px}
+  .kid-btn b{display:block;font-size:17px;line-height:1.15}
+  .kid-btn span{font-size:14px;color:var(--muted)}
+  .no-match{display:none;font-size:15px;color:var(--muted);background:var(--surface2);border:1px solid var(--line2);border-radius:12px;padding:14px 16px;margin-top:14px}
+  /* student profile header: no green box. The header sits directly on the
+     normal black card, and the avatar circle beside the student's name
+     carries that student's own colour from the COLORS range (set inline
+     by showKid), the same colour as their search and leaderboard rows.
+     The rest of the page uses the rich green (#2f9e44, var(--green)) */
+  .kid-head .avatar{background:#2f9e44;color:#fff}
+  /* kid header */
+  .kid-head{display:flex;align-items:center;gap:14px}
+  .kid-head .avatar{width:58px;height:58px;font-size:22px}
+  /* profile photo: a small portrait inside the header card, sitting
+     beside the student's name and level as part of the header itself,
+     not a separate banner above the page. The photos are 240px
+     squares, so the portrait is shown at 118px (104px on phones),
+     well under the source size and never upscaled, which keeps it
+     sharp. It is only unhidden while that student's profile is open,
+     and its file is only requested while the profile is on screen
+     (see watchProfile in the script). Students with no matched photo
+     get no portrait, and the header takes the full card width. */
+  .kid-top{display:flex;gap:16px;align-items:flex-start}
+  .kid-top-main{flex:1;min-width:0}
+  .profile-intro{margin:2px 0 0;width:118px;flex-shrink:0}
+  .profile-intro[hidden]{display:none}
+  .profile-intro img{width:118px;height:118px;object-fit:cover;object-position:center;display:block;border-radius:16px;border:1.5px solid var(--line2);background:var(--surface2)}
+  @media(max-width:560px){.kid-top{flex-direction:column;gap:12px}.profile-intro{width:104px}.profile-intro img{width:104px;height:104px}}
+  .kid-head b{font-size:21px;display:block;line-height:1.15;letter-spacing:-.02em}
+  .kid-head span{font-size:14px;color:var(--muted)}
+  .kid-head .name-line{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+  .kid-head .name-line b{display:inline-block}
+  .kid-head .current-rating{font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+  .kid-head .last-updated{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px}
+  .rating-dropdown{margin-top:12px}
+  .rating-dropdown .explain-btn{margin-top:0}
+  /* chess piece characters, from the final Tecumseh Chess Piece
+     Characters workshop portraits (each piece with its own defined
+     face: King and Bishop plain upside-down U arc eyes, Queen
+     laughing, Rook squeezed happy, Knight eyes only through his
+     visor, Pawn pointed happy). Two treatments:
+     Face close-ups: the small round picture beside a card
+     heading inside a profile is a tight crop of that piece's face
+     only (assets/face-*.webp), so the face reads clearly at 36px
+     where the full portrait shrank into a blur. The chips cycle
+     through the six pieces in order (King, Queen, Rook, Bishop,
+     Knight, Pawn) and only then repeat, so the same face never
+     shows twice in a row.
+     Whole pieces inline with the big titles: transparent cut-outs
+     of the six whole pieces (assets/piece-*.webp), each used once
+     across the whole page, sitting in normal flow on the same line
+     as a big title or heading, the way the King sits on the page
+     header line: the Queen beside Find my kid, the Rook beside
+     Leaderboard, the Bishop beside the student's name in the
+     profile header, the Knight beside the Next lesson label and
+     the Pawn beside Notes from your coach near the foot of the
+     profile. None of them is ever absolutely positioned, so a
+     piece can only push its own title line taller and can never
+     lie over the text below it. Heights are in em where the piece
+     sits in a heading, so each piece scales with the title beside
+     it and stays about the height of the title text. */
+  .piece-inline{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:#f3efdd;vertical-align:-11px;margin-right:9px}
+  .piece-king{height:46px;width:auto;flex-shrink:0;pointer-events:none}
+  .piece-title{display:inline-block;height:1.5em;width:auto;vertical-align:-0.42em;margin-left:10px;pointer-events:none}
+  .piece-name{height:30px;width:auto;flex-shrink:0;align-self:center;pointer-events:none}
+  .piece-label{display:inline-block;height:24px;width:auto;vertical-align:-7px;margin-left:7px;pointer-events:none}
+  .level-chip{margin-left:auto;flex-shrink:0;background:var(--gold);border:1px solid var(--gold-deep);color:#0d6e2f;
+    font-family:"Fredoka","Nunito",sans-serif;font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:999px;text-align:center}
+  /* all levels at a glance, under the student header */
+  .levels-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .lvl{text-align:center;background:var(--surface2);border:1px solid var(--line2);border-radius:10px;padding:8px 2px 7px;min-width:0}
+  .lvl .piece{display:block;font-size:20px;line-height:1.1;color:var(--muted)}
+  .lvl b{display:block;font-size:11.5px;line-height:1.2;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lvl span{display:block;font-size:10.5px;color:var(--muted);font-weight:700;white-space:nowrap}
+  .lvl.here{background:var(--gold);border-color:var(--gold-deep)}
+  .lvl.here .piece{color:#0d6e2f}
+  .lvl.here b{color:#0d6e2f}
+  .lvl.here span{color:#5c4a1e}
+  @media(max-width:560px){.levels-strip{grid-template-columns:repeat(4,1fr)}.lvl b{font-size:11px}.lvl span{font-size:10px}}
+  /* next lesson */
+  .next{display:flex;gap:16px;align-items:flex-start}
+  .datebox{background:var(--surface);border:1.5px solid var(--line2);color:#fff;border-radius:14px;text-align:center;padding:10px 12px;min-width:70px;flex-shrink:0}
+  .datebox b{font-size:25px;display:block;line-height:1;font-family:"Fredoka","Nunito",sans-serif;font-weight:600}
+  .datebox span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+  .meta{font-size:14px;color:var(--muted)}
+  .focus{margin-top:12px;background:var(--surface2);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;font-size:15px}
+  /* stats */
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(min-width:560px){.stats{grid-template-columns:repeat(4,1fr)}}
+  .stat{background:var(--surface2);border:1px solid var(--line2);border-radius:14px;padding:14px}
+  .stat b{font-size:26px;display:block;line-height:1.1;letter-spacing:-.03em}
+  .stat span{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  /* charts */
+  svg.chart{width:100%;height:auto;display:block}
+  .svg-muted{fill:var(--muted)}
+  .svg-ink{fill:var(--ink)}
+  .legend{display:grid;gap:8px;font-size:15px}
+  .legend-row{display:flex;align-items:center;gap:10px}
+  .swatch{width:16px;height:16px;border-radius:5px;flex-shrink:0}
+  .legend-row b{margin-left:auto;font-size:15px}
+  .legend-row span{color:var(--muted);font-size:14px}
+  .donut-flex{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  .donut-flex svg{width:170px;max-width:60vw;height:auto;flex-shrink:0;margin:0 auto}
+  .donut-flex .legend{flex:1;min-width:180px}
+  /* skills */
+  .skill{padding:13px 0;border-bottom:1px solid var(--line)}
+  .skill:first-child{padding-top:2px}
+  .skill:last-child{border-bottom:none;padding-bottom:2px}
+  .skill-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .skill-head b{font-size:16px;line-height:1.25}
+  .skill-now{font-size:16px;font-weight:800;flex-shrink:0}
+  .skill .bar{margin-top:8px}
+  .skill-change{font-size:13px;font-weight:700;color:var(--muted);margin:7px 0 0}
+  .skill-change b{color:var(--green2);font-weight:800}
+  @media(prefers-color-scheme:dark){.skill-change b{color:#66d98a}}
+  .bar{height:10px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--green);border-radius:999px}
+  .bar.gold i{background:var(--gold)}
+  /* lessons */
+  .lesson{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+  .lesson:last-child{border-bottom:none;padding-bottom:2px}
+  .dot{width:40px;height:40px;border-radius:50%;background:var(--surface2);border:1px solid var(--line2);display:grid;place-items:center;font-size:19px;flex-shrink:0}
+  .lesson b{font-size:15px}
+  .lesson p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+  .tag{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--surface2);border:1px solid var(--line2);color:var(--green2);white-space:nowrap}
+  @media(prefers-color-scheme:dark){.tag{color:#66d98a}}
+  @media(max-width:420px){.lesson{flex-wrap:wrap}.tag{margin-left:54px}}
+  /* notes */
+  .note-latest{background:var(--surface2);border:1px solid var(--line2);border-radius:16px;padding:16px}
+  .note-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .coach-av{width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;flex-shrink:0}
+  .note-head b{font-size:15px;display:block;line-height:1.2}
+  .note-head span{font-size:13px;color:var(--muted)}
+  .note-latest p{margin:0;font-size:16px}
+  .note-old{padding:14px 0;border-bottom:1px solid var(--line)}
+  .note-old:last-child{border-bottom:none;padding-bottom:0}
+  .note-old .when{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:4px}
+  .note-old p{margin:0;font-size:15px}
+  /* badges */
+  .badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px}
+  .badge{text-align:center;background:var(--surface2);border:1.5px solid var(--line2);border-radius:16px;padding:16px 8px 12px}
+  .badge .ico{font-size:27px;line-height:1}
+  .badge b{display:block;font-size:13px;margin-top:7px;line-height:1.25}
+  .badge span{font-size:12px;color:var(--muted)}
+  .badge.locked{opacity:.75;background:transparent;border:1.5px dashed var(--line2)}
+  .badge.earned{background:var(--surface2);border-color:var(--line2)}
+  .badge .ico.num{font-size:21px;font-weight:800;letter-spacing:-.02em;color:var(--green2)}
+  @media(prefers-color-scheme:dark){.badge .ico.num{color:#66d98a}}
+  .badge .earned-txt{color:var(--green2);font-weight:700}
+  @media(prefers-color-scheme:dark){.badge .earned-txt{color:#66d98a}}
+  .badge .estar{color:var(--gold-deep)}
+  .ach-group{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:20px 0 10px}
+  .ach-group:first-child{margin-top:0}
+  /* dated history + explainers */
+  .date-line{font-size:13px;color:var(--muted);font-weight:700;margin:0 0 12px}
+  .date-line b{color:var(--ink)}
+  .explain-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface2);border:1px solid var(--green);color:var(--green2);border-radius:999px;padding:12px 18px;font-family:"Fredoka","Nunito",sans-serif;font-size:15px;font-weight:600;cursor:pointer;text-align:left;margin-top:14px}
+  .explain-btn .chev{font-size:20px;line-height:1;color:var(--muted);flex-shrink:0}
+  .explain-btn[aria-expanded="true"] .chev{transform:rotate(90deg)}
+  .explain-panel{display:none;margin-top:10px;background:var(--surface2);border:1px solid var(--green);border-radius:16px;padding:16px;font-size:15px}
+  .explain-panel.open{display:block}
+  .explain-panel h4{margin:0 0 6px;font-size:15px}
+  .explain-panel p{margin:0 0 10px}
+  .explain-panel p:last-child{margin-bottom:0}
+  .explain-panel ul{margin:6px 0 10px;padding-left:20px}
+  .explain-panel li{margin-bottom:5px}
+  .explain-panel .example{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px;font-size:14px}
+  /* the two calculation dropdowns (current rating and XP) are reference
+     details, not a main focus: smaller, slimmer buttons and panels so
+     they sit in the background until someone goes looking for them,
+     but they keep their vibrant green (#1eab4f) text and borders */
+  .rating-dropdown .explain-btn,.xp-dropdown .explain-btn{min-height:38px;padding:7px 14px;font-size:13px;color:#1eab4f;border-color:#1eab4f}
+  .rating-dropdown .explain-btn .chev,.xp-dropdown .explain-btn .chev{font-size:15px}
+  .rating-dropdown .explain-panel,.xp-dropdown .explain-panel{font-size:13.5px;padding:13px 14px;border-color:#1eab4f}
+  /* the XP panel stays compact: a short description line, then the math
+     rows and the total, all in small type so it takes little space */
+  .xp-dropdown .explain-panel{padding:11px 12px}
+  .xp-dropdown .xp-desc{margin:0 0 9px;font-size:12.5px;line-height:1.45;color:var(--muted)}
+  .xp-dropdown .xp-rows{gap:6px}
+  .xp-dropdown .xp-row{padding:7px 10px;border-radius:10px}
+  .xp-dropdown .xp-row .xp-what b{font-size:13px}
+  .xp-dropdown .xp-row .xp-what span{font-size:12px}
+  .xp-dropdown .xp-row .xp-amt{font-size:13.5px}
+  .xp-dropdown .xp-total{margin-top:8px;padding-top:8px}
+  .xp-dropdown .xp-total b{font-size:16px}
+  .trait-block{padding:11px 0;border-bottom:1px solid var(--line)}
+  .trait-block:first-child{padding-top:2px}
+  .trait-block:last-child{border-bottom:none;padding-bottom:2px}
+  .trait-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .trait-head b{font-size:16px}
+  .trait-history{display:grid;grid-template-columns:repeat(4,1fr);margin-top:10px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:9px 0}
+  .trait-history .cell{text-align:center;padding:0 4px;min-width:0}
+  .trait-history .cell + .cell{border-left:1px solid var(--line)}
+  .trait-history .d{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .trait-history .v{display:block;font-size:15px;font-weight:700;margin-top:1px}
+  .trait-history .cell.latest .v{color:var(--green2);font-weight:800}
+  @media(prefers-color-scheme:dark){.trait-history .cell.latest .v{color:#66d98a}}
+  /* journey map: compact vertical path, all 11 stages in one phone frame */
+  .journey-card{padding:16px 18px}
+  .journey-card .sub{margin-bottom:6px}
+  .journey-card .date-line{margin-bottom:8px}
+  .journey{position:relative;margin-top:0}
+  .journey::before{content:"";position:absolute;left:14px;top:10px;bottom:10px;width:2px;background:var(--line)}
+  .j-stage{position:relative;display:flex;gap:10px;align-items:center;padding:4px 0}
+  .j-stage:first-child{padding-top:1px}
+  .j-stage:last-child{padding-bottom:1px}
+  .j-dot{width:30px;height:30px;border-radius:50%;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;font-size:15px;flex-shrink:0;position:relative;z-index:1;color:var(--muted)}
+  .j-stage.done .j-dot{background:var(--surface2);border-color:var(--line);color:var(--green2)}
+  .j-stage.now .j-dot{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 0 0 3px var(--surface2)}
+  .j-stage.now{background:var(--surface2);border:1px solid var(--line2);border-radius:10px;margin:2px -8px;padding:6px 8px}
+  .j-stage.later{opacity:.62}
+  .j-body{flex:1;min-width:0}
+  .j-head{display:flex;align-items:center;gap:7px;flex-wrap:nowrap}
+  .j-head b{font-size:14.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .j-when{font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--gold-dark);white-space:nowrap}
+  .j-body p{margin:2px 0 1px;font-size:13px;line-height:1.4;color:var(--muted)}
+  .j-status{margin-left:auto;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:var(--surface2);color:var(--muted);white-space:nowrap;flex-shrink:0}
+  .j-stage.now .j-status{background:var(--surface)}
+  .j-status.done{background:var(--gold-bg);color:var(--gold-dark);border:1px solid var(--gold-deep)}
+  .j-status.now{background:var(--gold-bg);color:var(--gold-dark);border:1px solid var(--gold-deep)}
+  @media(prefers-color-scheme:dark){.j-status.now{border-color:var(--gold-deep)}}
+  /* theme character, from the logo: Fredoka names and numbers, a sage
+     checkerboard divider, and pieces that lean a few degrees */
+  .card h3,.kid-head b,.brand b,.kid-btn b,.stat b,.sum-item b,.hero-stat b{font-family:"Fredoka","Nunito",sans-serif}
+  .checker{height:22px;margin-top:14px;border-radius:8px;border:1px solid var(--line);
+    background:conic-gradient(var(--sage-soft) 25%, var(--surface2) 0 50%, var(--sage-soft) 0 75%, var(--surface2) 0);background-size:22px 22px}
+  .levels-strip .lvl:nth-child(odd) .piece{transform:rotate(-5deg)}
+  .levels-strip .lvl:nth-child(even) .piece{transform:rotate(4deg)}
+  .lesson .dot{transform:rotate(-4deg)}
+  .j-dot{transform:rotate(-4deg)}
+  .badge .ico{display:inline-block;transform:rotate(-4deg)}
+  .month-badge .mb-ico{transform:rotate(-6deg)}
+  .next-goal-head svg{color:var(--sage);vertical-align:-5px;margin-right:3px}
+  .win-spark{color:var(--gold-deep)}
+  @media(prefers-color-scheme:dark){
+    .step h2{color:#f3efdd}
+    .explain-btn,.pill{color:#66d98a}
+  }
+  /* the page background and every data box are the same soft black in
+     both modes, separated by quiet dark outlines, so all text
+     uses light colours; gold reward elements keep their dark text */
+  .brand b{color:#f3efdd}
+  .brand span{color:#66d98a}
+  .step h2{color:#f3efdd}
+  .step .num{color:#cdb276}
+  .step p{color:#c3cdb4}
+  @media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto !important; transition:none !important} }
+</style>
+  <style data-hatch-cvm-bundle></style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand"><img class="logo-mark" data-hatch-src="assets/logo-ig.jpg" alt="Tecumseh Chess Lessons logo: a round cream badge with green and gold chess pieces and gold stars" /><div><b>Tecumseh Chess</b><span>Parent Portal</span></div></div>
+    <img class="piece-king" data-hatch-src="assets/piece-king.webp" alt="" aria-hidden="true" />
+  </header>
+
+  <section class="hero">
+    <h1>Find your child. See how they are growing.</h1>
+    <p>Type your child's name below to open their page: puzzle and game ratings, what they are working on, their progress graphs, and notes from Coach Hasan. No app to download, no password.</p>
+  </section>
+  <div class="checker" aria-hidden="true"></div>
+
+
+  <div class="front-carousel" aria-roledescription="carousel" aria-label="Photos from Tecumseh Chess on Instagram">
+    <div class="carousel-track" id="carousel-track" tabindex="0" aria-label="Swipe or tap a dot to see more photos">
+
+    </div>
+    <div class="carousel-bar">
+      <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Choose photo"><div class="dots-inner" id="dots-inner"></div></div>
+    </div>
+    <div class="carousel-foot"><a href="https://www.instagram.com/tecumsehchess/" target="_blank" rel="noopener">@tecumsehchess on Instagram &#8599;</a></div>
+  </div>
+
+  <!-- STEP 1: FIND MY KID (sits above the leaderboard) -->
+  <div class="step"><div><h2>Find my kid<img class="piece-title" data-hatch-src="assets/piece-queen.webp" alt="" aria-hidden="true" /></h2><p>Start typing your child's name. Matching names appear below, tap one to open their page.</p></div></div>
+  <section class="card finder">
+    <label class="card-label" for="kid-search" style="display:block">Search by name</label>
+    <input id="kid-search" type="search" inputmode="search" autocomplete="off" placeholder="Type your child's name…" oninput="filterKids(this.value)" />
+    <div class="search-hint" id="search-hint" style="display:none">Start typing above and your child's name will appear here.</div>
+    <div class="kid-list" id="kid-list"></div>
+    <div class="preview-more" id="preview-more"><span class="dots" aria-hidden="true">•••</span><span id="preview-more-text">and more students below — start typing to find yours</span></div>
+    <div class="no-match" id="no-match">No child matches that name. Check the spelling and try again.</div>
+  </section>
+
+
+  <!-- LEADERBOARD: top 5 students by current rating or by XP, with a show-all button for the rest -->
+  <div class="step"><div><h2>Leaderboard<img class="piece-title" data-hatch-src="assets/piece-rook.webp" alt="" aria-hidden="true" /></h2><p>The top 5 students at the studio right now. Switch between current rating and XP, or tap Show all to see everyone.</p></div></div>
+  <section class="card lb-card" aria-label="Student leaderboard">
+    <div class="month-tabs" role="tablist" aria-label="Leaderboard ranking">
+      <button class="month-tab on" id="lb-tab-rating" type="button" role="tab" aria-selected="true" onclick="setLeaderboard('rating')">Rating</button>
+      <button class="month-tab" id="lb-tab-xp" type="button" role="tab" aria-selected="false" onclick="setLeaderboard('xp')">XP</button>
+    </div>
+    <div class="lb-list" id="lb-list"></div>
+    <div class="lb-more" id="lb-more" aria-hidden="true"><span class="dots">•••</span></div>
+    <button class="lb-show-btn" id="lb-show-btn" type="button" aria-expanded="false" onclick="toggleLeaderboard()">Show all students</button>
+    <p class="lb-note" id="lb-note"></p>
+  </section>
+
+
+  <div id="profile" style="display:none"></div>
+  <!-- The full student profile (every card, graph and explainer) lives in this
+       template: the browser does not build it or load its piece portraits until
+       the first student is opened, so the front page opens light. -->
+  <template id="profile-tpl">
+    <!-- kid header + at a glance -->
+    <div class="step"><div><h2 id="profile-title">Progress</h2><p>In order: overview, progress graphs, character traits, the two-year journey, recent lessons, next lesson, then coach notes.</p></div></div>
+    <div class="stack">
+      <article class="card profile-head-card">
+        <!-- the student's photo sits small beside the header, inside this
+             card. Starts hidden with no src: showKid sets its alt text,
+             and watchProfile only unhides it and requests the file while
+             the profile is on screen. Students with no matched photo
+             never show it, and the header takes the full width. -->
+        <div class="kid-top">
+          <figure class="profile-intro" id="profile-intro" hidden><img id="intro-photo" alt="" /></figure>
+          <div class="kid-top-main">
+        <div class="kid-head">
+          <span class="avatar" id="head-avatar" style="background:#2f9e44;color:#fff">M</span>
+          <div><div class="name-line"><b id="head-name">McLean</b><img class="piece-name" data-hatch-src="assets/piece-bishop.webp" alt="" aria-hidden="true" /><span class="current-rating" id="head-rating">Current rating: 1,243</span></div><span class="last-updated" id="head-updated">Last updated Dec 9</span></div>
+          <div class="level-chip" id="head-level">Knight level</div>
+        </div>
+        <div class="rating-dropdown">
+          <button class="explain-btn" type="button" aria-expanded="false" aria-controls="explain-rating" onclick="toggleExplain('explain-rating', this)"><span>How is current rating calculated?</span><span class="chev" aria-hidden="true">›</span></button>
+          <div class="explain-panel" id="explain-rating">
+            <h4 id="rating-panel-title">How current rating is worked out</h4>
+            <p>Current rating is the average of two best scores: the highest puzzle rating and the highest game rating, added together and divided by 2.</p>
+            <div class="example" id="head-rating-calc">(highest puzzle rating + highest game rating) ÷ 2</div>
+          </div>
+        </div>
+          </div>
+        </div>
+        <div class="levels-strip" id="levels-strip" role="img" aria-label="All seven levels by rating: Pawn 0 to 200, Pawn+ 200 to 400, Knight 400 to 600, Bishop 600 to 800, Rook 800 to 1,000, King 1,000 to 1,200, Queen 1,200 and up"></div>
+      </article>
+    </div>
+
+
+    <div class="stack">
+      <article class="card">
+        <h2 class="card-label"><img class="piece-inline" data-hatch-src="assets/face-king.webp" alt="" />Overview</h2>
+        <div class="hero-stats">
+          <div class="hero-stat"><b id="sum-xp">–</b><span id="sum-xp-sub">XP points</span></div>
+          <div class="hero-stat gold"><b id="sum-streak">–</b><span>Week streak</span></div>
+        </div>
+        <div class="xp-dropdown">
+          <button class="explain-btn" type="button" aria-expanded="false" aria-controls="explain-xp" onclick="toggleExplain('explain-xp', this)"><span>How is XP calculated?</span><span class="chev" aria-hidden="true">›</span></button>
+          <div class="explain-panel" id="explain-xp">
+            <p class="xp-desc">XP is one score for everything: puzzles, games and lessons all add to it. Every 500 XP is one level, counting up with no top level.</p>
+            <div class="xp-rows" style="margin-top:0">
+              <div class="xp-row"><div class="xp-what"><b>Puzzles solved</b><span id="xp-puzzles-calc">– × 10 XP</span></div><span class="xp-amt" id="xp-puzzles-total">– XP</span></div>
+              <div class="xp-row"><div class="xp-what"><b>Games played</b><span id="xp-games-calc">– × 25 XP</span></div><span class="xp-amt" id="xp-games-total">– XP</span></div>
+              <div class="xp-row"><div class="xp-what"><b>Lessons attended</b><span id="xp-lessons-calc">– × 50 XP</span></div><span class="xp-amt" id="xp-lessons-total">– XP</span></div>
+            </div>
+            <div class="xp-total"><span>Total XP</span><b id="xp-grand-total">– XP</b></div>
+          </div>
+        </div>
+        <div class="next-goal" id="next-goal" role="button" tabindex="0" onclick="goToGoal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goToGoal();}">
+          <div class="next-goal-head"><span><svg width="30" height="23" viewBox="0 0 52 40" fill="none" aria-hidden="true"><path d="M6 6 C 22 30, 34 32, 44 22" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M36 20 L 45 21 L 42 30" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Next goal</span><b id="next-goal-text">–</b></div>
+          <div class="bar"><i id="next-goal-fill" style="width:0%"></i></div>
+        </div>
+        <div class="sum-grid">
+          <div class="sum-item"><b id="sum-puzzle">–</b><span>Puzzle rating</span></div>
+          <div class="sum-item"><b id="sum-game">–</b><span>Game rating</span></div>
+          <div class="sum-item sum-wide"><span>Currently working on</span><p id="sum-working"></p></div>
+          <div class="sum-item"><b class="small" id="sum-started">–</b><span>First lesson</span></div>
+          <div class="sum-item"><b id="sum-classes">–</b><span>Total lessons attended</span></div>
+          <div class="sum-item"><b id="sum-puzzles-total">–</b><span>Puzzles solved</span></div>
+          <div class="sum-item"><b id="sum-games-total">–</b><span>Games played</span></div>
+        </div>
+      </article>
+
+      <!-- GRAPHS (in order: rating, puzzles, puzzle rating, games, practice, skills, then term stats; the rating chart is a line because it goes up and down, every cumulative chart after it is a bar graph) -->
+      <article class="card">
+        <h3><img class="piece-inline" data-hatch-src="assets/face-queen.webp" alt="" />Game rating</h3>
+        <div id="chart-rating"></div>
+      </article>
+
+      <article class="card">
+        <h3>Number of puzzles solved each month</h3>
+        <p class="sub">The number of puzzles solved in lessons each month, added up as the months go by. Each bar is the running total of everything solved up to the date shown, so it keeps climbing.</p>
+        <p class="date-line">Counted to: <b>Sep 30</b> • <b>Oct 31</b> • <b>Nov 30</b> • <b>Dec 9</b></p>
+        <div id="chart-puzzles"></div>
+      </article>
+
+      <article class="card">
+        <h3>Highest puzzle solved</h3>
+        <p class="sub">The highest puzzle solved so far, checked at the end of each month. It only ever climbs: once a harder puzzle is solved, that best stays. This is the puzzle score that feeds into the current rating at the top of the page.</p>
+        <p class="date-line">Checked: <b>Sep 30</b> • <b>Oct 31</b> • <b>Nov 30</b> • <b>Dec 9</b></p>
+        <div id="chart-puzzle-rating"></div>
+      </article>
+
+      <article class="card">
+        <h3><img class="piece-inline" data-hatch-src="assets/face-rook.webp" alt="" />Games played in total</h3>
+        <p class="sub">Games played in lessons and practice games, added up month by month. Each bar is the running total of everything played up to the date shown, so it keeps climbing.</p>
+        <p class="date-line">Counted to: <b>Sep 30</b> • <b>Oct 31</b> • <b>Nov 30</b> • <b>Dec 9</b></p>
+        <div id="chart-games"></div>
+      </article>
+
+      <article class="card">
+        <h3>Practice minutes accumulated</h3>
+        <p class="sub">Time spent on chess in lessons, added up week by week. Each bar is the running total up to the week ending on the date shown, so it keeps climbing as practice builds.</p>
+        <p class="date-line">Weeks ending: <b>Nov 18</b> • <b>Nov 25</b> • <b>Dec 2</b> • <b>Dec 9</b></p>
+        <div id="chart-practice"></div>
+      </article>
+
+      <article class="card">
+        <h3><img class="piece-inline" data-hatch-src="assets/face-bishop.webp" alt="" />Character traits</h3>
+        <p class="sub">How Coach Hasan sees them growing as a player and a person, scored out of 10 in lessons. Checked four times a term, so you can see each trait improving over time.</p>
+        <p class="date-line">Checked: <b>Sep 16</b> • <b>Oct 14</b> • <b>Nov 11</b> • <b>Dec 9</b> &nbsp;·&nbsp; Latest check: Dec 9</p>
+        <div id="traits"></div>
+        <button class="explain-btn" type="button" aria-expanded="false" aria-controls="explain-traits" onclick="toggleExplain('explain-traits', this)"><span>What do these traits mean? How are they measured?</span><span class="chev" aria-hidden="true">›</span></button>
+        <div class="explain-panel" id="explain-traits">
+          <h4>How Coach Hasan scores traits</h4>
+          <p>There is no test. After each check date, Coach Hasan scores what he actually watched in lessons and games that month, out of 10. The same things are watched every time, so the dates can be compared.</p>
+          <ul>
+            <li><b>Planning:</b> Does your child think of a plan before moving, or just react to the last move?</li>
+            <li><b>Patience:</b> Do they slow down in a hard position and check before moving, or rush?</li>
+            <li><b>Creativity:</b> Do they try new ideas and different moves, or always play the same way?</li>
+            <li><b>Resilience:</b> What happens after a mistake or a loss? See the example below.</li>
+            <li><b>Intuition:</b> Do they sense a move is dangerous or promising before they can explain why, then check it? Coach Hasan watches whether their first instinct is getting more accurate, for example feeling a piece is unsafe or spotting a strong move quickly in a new position.</li>
+          </ul>
+          <h4>Example: how is Resilience measured?</h4>
+          <p>Resilience is <b>not</b> about winning. It is scored from three moments Coach Hasan watches for:</p>
+          <ul>
+            <li>After losing a big piece (like a queen), do they keep playing and look for a way back, or give up on the game?</li>
+            <li>After losing a game, do they want to look at what went wrong and play again, or want to stop?</li>
+            <li>In a hard puzzle, do they keep trying different ideas, or quit after the first wrong try?</li>
+          </ul>
+          <div class="example" id="resilience-example"><b>What it looks like:</b> In September, a lost queen often ended the game. By Dec 9, the same student kept playing after a mistake, found a counter-attack, and asked to review the game after. That change is why the Resilience score goes up, even if the game was still lost.</div>
+          <p style="margin-top:10px">A score going up means the habit is showing up more often. A flat or dipping month is normal, especially when the work gets harder.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Skills breakdown</h3>
+        <p class="sub">Rated by Coach Hasan after lessons, not by a test. This is where lessons focus next.</p>
+        <p class="date-line">Latest check: <b>Dec 9</b> &nbsp;·&nbsp; Compared with Sep 16</p>
+        <div id="skills"></div>
+      </article>
+
+      <article class="card">
+        <h3><img class="piece-inline" data-hatch-src="assets/face-knight.webp" alt="" />Personal bests</h3>
+        <p class="sub">Their best moments in lessons and games so far. Records are there to be broken.</p>
+        <div class="bests">
+          <div class="best"><b id="best-streak">–</b><span>Best puzzle streak</span></div>
+          <div class="best"><b id="best-mate">–</b><span>Fastest checkmate</span></div>
+          <div class="best"><b id="best-win">–</b><span>Biggest win</span></div>
+        </div>
+      </article>
+    </div>
+
+
+    <div class="stack">
+      <article class="card journey-card">
+        <h3><img class="piece-inline" data-hatch-src="assets/face-pawn.webp" alt="" />The two-year journey</h3>
+        <p class="sub">The whole path on one screen, from first moves to 1000 Elo in about two years of weekly lessons. The % beside each stage shows how much of the journey is complete once that stage is finished.</p>
+        <p class="date-line" id="journey-where"></p>
+        <div class="bar" style="margin:0 0 10px" role="img" aria-label="Journey completion progress bar"><i id="journey-bar-fill" style="width:0%"></i></div>
+        <div class="journey" id="journey"></div>
+      </article>
+
+      <article class="card">
+        <h2 class="card-label"><img class="piece-inline" data-hatch-src="assets/face-king.webp" alt="" />Recent lessons</h2>
+        <div id="lessons"></div>
+      </article>
+
+      <article class="card next-lesson-card">
+        <h2 class="card-label">Next lesson<img class="piece-label" data-hatch-src="assets/piece-knight.webp" alt="" aria-hidden="true" /></h2>
+        <div class="next">
+          <div class="datebox"><span id="next-month">Dec</span><b id="next-day">9</b><span id="next-dow">Tue</span></div>
+          <div>
+            <h3 id="next-title">Tuesday, 4:30 to 5:30 PM</h3>
+            <p class="meta" id="next-meta" style="margin:2px 0 0"></p>
+            <div class="focus" id="next-focus"></div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+
+    <!-- STEP 3: NOTES -->
+    <div class="step"><div><h2>Notes from your coach<img class="piece-title" data-hatch-src="assets/piece-pawn.webp" alt="" aria-hidden="true" /></h2><p>What Coach Hasan saw, in his words.</p></div></div>
+    <div class="stack">
+      <article class="card">
+        <h2 class="card-label">Latest note</h2>
+        <div class="note-latest">
+          <div class="note-head"><div class="coach-av">H</div><div><b>Coach Hasan</b><span id="note-date"></span></div></div>
+          <p id="note-text"></p>
+        </div>
+        <div id="notes-old"></div>
+      </article>
+
+      <article class="card" id="achievements-card">
+        <h2 class="card-label"><img class="piece-inline" data-hatch-src="assets/face-queen.webp" alt="" />Achievements</h2>
+        <p class="sub">Milestones earned in lessons and games. Anything not reached yet stays locked until it is earned.</p>
+        <p class="date-line" id="ach-count"></p>
+        <div class="month-badge" id="month-badge"></div>
+        <div id="badges"></div>
+      </article>
+    </div>
+    <div class="checker" aria-hidden="true"></div>
+  </template>
+</div>
+
+
+<script data-hatch-cvm-bundle>(() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  function __accessProp(key) {
+    return this[key];
+  }
+  var __toCommonJS = (from) => {
+    var entry = (__moduleCache ??= new WeakMap).get(from), desc;
+    if (entry)
+      return entry;
+    entry = __defProp({}, "__esModule", { value: true });
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (var key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(entry, key))
+          __defProp(entry, key, {
+            get: __accessProp.bind(from, key),
+            enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+          });
+    }
+    __moduleCache.set(from, entry);
+    return entry;
+  };
+  var __moduleCache;
+
+  // src/prelude.ts
+  var exports_prelude = {};
+
+  // src/tunnel-url.ts
+  var B64_CHUNK = 32768;
+  function computeSelfBaseDir(selfHref) {
+    if (!selfHref)
+      return "";
+    let h = selfHref;
+    const hash = h.indexOf("#");
+    if (hash >= 0)
+      h = h.slice(0, hash);
+    const q = h.indexOf("?");
+    if (q >= 0)
+      h = h.slice(0, q);
+    const slash = h.lastIndexOf("/");
+    return slash >= 0 ? h.slice(0, slash + 1) : "";
+  }
+  function isSelfOriginUrl(u, selfBaseDir, selfHref, objectUrls) {
+    if (!selfBaseDir || !u.startsWith(selfBaseDir))
+      return false;
+    if (u === selfHref)
+      return false;
+    return !objectUrls.has(u);
+  }
+  function isExternalUrl(u, selfBaseDir, selfHref, objectUrls) {
+    if (!u)
+      return false;
+    if (u.startsWith("#"))
+      return true;
+    if (isSelfOriginUrl(u, selfBaseDir, selfHref, objectUrls))
+      return false;
+    if (u.startsWith("data:") || u.startsWith("blob:"))
+      return true;
+    if (u.startsWith("about:") || u.startsWith("javascript:"))
+      return true;
+    if (u.startsWith("//"))
+      return true;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(u)) {
+      return true;
+    }
+    return false;
+  }
+  function ownObjectUrl(scriptUrl, objectUrls) {
+    const href = typeof scriptUrl === "string" ? scriptUrl : scriptUrl instanceof URL ? scriptUrl.href : null;
+    return href !== null && href.startsWith("blob:") && objectUrls.has(href) ? href : null;
+  }
+  var WORKER_TUNNEL_SHIM = [
+    "self.__tunnel=self.__tunnel||{",
+    "fetch:function(){return self.fetch.apply(self,arguments)},",
+    "XHR:self.XMLHttpRequest,WebSocket:self.WebSocket,EventSource:self.EventSource,",
+    "Worker:self.Worker,import:function(s){return import(s)},",
+    "Image:function(w,h){return new Image(w,h)},",
+    "sendBeacon:function(){return false},",
+    "getStyle:function(x){if(x==null)return x;try{return x.style}catch(e){return undefined}},",
+    "setStyle:function(x,n,v){x.style[n]=v},",
+    "setUrlProp:function(x,n,v){x[n]=v;return v},",
+    "setAttr:function(x){return x.setAttribute.apply(x,[].slice.call(arguments,1))},",
+    "setAttrNS:function(x){return x.setAttributeNS.apply(x,[].slice.call(arguments,1))},",
+    "setInnerHTML:function(x,v,w){x[w||'innerHTML']=v},",
+    "setStyleText:function(x,v){x.textContent=v},",
+    "insertAdjacentHTML:function(x,p,v){return x.insertAdjacentHTML(p,v)},",
+    `_importMeta:{url:self.location.href}};
+`
+  ].join("");
+  function isWorkerScriptBlob(obj) {
+    return obj instanceof Blob && (obj.type === "" || /javascript|ecmascript/i.test(obj.type));
+  }
+  function workerScriptBlob(script) {
+    return new Blob([WORKER_TUNNEL_SHIM, script], { type: "text/javascript" });
+  }
+  function normalizeToRelPath(u, selfBaseDir) {
+    let s = u;
+    if (selfBaseDir && s.startsWith(selfBaseDir)) {
+      s = s.slice(selfBaseDir.length);
+    }
+    s = s.replace(/^\.\//, "");
+    s = s.replace(/^\/+/, "");
+    return s;
+  }
+  function blobRequestPath(cacheKey) {
+    if (!cacheKey.startsWith("blobs/"))
+      return cacheKey;
+    const query = cacheKey.indexOf("?");
+    return query < 0 ? cacheKey : cacheKey.slice(0, query);
+  }
+  function blobInner(base, NativeURL) {
+    if (base == null)
+      return null;
+    const s = typeof base === "string" ? base : base instanceof NativeURL ? base.href : String(base);
+    return s.startsWith("blob:") ? s.slice("blob:".length) : null;
+  }
+  var OPAQUE_BLOB_ORIGIN = "https://hatch-cvm-opaque.invalid";
+  function isAbsoluteUrlString(s, NativeURL) {
+    try {
+      new NativeURL(s);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  function resolveAgainstBlobBase(u, base, NativeURL) {
+    const inner = blobInner(base, NativeURL);
+    if (inner === null)
+      return null;
+    if (isAbsoluteUrlString(inner, NativeURL)) {
+      return new NativeURL("blob:" + new NativeURL(u, inner).href);
+    }
+    const slash = inner.indexOf("/");
+    const token = slash >= 0 ? inner.slice(0, slash) : inner;
+    const path = slash >= 0 ? inner.slice(slash) : "/";
+    const resolved = new NativeURL(u, OPAQUE_BLOB_ORIGIN + path);
+    return new NativeURL("blob:" + token + resolved.pathname + resolved.search + resolved.hash);
+  }
+  function resolveTunnelUrl(url, base, selfHref, NativeURL) {
+    const u = url == null ? "" : typeof url === "string" ? url : url instanceof NativeURL ? url.href : String(url);
+    const uAbsolute = /^[a-z][a-z0-9+.-]*:/i.test(u) || u.startsWith("//");
+    if (base !== undefined && base !== null && !uAbsolute) {
+      const viaBlob = resolveAgainstBlobBase(u, base, NativeURL);
+      if (viaBlob !== null)
+        return viaBlob;
+      return new NativeURL(u, base);
+    }
+    if (!uAbsolute && selfHref) {
+      const viaBlob = resolveAgainstBlobBase(u, selfHref, NativeURL);
+      if (viaBlob !== null)
+        return viaBlob;
+    }
+    return base === undefined ? new NativeURL(u) : new NativeURL(u, base);
+  }
+  function bytesToBase64(bytes) {
+    const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+    let s = "";
+    for (let i = 0;i < u8.length; i += B64_CHUNK) {
+      s += String.fromCharCode.apply(null, Array.from(u8.subarray(i, i + B64_CHUNK)));
+    }
+    return btoa(s);
+  }
+  function base64ToBytes(b64) {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0;i < bin.length; i++)
+      out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function importMetaUrl(selfHref, selfBaseDir) {
+    return selfBaseDir ? `${selfBaseDir}assets/cvm-bundle.js` : selfHref;
+  }
+
+  // src/download-links.ts
+  function installDownloadLinks(fetchAsset, isExternalUrl, revokeDelayMs) {
+    document.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+      const anchor = event.composedPath().find((node) => node instanceof HTMLAnchorElement);
+      if (!anchor?.hasAttribute("download"))
+        return;
+      const href = anchor.getAttribute("href");
+      if (!href || isExternalUrl(href))
+        return;
+      event.preventDefault();
+      const filename = anchor.download || resourceFilename(href);
+      (async () => {
+        const response = await fetchAsset(href);
+        if (!response.ok) {
+          throw new Error(`Artifact download failed: HTTP ${response.status}`);
+        }
+        const url = URL.createObjectURL(await response.blob());
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        link.hidden = true;
+        document.body.appendChild(link);
+        try {
+          link.click();
+        } finally {
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), revokeDelayMs);
+        }
+      })().catch((error) => reportError(error));
+    });
+  }
+  function resourceFilename(href) {
+    const path = new URL(href, document.baseURI).pathname;
+    const name = path.slice(path.lastIndexOf("/") + 1);
+    try {
+      return decodeURIComponent(name);
+    } catch {
+      return name;
+    }
+  }
+
+  // src/fragment-links.ts
+  function installFragmentLinks() {
+    if (!location.href.startsWith("blob:null/"))
+      return;
+    const NativeURL = URL;
+    const pushState = history.pushState.bind(history);
+    const replaceState = history.replaceState.bind(history);
+    window.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+      const anchor = event.composedPath().find((node) => node instanceof HTMLAnchorElement);
+      if (!anchor || anchor.hasAttribute("download"))
+        return;
+      const targetName = anchor.getAttribute("target") ?? document.querySelector("base[target]")?.getAttribute("target") ?? "";
+      if (targetName !== "" && targetName.toLowerCase() !== "_self")
+        return;
+      const href = anchor.getAttribute("href");
+      if (!href?.startsWith("#"))
+        return;
+      const oldURL = location.href;
+      const nextURL = new NativeURL(href, oldURL);
+      event.preventDefault();
+      const changed = nextURL.href !== oldURL;
+      if (changed) {
+        pushState(null, "", nextURL.href);
+      } else {
+        replaceState(null, "", nextURL.href);
+      }
+      window.dispatchEvent(new PopStateEvent("popstate", { state: null }));
+      const target = fragmentTarget(nextURL.hash);
+      if (target) {
+        target.scrollIntoView();
+        if (target !== document.documentElement && (target instanceof HTMLElement || target instanceof SVGElement)) {
+          const hadTabIndex = target.hasAttribute("tabindex");
+          if (!hadTabIndex)
+            target.setAttribute("tabindex", "-1");
+          target.focus({ preventScroll: true });
+          if (!hadTabIndex)
+            target.removeAttribute("tabindex");
+        }
+      }
+      if (changed) {
+        queueMicrotask(() => window.dispatchEvent(new HashChangeEvent("hashchange", {
+          oldURL,
+          newURL: nextURL.href
+        })));
+      }
+    });
+  }
+  function fragmentTarget(hash) {
+    const bytes = hash.slice(1).replace(/%([0-9a-f]{2})/gi, (_match, hex) => String.fromCharCode(parseInt(hex, 16)));
+    const fragment = new TextDecoder().decode(Uint8Array.from(bytes, (byte) => byte.charCodeAt(0)));
+    if (fragment === "")
+      return document.documentElement;
+    const idTarget = document.getElementById(fragment);
+    if (idTarget)
+      return idTarget;
+    const namedTarget = Array.from(document.getElementsByName(fragment)).find((node) => node instanceof HTMLAnchorElement);
+    return namedTarget ?? (fragment.toLowerCase() === "top" ? document.documentElement : null);
+  }
+
+  // src/prelude.ts
+  (function installTunnel() {
+    installFragmentLinks();
+    let port = null;
+    let portReadyResolve = null;
+    const portReady = new Promise((res) => {
+      portReadyResolve = res;
+    });
+    const pending = new Map;
+    const openWs = new Map;
+    function newId() {
+      return Math.random().toString(36).slice(2) + "-" + Date.now().toString(36);
+    }
+    function bytesToB64(bytes) {
+      return bytesToBase64(bytes);
+    }
+    function b64ToBytes(b64) {
+      return base64ToBytes(b64);
+    }
+    async function httpReq(method, path, body, headers) {
+      const p = port ?? await portReady;
+      const id = newId();
+      const headerArr = [];
+      if (headers) {
+        const h = new Headers(headers);
+        h.forEach((v, k) => headerArr.push([k, v]));
+      }
+      let bodyB64 = "";
+      if (body != null && body !== "") {
+        let bytes;
+        if (typeof body === "string") {
+          bytes = new TextEncoder().encode(body);
+        } else if (body instanceof ArrayBuffer) {
+          bytes = new Uint8Array(body);
+        } else if (body instanceof Uint8Array) {
+          bytes = body;
+        } else if (body instanceof Blob) {
+          bytes = new Uint8Array(await body.arrayBuffer());
+        } else if (body instanceof FormData) {
+          const boundary = "----HatchBoundary" + Math.random().toString(36).slice(2);
+          let s = "";
+          for (const [k, v] of body.entries()) {
+            s += `--${boundary}\r
+Content-Disposition: form-data; name="${k}"`;
+            if (v instanceof File) {
+              s += `; filename="${v.name}"\r
+Content-Type: ${v.type || "application/octet-stream"}\r
+\r
+`;
+              const fb = new Uint8Array(await v.arrayBuffer());
+              s += new TextDecoder("latin1").decode(fb);
+            } else {
+              s += `\r
+\r
+${v}`;
+            }
+            s += `\r
+`;
+          }
+          s += `--${boundary}--\r
+`;
+          bytes = new TextEncoder().encode(s);
+          headerArr.push([
+            "content-type",
+            `multipart/form-data; boundary=${boundary}`
+          ]);
+        } else {
+          bytes = new TextEncoder().encode(String(body));
+        }
+        bodyB64 = bytesToB64(bytes);
+      }
+      return new Promise((resolve, reject) => {
+        pending.set(id, {
+          resolve: (msg) => {
+            if (msg.error) {
+              reject(new Error(msg.error.message ?? "tunnel error"));
+              return;
+            }
+            resolve({
+              status: msg.status,
+              headers: msg.headers,
+              bytes: msg.bodyB64 ? b64ToBytes(msg.bodyB64) : new Uint8Array(0)
+            });
+          },
+          reject
+        });
+        p.postMessage({
+          type: "http.req",
+          id,
+          method,
+          path,
+          headers: headerArr,
+          bodyB64
+        });
+      });
+    }
+    async function tunnelFetch(input, init) {
+      let urlStr;
+      let method = init?.method ?? "GET";
+      let headers = init?.headers;
+      let body = init?.body;
+      if (input instanceof Request) {
+        urlStr = input.url;
+        method = init?.method ?? input.method;
+        headers = init?.headers ?? input.headers;
+        if (body == null && input.body) {
+          body = await input.arrayBuffer();
+        }
+      } else {
+        urlStr = String(input);
+      }
+      if (isExternalUrl2(urlStr)) {
+        return originalFetch(input, init);
+      }
+      const relPath = normalizeToRelPath2(urlStr);
+      const r = await httpReq(method, relPath, body ?? null, headers);
+      const respHeaders = new Headers;
+      for (const [k, v] of r.headers ?? [])
+        respHeaders.set(k, v);
+      return new Response(r.bytes, {
+        status: r.status,
+        headers: respHeaders
+      });
+    }
+
+    class TunnelWebSocket extends EventTarget {
+      readyState = 0;
+      static CONNECTING = 0;
+      static OPEN = 1;
+      static CLOSING = 2;
+      static CLOSED = 3;
+      CONNECTING = 0;
+      OPEN = 1;
+      CLOSING = 2;
+      CLOSED = 3;
+      url;
+      binaryType = "blob";
+      bufferedAmount = 0;
+      protocol = "";
+      extensions = "";
+      onopen = null;
+      onmessage = null;
+      onclose = null;
+      onerror = null;
+      _id;
+      constructor(urlIn, _protocols) {
+        super();
+        const urlStr = String(urlIn);
+        this.url = urlStr;
+        this._id = newId();
+        openWs.set(this._id, this);
+        const path = normalizeToRelPath2(urlStr);
+        (async () => {
+          const p = port ?? await portReady;
+          p.postMessage({ type: "ws.open", id: this._id, path });
+        })();
+      }
+      _handle(msg) {
+        if (msg.type === "ws.opened") {
+          this.readyState = 1;
+          const ev = new Event("open");
+          this.onopen?.(ev);
+          this.dispatchEvent(ev);
+        } else if (msg.type === "ws.message") {
+          const bytes = msg.dataB64 ? b64ToBytes(msg.dataB64) : new Uint8Array(0);
+          let data;
+          if (msg.binary) {
+            data = this.binaryType === "arraybuffer" ? bytes.buffer : new Blob([bytes]);
+          } else {
+            data = new TextDecoder().decode(bytes);
+          }
+          const ev = new MessageEvent("message", { data });
+          this.onmessage?.(ev);
+          this.dispatchEvent(ev);
+        } else if (msg.type === "ws.closed") {
+          this.readyState = 3;
+          const ev = new CloseEvent("close", {
+            code: msg.code ?? 1000,
+            reason: msg.reason ?? ""
+          });
+          this.onclose?.(ev);
+          this.dispatchEvent(ev);
+          openWs.delete(this._id);
+        } else if (msg.type === "ws.error") {
+          const ev = new Event("error");
+          this.onerror?.(ev);
+          this.dispatchEvent(ev);
+        }
+      }
+      send(data) {
+        (async () => {
+          const p = port ?? await portReady;
+          let bytes;
+          let binary = false;
+          if (typeof data === "string") {
+            bytes = new TextEncoder().encode(data);
+          } else if (data instanceof Blob) {
+            bytes = new Uint8Array(await data.arrayBuffer());
+            binary = true;
+          } else if (data instanceof ArrayBuffer) {
+            bytes = new Uint8Array(data);
+            binary = true;
+          } else if (ArrayBuffer.isView(data)) {
+            bytes = new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
+            binary = true;
+          } else {
+            bytes = new TextEncoder().encode(String(data));
+          }
+          p.postMessage({
+            type: "ws.send",
+            id: this._id,
+            dataB64: bytesToB64(bytes),
+            binary
+          });
+        })();
+      }
+      close(code, reason) {
+        (async () => {
+          const p = port ?? await portReady;
+          p.postMessage({ type: "ws.close", id: this._id, code, reason });
+        })();
+      }
+      addEventListener(type, listener, options) {
+        super.addEventListener(type, listener, options);
+      }
+    }
+
+    class TunnelXHR extends EventTarget {
+      static UNSENT = 0;
+      static OPENED = 1;
+      static HEADERS_RECEIVED = 2;
+      static LOADING = 3;
+      static DONE = 4;
+      UNSENT = 0;
+      OPENED = 1;
+      HEADERS_RECEIVED = 2;
+      LOADING = 3;
+      DONE = 4;
+      readyState = 0;
+      status = 0;
+      statusText = "";
+      responseText = "";
+      response = null;
+      responseType = "";
+      responseURL = "";
+      withCredentials = false;
+      timeout = 0;
+      upload = new EventTarget;
+      onreadystatechange = null;
+      onload = null;
+      onerror = null;
+      onloadend = null;
+      onabort = null;
+      onprogress = null;
+      ontimeout = null;
+      _method = "GET";
+      _url = "";
+      _reqHeaders = [];
+      _respHeaders = [];
+      _aborted = false;
+      open(method, url) {
+        this._method = method;
+        this._url = url;
+        this.readyState = 1;
+        this.onreadystatechange?.();
+      }
+      setRequestHeader(name, value) {
+        this._reqHeaders.push([name, value]);
+      }
+      getAllResponseHeaders() {
+        return this._respHeaders.map(([k, v]) => `${k}: ${v}`).join(`\r
+`);
+      }
+      getResponseHeader(name) {
+        const lc = name.toLowerCase();
+        const hit = this._respHeaders.find(([k]) => k.toLowerCase() === lc);
+        return hit ? hit[1] : null;
+      }
+      abort() {
+        this._aborted = true;
+        this.readyState = 0;
+      }
+      send(body) {
+        if (isExternalUrl2(this._url)) {
+          const real = new originalXHR;
+          real.open(this._method, this._url);
+          for (const [k, v] of this._reqHeaders)
+            real.setRequestHeader(k, v);
+          real.onload = () => {
+            this.status = real.status;
+            this.responseText = real.responseText;
+            this.response = real.response;
+            this.readyState = 4;
+            this.onreadystatechange?.();
+            this.onload?.();
+            this.onloadend?.();
+            this.dispatchEvent(new Event("load"));
+          };
+          real.onerror = () => {
+            this.onerror?.();
+            this.dispatchEvent(new Event("error"));
+          };
+          real.send(body);
+          return;
+        }
+        const relPath = normalizeToRelPath2(this._url);
+        httpReq(this._method, relPath, body ?? null, this._reqHeaders).then((r) => {
+          if (this._aborted)
+            return;
+          this.status = r.status;
+          this._respHeaders = r.headers ?? [];
+          this.responseText = new TextDecoder().decode(r.bytes);
+          if (this.responseType === "arraybuffer") {
+            this.response = r.bytes.buffer;
+          } else if (this.responseType === "blob") {
+            this.response = new Blob([r.bytes]);
+          } else if (this.responseType === "json") {
+            try {
+              this.response = JSON.parse(this.responseText);
+            } catch {
+              this.response = null;
+            }
+          } else {
+            this.response = this.responseText;
+          }
+          this.readyState = 4;
+          this.onreadystatechange?.();
+          this.onload?.();
+          this.onloadend?.();
+          this.dispatchEvent(new Event("load"));
+        }, () => {
+          if (this._aborted)
+            return;
+          this.onerror?.();
+          this.dispatchEvent(new Event("error"));
+        });
+      }
+    }
+
+    class TunnelEventSource extends EventTarget {
+      static CONNECTING = 0;
+      static OPEN = 1;
+      static CLOSED = 2;
+      readyState = 0;
+      url;
+      withCredentials = false;
+      onopen = null;
+      onmessage = null;
+      onerror = null;
+      constructor(url) {
+        super();
+        this.url = String(url);
+        (async () => {
+          try {
+            const relPath = normalizeToRelPath2(this.url);
+            const r = await httpReq("GET", relPath, null, [
+              ["accept", "text/event-stream"]
+            ]);
+            this.readyState = 1;
+            this.onopen?.(new Event("open"));
+            const text = new TextDecoder().decode(r.bytes);
+            for (const block of text.split(/\n\n/)) {
+              const data = block.split(`
+`).filter((l) => l.startsWith("data:")).map((l) => l.slice(5).trim()).join(`
+`);
+              if (data) {
+                const ev = new MessageEvent("message", { data });
+                this.onmessage?.(ev);
+                this.dispatchEvent(ev);
+              }
+            }
+            this.readyState = 2;
+          } catch {
+            this.onerror?.(new Event("error"));
+          }
+        })();
+      }
+      close() {
+        this.readyState = 2;
+      }
+    }
+    const SELF_HREF = (() => {
+      try {
+        return globalThis.location?.href ?? "";
+      } catch {
+        return "";
+      }
+    })();
+    const SELF_BASE_DIR = computeSelfBaseDir(SELF_HREF);
+    const objectUrls = new Set;
+    const objectUrlScripts = new Map;
+    function isSelfOriginUrl2(u) {
+      return isSelfOriginUrl(u, SELF_BASE_DIR, SELF_HREF, objectUrls);
+    }
+    function isExternalUrl2(u) {
+      return isExternalUrl(u, SELF_BASE_DIR, SELF_HREF, objectUrls);
+    }
+    function normalizeToRelPath2(u) {
+      return normalizeToRelPath(u, SELF_BASE_DIR);
+    }
+    const URL_ATTRS = new Set([
+      "src",
+      "srcset",
+      "href",
+      "poster",
+      "action",
+      "formaction",
+      "data",
+      "background",
+      "cite",
+      "longdesc",
+      "usemap",
+      "manifest"
+    ]);
+    const URL_STYLE_PROPS = new Set([
+      "background",
+      "backgroundImage",
+      "background-image",
+      "borderImage",
+      "border-image",
+      "borderImageSource",
+      "border-image-source",
+      "listStyle",
+      "list-style",
+      "listStyleImage",
+      "list-style-image",
+      "cursor",
+      "mask",
+      "maskImage",
+      "mask-image",
+      "webkitMask",
+      "-webkit-mask",
+      "webkitMaskImage",
+      "-webkit-mask-image",
+      "content",
+      "src"
+    ]);
+    const __BLOB_CACHE_MAX = 256;
+    const __BLOB_REVOKE_DELAY_MS = 30000;
+    const blobCache = new Map;
+    const blobStats = {
+      created: 0,
+      revoked: 0,
+      hits: 0,
+      misses: 0,
+      inFlightRevokes: 0
+    };
+    function __evictIfOverCap() {
+      while (blobCache.size > __BLOB_CACHE_MAX) {
+        const oldestKey = blobCache.keys().next().value;
+        if (oldestKey === undefined)
+          break;
+        const ent = blobCache.get(oldestKey);
+        blobCache.delete(oldestKey);
+        blobStats.inFlightRevokes++;
+        const t = setTimeout(() => {
+          ent.url.then((u) => {
+            if (typeof u === "string" && u.startsWith("blob:")) {
+              try {
+                URL.revokeObjectURL(u);
+                blobStats.revoked++;
+              } catch {}
+            }
+          }).catch(() => {}).finally(() => {
+            blobStats.inFlightRevokes--;
+          });
+        }, __BLOB_REVOKE_DELAY_MS);
+        ent.pendingRevoke = t;
+      }
+    }
+    function resolveToBlobUrl(rel) {
+      if (isExternalUrl2(rel))
+        return Promise.resolve(rel);
+      const hashIdx = rel.indexOf("#");
+      const pathPart = hashIdx >= 0 ? rel.slice(0, hashIdx) : rel;
+      const frag = hashIdx >= 0 ? rel.slice(hashIdx) : "";
+      const key = normalizeToRelPath2(pathPart);
+      let ent = blobCache.get(key);
+      if (ent) {
+        if (ent.pendingRevoke != null) {
+          clearTimeout(ent.pendingRevoke);
+          ent.pendingRevoke = undefined;
+          blobStats.inFlightRevokes--;
+        }
+        blobCache.delete(key);
+        blobCache.set(key, ent);
+        blobStats.hits++;
+      } else {
+        blobStats.misses++;
+        const url = httpReq("GET", blobRequestPath(key), null).then((r) => {
+          if (r.status < 200 || r.status >= 300) {
+            throw new Error(`Space resource returned HTTP ${r.status}`);
+          }
+          const ctHeader = r.headers.find(([k]) => k.toLowerCase() === "content-type");
+          const ct = ctHeader?.[1] ?? "application/octet-stream";
+          const blob = new Blob([r.bytes], { type: ct });
+          blobStats.created++;
+          return URL.createObjectURL(blob);
+        }).catch((error) => {
+          if (blobCache.get(key) === ent)
+            blobCache.delete(key);
+          throw error;
+        });
+        ent = { url };
+        blobCache.set(key, ent);
+        __evictIfOverCap();
+      }
+      return frag ? ent.url.then((b) => b + frag) : ent.url;
+    }
+    const HATCH_PIXEL_PREFIX = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+    const HATCH_FRAG = "#hatch=";
+    function isHatchPlaceholder(url) {
+      return url.indexOf(HATCH_PIXEL_PREFIX + HATCH_FRAG) === 0;
+    }
+    function unwrapHatchPlaceholder(url) {
+      if (!isHatchPlaceholder(url))
+        return null;
+      return decodeURIComponent(url.slice((HATCH_PIXEL_PREFIX + HATCH_FRAG).length));
+    }
+    async function rewriteCssTextAsync(text) {
+      const re = /url\(\s*(['"]?)([^'")]+)\1\s*\)/g;
+      const tasks = [];
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        tasks.push({ match: m[0], index: m.index, url: m[2].trim() });
+      }
+      if (tasks.length === 0)
+        return text;
+      const resolved = await Promise.all(tasks.map(async (t) => {
+        if (t.url.startsWith("blob:"))
+          return t.url;
+        const unwrapped = unwrapHatchPlaceholder(t.url);
+        if (unwrapped != null) {
+          try {
+            return await resolveToBlobUrl(unwrapped);
+          } catch {
+            return t.url;
+          }
+        }
+        if (isExternalUrl2(t.url))
+          return t.url;
+        try {
+          return await resolveToBlobUrl(t.url);
+        } catch {
+          return t.url;
+        }
+      }));
+      let out = "";
+      let last = 0;
+      tasks.forEach((t, i) => {
+        out += text.slice(last, t.index);
+        out += `url("${resolved[i]}")`;
+        last = t.index + t.match.length;
+      });
+      out += text.slice(last);
+      return out;
+    }
+    function rewriteCssText(text) {
+      return rewriteCssTextAsync(text);
+    }
+    const mediaSourceLoads = new WeakMap;
+    window.addEventListener("error", (event) => {
+      const source = event.target;
+      if (!event.isTrusted || !(source instanceof HTMLSourceElement) || !(source.parentElement instanceof HTMLMediaElement) || source.hasAttribute("src"))
+        return;
+      const state = mediaSourceLoads.get(source);
+      if (state === "pending" || state === undefined && source.hasAttribute("data-hatch-src")) {
+        event.stopImmediatePropagation();
+      }
+    }, true);
+    function isElement(el) {
+      if (el instanceof Element)
+        return true;
+      const ownerWindow = el?.ownerDocument?.defaultView;
+      return ownerWindow != null && el instanceof ownerWindow.Element;
+    }
+    function setAttr(el, name, value, ...rest) {
+      if (!isElement(el)) {
+        return el.setAttribute(name, value, ...rest);
+      }
+      name = String(name);
+      if (value == null) {
+        if (name.toLowerCase() === "src" && el instanceof HTMLSourceElement) {
+          mediaSourceLoads.set(el, "settled");
+        }
+        try {
+          el.removeAttribute(name);
+        } catch {}
+        return;
+      }
+      const v = String(value);
+      const lcName = name.toLowerCase();
+      const tag = el.tagName?.toUpperCase();
+      if ((tag === "A" || tag === "BASE" || tag === "AREA") && lcName === "href") {
+        el.setAttribute(name, v);
+        return;
+      }
+      if (!URL_ATTRS.has(lcName) && lcName !== "style" && lcName !== "srcset") {
+        el.setAttribute(name, v);
+        return;
+      }
+      if (lcName === "srcset") {
+        const parts = v.split(",").map((s) => s.trim()).filter(Boolean);
+        Promise.all(parts.map(async (p) => {
+          const segs = p.split(/\s+/);
+          const url = segs[0];
+          const rest = segs.slice(1).join(" ");
+          if (isExternalUrl2(url))
+            return p;
+          const resolved = await resolveToBlobUrl(url);
+          return rest ? `${resolved} ${rest}` : resolved;
+        })).then((rebuilt) => {
+          try {
+            el.setAttribute("srcset", rebuilt.join(", "));
+          } catch {}
+        }, () => {
+          try {
+            el.dispatchEvent(new Event("error"));
+          } catch {}
+        });
+        return;
+      }
+      if (URL_ATTRS.has(lcName)) {
+        const isMediaSource = tag === "SOURCE" && lcName === "src";
+        if (isExternalUrl2(v)) {
+          if (isMediaSource)
+            mediaSourceLoads.set(el, "settled");
+          el.setAttribute(name, v);
+          return;
+        }
+        if (isMediaSource)
+          mediaSourceLoads.set(el, "pending");
+        if (tag === "IMG" || tag === "VIDEO" && lcName === "poster") {
+          el.setAttribute(name, TRANSPARENT_PIXEL);
+        }
+        resolveToBlobUrl(v).then((blobUrl) => {
+          if (isMediaSource)
+            mediaSourceLoads.set(el, "settled");
+          try {
+            el.setAttribute(name, blobUrl);
+            if (isMediaSource) {
+              const media = el.parentElement;
+              if (media instanceof HTMLMediaElement && media.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+                const nextSibling = el.nextSibling;
+                el.remove();
+                media.insertBefore(el, nextSibling);
+              }
+            }
+          } catch {}
+        }, () => {
+          if (isMediaSource)
+            mediaSourceLoads.set(el, "settled");
+          if (isMediaSource || tag === "IMG") {
+            el.dispatchEvent(new Event("error"));
+          }
+        });
+        return;
+      }
+      if (lcName === "style") {
+        setStyleAttr(el, v);
+        return;
+      }
+      el.setAttribute(name, v);
+    }
+    function setAttrNS(el, ns, name, value, ...rest) {
+      if (!isElement(el)) {
+        return el.setAttributeNS(ns, name, value, ...rest);
+      }
+      name = String(name);
+      if (value == null) {
+        try {
+          el.removeAttributeNS(ns ?? null, name);
+        } catch {}
+        return;
+      }
+      const v = String(value);
+      const lcName = name.split(":").pop().toLowerCase();
+      if (lcName === "href" && URL_ATTRS.has("href")) {
+        if (isExternalUrl2(v)) {
+          el.setAttributeNS(ns ?? null, name, v);
+          return;
+        }
+        resolveToBlobUrl(v).then((blobUrl) => {
+          try {
+            el.setAttributeNS(ns ?? null, name, blobUrl);
+          } catch {}
+        }, () => {});
+        return;
+      }
+      try {
+        el.setAttributeNS(ns ?? null, name, v);
+      } catch {}
+    }
+    function setUrlProp(el, name, value) {
+      if (isElement(el)) {
+        setAttr(el, name.toLowerCase(), value);
+      } else {
+        el[name] = value;
+      }
+      return value;
+    }
+    const TRANSPARENT_PIXEL = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+    const HTML_TAG_ATTRS = {
+      img: ["src", "srcset", "poster"],
+      image: ["href"],
+      video: ["src", "poster"],
+      audio: ["src"],
+      source: ["src", "srcset"],
+      script: ["src"],
+      link: ["href"],
+      iframe: ["src"],
+      embed: ["src"],
+      object: ["data"],
+      track: ["src"],
+      input: ["src"],
+      form: ["action"],
+      button: ["formaction"],
+      use: ["href"]
+    };
+    function rewriteHtmlString(html) {
+      return html.replace(/<([a-zA-Z][a-zA-Z0-9-]*)\b([^>]*)>/g, (m, tag, attrs) => {
+        const lc = String(tag).toLowerCase();
+        const candidates = HTML_TAG_ATTRS[lc];
+        if (!candidates)
+          return m;
+        let out = attrs;
+        for (const a of candidates) {
+          const re = new RegExp(`\\b${a}\\s*=\\s*("([^"]*)"|'([^']*)'|([^\\s>]+))`, "i");
+          const matched = out.match(re);
+          if (!matched)
+            continue;
+          const value = matched[2] ?? matched[3] ?? matched[4] ?? "";
+          if (isExternalUrl2(value))
+            continue;
+          out = out.replace(re, `data-hatch-${a}="${value.replace(/"/g, "&quot;")}"`);
+        }
+        const styleRe = /\bstyle\s*=\s*("([^"]*)"|'([^']*)')/i;
+        const sm = out.match(styleRe);
+        if (sm) {
+          const value = sm[2] ?? sm[3] ?? "";
+          if (value.includes("url(")) {
+            out = out.replace(styleRe, `data-hatch-style="${value.replace(/"/g, "&quot;")}"`);
+          }
+        }
+        return `<${tag}${out}>`;
+      });
+    }
+    const HTML_URL_ATTRS_BY_TAG = {
+      IMG: ["src", "srcset", "poster"],
+      IMAGE: ["href"],
+      VIDEO: ["src", "poster"],
+      AUDIO: ["src"],
+      SOURCE: ["src", "srcset"],
+      SCRIPT: ["src"],
+      LINK: ["href"],
+      IFRAME: ["src"],
+      EMBED: ["src"],
+      OBJECT: ["data"],
+      TRACK: ["src"],
+      INPUT: ["src"],
+      FORM: ["action"],
+      BUTTON: ["formaction"],
+      USE: ["href", "xlink:href"]
+    };
+    function rewriteSubtreeForTunnel(root) {
+      if (!root)
+        return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
+      let n = walker.currentNode;
+      if (root.nodeType === 1)
+        processOne(root);
+      while (n = walker.nextNode()) {
+        processOne(n);
+      }
+    }
+    function processOne(el) {
+      const tag = (el.tagName ?? "").toUpperCase();
+      const attrs = HTML_URL_ATTRS_BY_TAG[tag];
+      if (attrs) {
+        for (const a of attrs) {
+          const v = el.getAttribute(a);
+          if (v == null)
+            continue;
+          if (isExternalUrl2(v))
+            continue;
+          el.setAttribute("data-hatch-" + a, v);
+          el.removeAttribute(a);
+        }
+      }
+      const style = el.getAttribute("style");
+      if (style && style.includes("url(")) {
+        el.setAttribute("data-hatch-style", style);
+        el.removeAttribute("style");
+      }
+    }
+    function parseAndCleanHtml(html) {
+      const tpl = document.createElement("template");
+      tpl.innerHTML = html;
+      rewriteSubtreeForTunnel(tpl.content);
+      return tpl.content;
+    }
+    function setInnerHTML(el, html, which = "innerHTML") {
+      const s = html == null ? "" : String(html);
+      if (which === "innerHTML" && typeof el.tagName === "string" && el.tagName.toUpperCase() === "TEMPLATE") {
+        try {
+          el.innerHTML = s;
+        } catch {}
+        return;
+      }
+      if (which === "outerHTML") {
+        const frag = parseAndCleanHtml(s);
+        const wrap = document.createElement("div");
+        wrap.appendChild(frag);
+        try {
+          el.outerHTML = wrap.innerHTML;
+        } catch {}
+        queueMicrotask(() => processDataHatchAttrs(document.body));
+        return;
+      }
+      const frag = parseAndCleanHtml(s);
+      try {
+        while (el.firstChild)
+          el.removeChild(el.firstChild);
+        el.appendChild(frag);
+      } catch {}
+      queueMicrotask(() => processDataHatchAttrs(el));
+    }
+    function insertAdjacentHTMLT(el, position, html) {
+      const s = html == null ? "" : String(html);
+      const frag = parseAndCleanHtml(s);
+      const wrap = document.createElement("template");
+      wrap.content.appendChild(frag);
+      try {
+        el.insertAdjacentHTML(position, wrap.innerHTML);
+      } catch {}
+      queueMicrotask(() => processDataHatchAttrs(document.body));
+    }
+    function processDataHatchAttrs(root) {
+      const SELECTORS = "[data-hatch-src], [data-hatch-href], [data-hatch-srcset], [data-hatch-poster], [data-hatch-action], [data-hatch-data], [data-hatch-style]";
+      root.querySelectorAll(SELECTORS).forEach((el) => {
+        const attrs = el.getAttributeNames();
+        for (const a of attrs) {
+          if (!a.startsWith("data-hatch-"))
+            continue;
+          const real = a.slice("data-hatch-".length);
+          const value = el.getAttribute(a) ?? "";
+          el.removeAttribute(a);
+          if (real === "style")
+            setStyleAttr(el, value);
+          else
+            setAttr(el, real, value);
+        }
+      });
+    }
+    const styleProxyCache = new WeakMap;
+    function getStyle(el) {
+      if (el == null)
+        return el;
+      let real;
+      try {
+        real = el.style;
+      } catch {
+        return;
+      }
+      if (real == null || typeof real !== "object" && typeof real !== "function") {
+        return real;
+      }
+      let proxy = styleProxyCache.get(real);
+      if (proxy)
+        return proxy;
+      proxy = new Proxy(real, {
+        get(target, prop, _receiver) {
+          const v = Reflect.get(target, prop, target);
+          if (typeof v === "function")
+            return v.bind(target);
+          return v;
+        },
+        set(target, prop, value) {
+          if (typeof prop === "string") {
+            setStyle(el, prop, value);
+            return true;
+          }
+          return Reflect.set(target, prop, value, target);
+        }
+      });
+      styleProxyCache.set(real, proxy);
+      return proxy;
+    }
+    function setStyle(el, propName, value) {
+      const v = value == null ? "" : String(value);
+      if (propName.startsWith("--")) {
+        rewriteCssText(v).then((rewritten) => {
+          try {
+            el.style.setProperty(propName, rewritten);
+          } catch {}
+        });
+        return;
+      }
+      if (URL_STYLE_PROPS.has(propName) && v.includes("url(")) {
+        rewriteCssText(v).then((rewritten) => {
+          try {
+            el.style[propName] = rewritten;
+          } catch {}
+        });
+        return;
+      }
+      try {
+        el.style[propName] = v;
+      } catch {}
+    }
+    function setStyleAttr(el, attrValue) {
+      if (!attrValue.includes("url(")) {
+        el.setAttribute("style", attrValue);
+        return;
+      }
+      rewriteCssText(attrValue).then((rewritten) => {
+        try {
+          el.setAttribute("style", rewritten);
+        } catch {}
+      });
+    }
+    function setStyleText(styleEl, text) {
+      if (!(styleEl instanceof HTMLStyleElement)) {
+        try {
+          styleEl.textContent = text;
+        } catch {}
+        return;
+      }
+      if (!text.includes("url(")) {
+        styleEl.textContent = text;
+        return;
+      }
+      rewriteCssText(text).then((rewritten) => {
+        try {
+          styleEl.textContent = rewritten;
+        } catch {}
+      });
+    }
+    function tunnelImage(_w, _h) {
+      const img = new originalImage;
+      const desc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src");
+      if (desc?.set) {
+        const origSet = desc.set;
+        const origGet = desc.get;
+        Object.defineProperty(img, "src", {
+          configurable: true,
+          get() {
+            return origGet.call(img);
+          },
+          set(v) {
+            if (v == null)
+              return origSet.call(img, "");
+            const s = String(v);
+            if (isExternalUrl2(s))
+              return origSet.call(img, s);
+            resolveToBlobUrl(s).then((b) => origSet.call(img, b), () => origSet.call(img, s));
+          }
+        });
+      }
+      return img;
+    }
+    function tunnelSendBeacon(url, data) {
+      tunnelFetch(url, { method: "POST", body: data, keepalive: true }).catch(() => {});
+      return true;
+    }
+    function tunnelWorker(url, options) {
+      const own = ownObjectUrl(url, objectUrls);
+      if (own === null || typeof originalWorker !== "function") {
+        throw new Error("[__tunnel] new Worker() is not supported in Muse Spaces.");
+      }
+      const script = objectUrlScripts.get(own);
+      return new originalWorker(script === undefined ? own : originalCreateObjectURL(workerScriptBlob(script)), options);
+    }
+    function tunnelImport(spec) {
+      throw new Error("[__tunnel] dynamic import() of '" + String(spec) + "' is not supported in Muse Spaces.");
+    }
+    function installCssObserver() {
+      try {
+        const proto = window.CSSStyleSheet?.prototype;
+        if (proto) {
+          const origInsertRule = proto.insertRule;
+          proto.insertRule = function(rule, index) {
+            if (typeof rule === "string" && rule.includes("url(")) {
+              const idx = origInsertRule.call(this, rule, index);
+              rewriteCssText(rule).then((rewritten) => {
+                if (rewritten !== rule) {
+                  try {
+                    this.deleteRule(idx);
+                    origInsertRule.call(this, rewritten, idx);
+                  } catch {}
+                }
+              });
+              return idx;
+            }
+            return origInsertRule.call(this, rule, index);
+          };
+          const origReplace = proto.replace;
+          if (origReplace) {
+            proto.replace = function(text) {
+              if (typeof text === "string" && text.includes("url(")) {
+                return rewriteCssText(text).then((rewritten) => origReplace.call(this, rewritten));
+              }
+              return origReplace.call(this, text);
+            };
+          }
+          const origReplaceSync = proto.replaceSync;
+          if (origReplaceSync) {
+            proto.replaceSync = function(text) {
+              if (typeof text === "string" && text.includes("url(")) {
+                const ret = origReplaceSync.call(this, text);
+                rewriteCssText(text).then((rewritten) => {
+                  try {
+                    origReplaceSync.call(this, rewritten);
+                  } catch {}
+                });
+                return ret;
+              }
+              return origReplaceSync.call(this, text);
+            };
+          }
+        }
+      } catch (e) {}
+      function sweepSheet(sheet) {
+        try {
+          const rules = sheet.cssRules;
+          for (let i = 0;i < rules.length; i++) {
+            const rule = rules[i];
+            const txt = rule.cssText;
+            if (txt && (txt.includes(HATCH_FRAG) || txt.includes("url(") && !/url\(\s*["']?(blob:|https?:|data:image\/gif;base64,R0)/.test(txt))) {
+              rewriteCssText(txt).then((rewritten) => {
+                if (rewritten !== txt) {
+                  try {
+                    sheet.deleteRule(i);
+                    sheet.insertRule(rewritten, i);
+                  } catch {}
+                }
+              });
+            }
+          }
+        } catch {}
+      }
+      function sweepAll() {
+        for (const sheet of Array.from(document.styleSheets)) {
+          sweepSheet(sheet);
+        }
+      }
+      const mo = new MutationObserver((mutations) => {
+        for (const m of mutations) {
+          for (const node of Array.from(m.addedNodes)) {
+            if (node instanceof HTMLStyleElement) {
+              const txt = node.textContent ?? "";
+              if (txt.includes("url(")) {
+                rewriteCssText(txt).then((rewritten) => {
+                  if (rewritten !== txt) {
+                    try {
+                      node.textContent = rewritten;
+                    } catch {}
+                  }
+                });
+              }
+            } else if (node instanceof HTMLLinkElement && node.rel === "stylesheet") {
+              node.addEventListener("load", () => sweepSheet(node.sheet), { once: true });
+            }
+          }
+        }
+      });
+      mo.observe(document, { subtree: true, childList: true });
+      Promise.resolve().then(sweepAll);
+      setTimeout(sweepAll, 0);
+      setTimeout(sweepAll, 50);
+      setTimeout(sweepAll, 250);
+    }
+    function rewriteAuthoredHtml() {
+      const SELECTORS = "[data-hatch-src], [data-hatch-href], [data-hatch-srcset]";
+      document.querySelectorAll(SELECTORS).forEach((el) => {
+        const src = el.getAttribute("data-hatch-src");
+        const href = el.getAttribute("data-hatch-href");
+        const srcset = el.getAttribute("data-hatch-srcset");
+        if (src)
+          setAttr(el, "src", src);
+        if (href)
+          setAttr(el, "href", href);
+        if (srcset)
+          setAttr(el, "srcset", srcset);
+      });
+    }
+    let historyUrlWarned = false;
+    function warnHistoryUrlDropped(method, url) {
+      if (url === undefined || url === null)
+        return;
+      if (historyUrlWarned)
+        return;
+      historyUrlWarned = true;
+      try {
+        console.warn("[__tunnel] history." + method + "() was called with a URL; the URL was ignored. A Muse web artifact " + "renders in an opaque origin with no navigable URL of its own, so " + "the browser rejects any URL change. State kept in the URL will not " + "persist or survive a reload — keep it in component state, or in " + "the artifact's database through a server action.");
+      } catch {}
+    }
+    const originalFetch = globalThis.fetch?.bind(globalThis) ?? (() => {
+      throw new Error("no native fetch");
+    });
+    const originalXHR = globalThis.XMLHttpRequest;
+    const originalWorker = globalThis.Worker;
+    const originalCreateObjectURL = URL.createObjectURL.bind(URL);
+    const originalImage = globalThis.Image;
+    const tunnel = {
+      fetch: tunnelFetch,
+      XHR: TunnelXHR,
+      WebSocket: TunnelWebSocket,
+      EventSource: TunnelEventSource,
+      Image: tunnelImage,
+      Worker: tunnelWorker,
+      import: tunnelImport,
+      sendBeacon: tunnelSendBeacon,
+      setAttr,
+      setAttrNS,
+      setUrlProp,
+      setStyle,
+      getStyle,
+      setStyleAttr,
+      setStyleText,
+      setInnerHTML,
+      insertAdjacentHTML: insertAdjacentHTMLT,
+      rewriteCssText,
+      resolveToBlobUrl,
+      processDataHatchAttrs,
+      rewriteHtmlString,
+      _resolveUrlString: (v) => v,
+      _resolveCssValue: (v) => v,
+      _resolveCssText: (v) => v,
+      _resolveStyleProp: (v) => v,
+      _importMeta: {
+        get url() {
+          return importMetaUrl(SELF_HREF, SELF_BASE_DIR);
+        }
+      },
+      _state: {
+        get port() {
+          return port;
+        },
+        get inFlight() {
+          return pending.size;
+        },
+        get blobCacheSize() {
+          return blobCache.size;
+        },
+        get blobStats() {
+          return { ...blobStats };
+        }
+      }
+    };
+    globalThis.__tunnel = tunnel;
+    window.__tunnel = tunnel;
+    try {
+      globalThis.fetch = tunnelFetch;
+      window.fetch = tunnelFetch;
+      globalThis.XMLHttpRequest = TunnelXHR;
+      window.XMLHttpRequest = TunnelXHR;
+      globalThis.WebSocket = TunnelWebSocket;
+      window.WebSocket = TunnelWebSocket;
+      globalThis.EventSource = TunnelEventSource;
+      window.EventSource = TunnelEventSource;
+      const nav = globalThis.navigator;
+      if (nav && typeof nav.sendBeacon === "function") {
+        nav.sendBeacon = (url, data) => tunnelSendBeacon(url, data);
+      }
+      const NativeURL = globalThis.URL;
+      const TunnelURL = function(url, base) {
+        return resolveTunnelUrl(url, base, SELF_HREF, NativeURL);
+      };
+      TunnelURL.prototype = NativeURL.prototype;
+      for (const k of Object.getOwnPropertyNames(NativeURL)) {
+        if (k === "prototype" || k === "length" || k === "name")
+          continue;
+        try {
+          TunnelURL[k] = NativeURL[k];
+        } catch {}
+      }
+      globalThis.URL = TunnelURL;
+      window.URL = TunnelURL;
+    } catch {}
+    try {
+      const hist = globalThis.history;
+      if (hist && typeof hist.pushState === "function" && typeof hist.replaceState === "function") {
+        const nativePushState = hist.pushState.bind(hist);
+        const nativeReplaceState = hist.replaceState.bind(hist);
+        hist.pushState = function(state, title, url) {
+          warnHistoryUrlDropped("pushState", url);
+          return nativePushState(state, title ?? "");
+        };
+        hist.replaceState = function(state, title, url) {
+          warnHistoryUrlDropped("replaceState", url);
+          return nativeReplaceState(state, title ?? "");
+        };
+      }
+    } catch {}
+    try {
+      const nativeCreateObjectURL = URL.createObjectURL.bind(URL);
+      const nativeRevokeObjectURL = URL.revokeObjectURL.bind(URL);
+      URL.createObjectURL = function(obj) {
+        const created = nativeCreateObjectURL(obj);
+        try {
+          objectUrls.add(created);
+          if (isWorkerScriptBlob(obj))
+            objectUrlScripts.set(created, obj);
+        } catch {}
+        return created;
+      };
+      URL.revokeObjectURL = function(objectUrl) {
+        try {
+          objectUrls.delete(objectUrl);
+          objectUrlScripts.delete(objectUrl);
+        } catch {}
+        nativeRevokeObjectURL(objectUrl);
+      };
+    } catch {}
+    const announceEpoch = Math.random().toString(36).slice(2) + "-" + Date.now().toString(36);
+    let announceTimer = null;
+    function announce() {
+      try {
+        window.parent.postMessage({ type: "bundle:ready", epoch: announceEpoch }, "*");
+      } catch {}
+    }
+    function startAnnouncing() {
+      announce();
+      announceTimer = setInterval(() => {
+        if (port != null) {
+          if (announceTimer != null)
+            clearInterval(announceTimer);
+          announceTimer = null;
+          return;
+        }
+        announce();
+      }, 120);
+    }
+    function onParentMessage(ev) {
+      const data = ev.data;
+      if (!data || typeof data !== "object")
+        return;
+      if (data.type === "bundle:init-port" && ev.ports && ev.ports[0]) {
+        if (port != null)
+          return;
+        if (announceTimer != null) {
+          clearInterval(announceTimer);
+          announceTimer = null;
+        }
+        port = ev.ports[0];
+        port.onmessage = (pe) => {
+          const msg = pe.data;
+          if (!msg || typeof msg !== "object")
+            return;
+          if (msg.type === "http.res") {
+            const ent = pending.get(msg.id);
+            if (ent) {
+              pending.delete(msg.id);
+              ent.resolve(msg);
+            }
+          } else if (msg.type === "ws.opened" || msg.type === "ws.message" || msg.type === "ws.closed" || msg.type === "ws.error") {
+            openWs.get(msg.id)?._handle(msg);
+          }
+        };
+        port.start?.();
+        portReadyResolve?.(port);
+        installCssObserver();
+        rewriteAuthoredHtml();
+        try {
+          window.parent.postMessage({ type: "bundle:port-attached" }, "*");
+        } catch {}
+      }
+    }
+    window.addEventListener("message", onParentMessage);
+    installDownloadLinks(tunnelFetch, isExternalUrl2, __BLOB_REVOKE_DELAY_MS);
+    if (document.readyState === "complete" || document.readyState === "interactive") {
+      startAnnouncing();
+    } else {
+      document.addEventListener("DOMContentLoaded", startAnnouncing);
+    }
+  })();
+})();
+
+;
+var MONTHS = ["Sep", "Oct", "Nov", "Dec"];
+var MONTHS_FULL = ["September", "October", "November", "December"];
+var MONTH_DATES = ["Sep 30", "Oct 31", "Nov 30", "Dec 9"];
+var TRAIT_DATES = ["Sep 16", "Oct 14", "Nov 11", "Dec 9"];
+var PRACTICE_DATES = ["Nov 18", "Nov 25", "Dec 2", "Dec 9"];
+var JOURNEY = [["♟", "The basics", "Months 1–2", "How each piece moves and captures, how the board is set up, castling and pawn promotion, and the goal of the game: checkmate.", 0], ["♞", "Getting comfortable", "Months 2–4", "The adjustment period. Lots of short practice games to get used to how the pieces move and interact with each other, and to stop leaving pieces hanging.", 150], ["♛", "Mate in one puzzles", "Months 4–6", "Spotting checkmate in a single move. Builds the habit of checking every check and capture before moving.", 300], ["♜", "Mate in two puzzles", "Months 6–8", "Thinking a move ahead: if I play this, what will they do, and how do I finish it next move?", 420], ["♝", "Tactics", "Months 8–10", "Forks, pins and skewers. Learning to spot the patterns that win pieces, and to see them coming against you.", 520], ["♟", "Openings", "Months 10–12", "Opening principles: control the centre, develop pieces, keep the king safe. Then a first simple opening to play every game.", 600], ["♞", "First games against beginner bots", "Months 12–14", "Full games against easy computer opponents, where mistakes are free. Putting the puzzles, tactics and openings together in a real game.", 660], ["★", "Puzzle tests", "Months 14–16", "Timed puzzle sets that mix mate in two, tactics and endgames. Tests check the skills hold up under a little pressure.", 720], ["♜", "Harder bots", "Months 16–19", "Stronger computer opponents that punish hanging pieces and missed tactics, so games have to be played carefully from start to finish.", 800], ["♚", "Online games", "Months 19–22", "Real games against other kids online, with a clock. Learning to handle wins, losses and time pressure against people, not just a computer.", 880], ["♛", "The road to 1000 Elo", "Months 22–24", "Regular online games, reviewing losses with Coach Hasan, and sharpening the weakest skill until the rating reaches 1000.", 1000]];
+var JSHORT = ["The basics", "Getting comfortable", "Mate in one puzzles", "Mate in two puzzles", "Tactics", "Openings", "Beginner bots", "Puzzle tests", "Harder bots", "Online games", "Road to 1000 Elo"];
+function toggleExplain(id, btn) {
+  var panel = document.getElementById(id);
+  if (!panel) return;
+  var open = panel.classList.toggle('open');
+  if (btn) {
+    __tunnel.setAttr(btn, 'aria-expanded', open ? 'true' : 'false');
+  }
+}
+function goToGoal() {
+  var box = document.getElementById('next-goal');
+  if (!box) return;
+  var target = box.dataset.target === 'badges' ? document.getElementById('achievements-card') : document.getElementById('levels-strip');
+  if (target) {
+    target.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  }
+}
+var carouselIdx = 0;
+var carouselHoldUntil = 0;
+var carouselN = 0;
+var carouselSettleTimer = null;
+function carouselTrack() {
+  return document.getElementById('carousel-track');
+}
+function carouselCount() {
+  if (carouselN) return carouselN;
+  var t = carouselTrack();
+  return t ? t.children.length : 0;
+}
+function carouselPos() {
+  var t = carouselTrack();
+  if (!t) return 1;
+  var pos = Math.round(t.scrollLeft / Math.max(t.clientWidth, 1));
+  if (pos < 0) pos = 0;
+  if (pos > carouselN + 1) pos = carouselN + 1;
+  return pos;
+}
+function carouselRealIdx(pos) {
+  var n = carouselCount();
+  if (!n) return 0;
+  return ((pos - 1) % n + n) % n;
+}
+function carouselSync() {
+  var t = carouselTrack();
+  if (!t) return;
+  var idx = carouselRealIdx(carouselPos());
+  carouselIdx = idx;
+  carouselRenderDots(idx);
+  var inner = document.getElementById('dots-inner');
+  if (inner) {
+    for (var i = 0; i < inner.children.length; i++) {
+      var di = carouselWin + i;
+      inner.children[i].classList.toggle('on', di === idx);
+      __tunnel.setAttr(inner.children[i], 'aria-selected', di === idx ? 'true' : 'false');
+    }
+  }
+  carouselActivate(carouselPos());
+}
+function carouselActivate(pos) {
+  var t = carouselTrack();
+  if (!t) return;
+  var changed = false;
+  for (var p = pos - 1; p <= pos + 1; p++) {
+    if (p < 0 || p >= t.children.length) continue;
+    var img = t.children[p].querySelector('img');
+    if (img && !img.getAttribute('data-on')) {
+      __tunnel.setAttr(img, 'data-on', '1');
+      __tunnel.setUrlProp(img, "src", img.getAttribute('data-s'));
+      changed = true;
+    }
+  }
+  if (changed) poolApplyMode();
+}
+function carouselJump(pos) {
+  var t = carouselTrack();
+  if (!t) return;
+  t.scrollLeft = pos * t.clientWidth;
+  carouselSync();
+}
+function carouselSettle() {
+  if (!carouselN) return;
+  var t = carouselTrack();
+  if (!t) return;
+  var w = Math.max(t.clientWidth, 1);
+  var pos = Math.round(t.scrollLeft / w);
+  if (Math.abs(t.scrollLeft - pos * w) > 2) {
+    clearTimeout(carouselSettleTimer);
+    carouselSettleTimer = setTimeout(carouselSettle, 120);
+    return;
+  }
+  if (pos === 0) carouselJump(carouselN);else if (pos === carouselN + 1) carouselJump(1);else carouselSync();
+}
+var carouselWin = -1;
+function carouselRenderDots(idx) {
+  var inner = document.getElementById('dots-inner');
+  if (!inner) return;
+  var n = carouselCount();
+  var win = Math.min(9, n);
+  var start = idx - Math.floor(win / 2);
+  if (start < 0) start = 0;
+  if (start > n - win) start = n - win;
+  if (start === carouselWin) return;
+  carouselWin = start;
+  var html = '';
+  for (var i = start; i < start + win; i++) {
+    html += '<button class="carousel-dot" type="button" role="tab" aria-label="Photo ' + (i + 1) + ' of ' + n + '" aria-selected="false" onclick="carouselGo(' + i + ')"></button>';
+  }
+  __tunnel.setInnerHTML(inner, html, "innerHTML");
+}
+function carouselScrollToPos(pos, smooth) {
+  var t = carouselTrack();
+  if (!t) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  t.scrollTo({
+    left: pos * t.clientWidth,
+    behavior: smooth && !reduce ? 'smooth' : 'auto'
+  });
+}
+function carouselGo(idx) {
+  var n = carouselCount();
+  if (!n) return;
+  if (idx < 0) idx = n - 1;
+  if (idx > n - 1) idx = 0;
+  var target = idx + 1;
+  carouselScrollToPos(target, Math.abs(target - carouselPos()) <= 1);
+}
+function carouselAdvance() {
+  if (!carouselN) return;
+  carouselScrollToPos(carouselPos() + 1, true);
+}
+var PHOTO_POOL = [{
+  "s": "assets/pool/p001-s.webp",
+  "l": "assets/pool/p001-l.webp",
+  "alt": "🎄 (photo 1 of 3 from this Instagram post)"
+}, {
+  "s": "assets/pool/p002-s.webp",
+  "l": "assets/pool/p002-l.webp",
+  "alt": "🎄 (photo 2 of 3 from this Instagram post)"
+}, {
+  "s": "assets/pool/p003-s.webp",
+  "l": "assets/pool/p003-l.webp",
+  "alt": "🎄 (photo 3 of 3 from this Instagram post)"
+}, {
+  "s": "assets/pool/p004-s.webp",
+  "l": "assets/pool/p004-l.webp",
+  "alt": "Smackdown Sunday #6 🧩 (photo 1 of 17 from this Instagram post)"
+}, {
+  "s": "assets/pool/p005-s.webp",
+  "l": "assets/pool/p005-l.webp",
+  "alt": "Smackdown Sunday #6 🧩 (photo 2 of 17 from this Instagram post)"
+}, {
+  "s": "assets/pool/p006-s.webp",
+  "l": "assets/pool/p006-l.webp",
+  "alt": "Smackdown Sunday #6 🧩 (photo 3 of 17 from this Instagram post)"
+}, {
+  "s": "assets/pool/p007-s.webp",
+  "l": "assets/pool/p007-l.webp",
+  "alt": "Smackdown Sunday #6 🧩 (photo 4 of 17 from this Instagram post)"
+}, {
+  "s": "assets/pool/p008-s.webp",
+  "l": "assets/pool/p008-l.webp",
+  "alt": "Smackdown Sunday #6 🧩 (photo 5 of 17 from this Instagram post)"
+}, {
+  "s": "assets/pool/p009-s.webp",
+  "l": "assets/pool/p009-l.webp",
+  "alt": "Smackdown Sunday #6 🧩 (photo 6 of 17 from this Instagram post)"
+}, {
+  "s": "assets/pool/p010-s.webp",
+  "l": "assets/pool/p010-l.webp",
+  "alt": "Smackdown Sunday #6 🧩 (photo 7 of 17 from this Instagram post)"
+}, {
+  "s": "assets/pool/p011-s.webp",
+  "l": "assets/pool/p011-l.webp",
+  "alt": "Smackdown Sunday #6 🧩 (photo 8 of 17 from this Instagram post)"
+}, {
+  "s": "assets/pool/p012-s.webp",
+  "l": "assets/pool/p012-l.webp",
+  "alt": "Smackdown Sunday #6 🧩 (photo 9 of 17 from this Instagram post)"
+}, {
+  "s": "assets/pool/p013-s.webp",
+  "l": "assets/pool/p013-l.webp",
+  "alt": "Smackdown Sunday #6 🧩 (photo 10 of 17 from this Instagram post)"
+}, {
+  "s": "assets/pool/p014-s.webp",
+  "l": "assets/pool/p014-l.webp",
+  "alt": "Smackdown Sunday #6 🧩 (photo 11 of 17 from this Instagram post)"
+}, {
+  "s": "assets/pool/p015-s.webp",
+  "l": "assets/pool/p015-l.webp",
+  "alt": "Smackdown Sunday #6 🧩 (photo 12 of 17 from this Instagram post)"
+}, {
+  "s": "assets/pool/p016-s.webp",
+  "l": "assets/pool/p016-l.webp",
+  "alt": "Smackdown Sunday #6 🧩 (photo 13 of 17 from this Instagram post)"
+}, {
+  "s": "assets/pool/p018-s.webp",
+  "l": "assets/pool/p018-l.webp",
+  "alt": "Smackdown Sunday #6 🧩 (photo 15 of 17 from this Instagram post)"
+}, {
+  "s": "assets/pool/p019-s.webp",
+  "l": "assets/pool/p019-l.webp",
+  "alt": "Smackdown Sunday #6 🧩 (photo 16 of 17 from this Instagram post)"
+}, {
+  "s": "assets/pool/p020-s.webp",
+  "l": "assets/pool/p020-l.webp",
+  "alt": "Smackdown Sunday #6 🧩 (photo 17 of 17 from this Instagram post)"
+}, {
+  "s": "assets/pool/p021-s.webp",
+  "l": "assets/pool/p021-l.webp",
+  "alt": "Tecumseh Chess students at the studio in Tecumseh, Ontario"
+}, {
+  "s": "assets/pool/p022-s.webp",
+  "l": "assets/pool/p022-l.webp",
+  "alt": "Mr. Lincoln at his lesson"
+}, {
+  "s": "assets/pool/p023-s.webp",
+  "l": "assets/pool/p023-l.webp",
+  "alt": "A nice picture of Mr. Noah, Hudson and Tanner after their Monday lesson before they started wrestling"
+}, {
+  "s": "assets/pool/p024-s.webp",
+  "l": "assets/pool/p024-l.webp",
+  "alt": "Spooky 🎃 (photo 1 of 3 from this Instagram post)"
+}, {
+  "s": "assets/pool/p025-s.webp",
+  "l": "assets/pool/p025-l.webp",
+  "alt": "Spooky 🎃 (photo 2 of 3 from this Instagram post)"
+}, {
+  "s": "assets/pool/p026-s.webp",
+  "l": "assets/pool/p026-l.webp",
+  "alt": "Spooky 🎃 (photo 3 of 3 from this Instagram post)"
+}, {
+  "s": "assets/pool/p027-s.webp",
+  "l": "assets/pool/p027-l.webp",
+  "alt": "Mr. Nico and Mr. Lincoln showing off their puzzle high scores for the beginning of the month!"
+}, {
+  "s": "assets/pool/p028-s.webp",
+  "l": "assets/pool/p028-l.webp",
+  "alt": "Mr. Aiden has been taking chess and piano lessons for a couple months. He loves playing both and learning new"
+}, {
+  "s": "assets/pool/p029-s.webp",
+  "l": "assets/pool/p029-l.webp",
+  "alt": "Mr. Harrison started taking chess lessons this month. His dad and him play together and wanted him to improve"
+}, {
+  "s": "assets/pool/p030-s.webp",
+  "l": "assets/pool/p030-l.webp",
+  "alt": "Mr. McLean joined my chess lessons about a month ago and just beat his dad! ♟️ He's got a real passion for (photo 1 of 2 from this Instagram post)"
+}, {
+  "s": "assets/pool/p031-s.webp",
+  "l": "assets/pool/p031-l.webp",
+  "alt": "Mr. McLean joined my chess lessons about a month ago and just beat his dad! ♟️ He's got a real passion for (photo 2 of 2 from this Instagram post)"
+}, {
+  "s": "assets/pool/p032-s.webp",
+  "l": "assets/pool/p032-l.webp",
+  "alt": "Mr. Lucas at his Sunday lesson :)"
+}, {
+  "s": "assets/pool/p033-s.webp",
+  "l": "assets/pool/p033-l.webp",
+  "alt": "Mr. Ollie and I have been doing online classes for almost a year and he has travelled from New Zealand to (photo 1 of 2 from this Instagram post)"
+}, {
+  "s": "assets/pool/p034-s.webp",
+  "l": "assets/pool/p034-l.webp",
+  "alt": "Mr. Ollie and I have been doing online classes for almost a year and he has travelled from New Zealand to (photo 2 of 2 from this Instagram post)"
+}, {
+  "s": "assets/pool/p035-s.webp",
+  "l": "assets/pool/p035-l.webp",
+  "alt": "Mr. Enzo joined my chess lessons two month ago and is already doing awesome and is great to teach! His dad"
+}, {
+  "s": "assets/pool/p036-s.webp",
+  "l": "assets/pool/p036-l.webp",
+  "alt": "Mr. Harjith and father Vishnu! Harjith has just started his chess lessons at 5 years old. Chess is a very"
+}, {
+  "s": "assets/pool/p037-s.webp",
+  "l": "assets/pool/p037-l.webp",
+  "alt": "Mr. Marshall and his grandma! Marshal’s mom has enlisted him into Tecumseh Chess🫡 for him to pursue his"
+}, {
+  "s": "assets/pool/p038-s.webp",
+  "l": "assets/pool/p038-l.webp",
+  "alt": "Pt. 2 from Smackdown Saturday! (photo 1 of 6 from this Instagram post)"
+}, {
+  "s": "assets/pool/p039-s.webp",
+  "l": "assets/pool/p039-l.webp",
+  "alt": "Pt. 2 from Smackdown Saturday! (photo 2 of 6 from this Instagram post)"
+}, {
+  "s": "assets/pool/p040-s.webp",
+  "l": "assets/pool/p040-l.webp",
+  "alt": "Pt. 2 from Smackdown Saturday! (photo 3 of 6 from this Instagram post)"
+}, {
+  "s": "assets/pool/p042-s.webp",
+  "l": "assets/pool/p042-l.webp",
+  "alt": "Pt. 2 from Smackdown Saturday! (photo 5 of 6 from this Instagram post)"
+}, {
+  "s": "assets/pool/p043-s.webp",
+  "l": "assets/pool/p043-l.webp",
+  "alt": "Pt. 2 from Smackdown Saturday! (photo 6 of 6 from this Instagram post)"
+}, {
+  "s": "assets/pool/p044-s.webp",
+  "l": "assets/pool/p044-l.webp",
+  "alt": "Smackdown Saturday #5 is complete. Smackdown Saturday is a mini chess tournament with some my students to (photo 1 of 5 from this Instagram post)"
+}, {
+  "s": "assets/pool/p045-s.webp",
+  "l": "assets/pool/p045-l.webp",
+  "alt": "Smackdown Saturday #5 is complete. Smackdown Saturday is a mini chess tournament with some my students to (photo 2 of 5 from this Instagram post)"
+}, {
+  "s": "assets/pool/p046-s.webp",
+  "l": "assets/pool/p046-l.webp",
+  "alt": "Smackdown Saturday #5 is complete. Smackdown Saturday is a mini chess tournament with some my students to (photo 3 of 5 from this Instagram post)"
+}, {
+  "s": "assets/pool/p047-s.webp",
+  "l": "assets/pool/p047-l.webp",
+  "alt": "Smackdown Saturday #5 is complete. Smackdown Saturday is a mini chess tournament with some my students to (photo 4 of 5 from this Instagram post)"
+}, {
+  "s": "assets/pool/p048-s.webp",
+  "l": "assets/pool/p048-l.webp",
+  "alt": "Smackdown Saturday #5 is complete. Smackdown Saturday is a mini chess tournament with some my students to (photo 5 of 5 from this Instagram post)"
+}, {
+  "s": "assets/pool/p049-s.webp",
+  "l": "assets/pool/p049-l.webp",
+  "alt": "James and Kevin have been taking lessons for over 6 months and have been amazing to teach! Both are awesome"
+}, {
+  "s": "assets/pool/p050-s.webp",
+  "l": "assets/pool/p050-l.webp",
+  "alt": "Thank you to everyone who has participated! (photo 1 of 3 from this Instagram post)"
+}, {
+  "s": "assets/pool/p051-s.webp",
+  "l": "assets/pool/p051-l.webp",
+  "alt": "Thank you to everyone who has participated! (photo 2 of 3 from this Instagram post)"
+}, {
+  "s": "assets/pool/p052-s.webp",
+  "l": "assets/pool/p052-l.webp",
+  "alt": "Thank you to everyone who has participated! (photo 3 of 3 from this Instagram post)"
+}, {
+  "s": "assets/pool/p053-s.webp",
+  "l": "assets/pool/p053-l.webp",
+  "alt": "Mr. Oliver and his Dad Mr. Scott have been taking lessons for about 6 months now and both have been terrific"
+}, {
+  "s": "assets/pool/p054-s.webp",
+  "l": "assets/pool/p054-l.webp",
+  "alt": "Nico has been taking lesson for over 6 months! Starting from not knowing anything about chess to being able"
+}, {
+  "s": "assets/pool/p055-s.webp",
+  "l": "assets/pool/p055-l.webp",
+  "alt": "Tecumseh Chess students at the studio in Tecumseh, Ontario"
+}, {
+  "s": "assets/pool/p056-s.webp",
+  "l": "assets/pool/p056-l.webp",
+  "alt": "Ms. Zoe has been taking classes for almost a year! She is amazing to teach, super kind and may be the only"
+}, {
+  "s": "assets/pool/p057-s.webp",
+  "l": "assets/pool/p057-l.webp",
+  "alt": "The student scores for puzzles has been updated! Taking the results from Puzzle Survival and the latest"
+}, {
+  "s": "assets/pool/p058-s.webp",
+  "l": "assets/pool/p058-l.webp",
+  "alt": "Neven deep in the tank"
+}, {
+  "s": "assets/pool/p059-s.webp",
+  "l": "assets/pool/p059-l.webp",
+  "alt": "Mr. Gihyeon has been taking two lessons a week for almost a year now. He started completely new to the game (photo 1 of 4 from this Instagram post)"
+}, {
+  "s": "assets/pool/p060-s.webp",
+  "l": "assets/pool/p060-l.webp",
+  "alt": "Mr. Gihyeon has been taking two lessons a week for almost a year now. He started completely new to the game (photo 2 of 4 from this Instagram post)"
+}, {
+  "s": "assets/pool/p061-s.webp",
+  "l": "assets/pool/p061-l.webp",
+  "alt": "Mr. Gihyeon has been taking two lessons a week for almost a year now. He started completely new to the game (photo 3 of 4 from this Instagram post)"
+}, {
+  "s": "assets/pool/p062-s.webp",
+  "l": "assets/pool/p062-l.webp",
+  "alt": "Mr. Gihyeon has been taking two lessons a week for almost a year now. He started completely new to the game (photo 4 of 4 from this Instagram post)"
+}, {
+  "s": "assets/pool/p063-s.webp",
+  "l": "assets/pool/p063-l.webp",
+  "alt": "Ms. Mubaraka and Ms. Nailah are sisters that have been taking lessons since August of last year. Completely (photo 1 of 2 from this Instagram post)"
+}, {
+  "s": "assets/pool/p064-s.webp",
+  "l": "assets/pool/p064-l.webp",
+  "alt": "Ms. Mubaraka and Ms. Nailah are sisters that have been taking lessons since August of last year. Completely (photo 2 of 2 from this Instagram post)"
+}, {
+  "s": "assets/pool/p065-s.webp",
+  "l": "assets/pool/p065-l.webp",
+  "alt": "Tecumseh Chess students at the studio in Tecumseh, Ontario (photo 1 of 4 from this Instagram post)"
+}, {
+  "s": "assets/pool/p066-s.webp",
+  "l": "assets/pool/p066-l.webp",
+  "alt": "Tecumseh Chess students at the studio in Tecumseh, Ontario (photo 2 of 4 from this Instagram post)"
+}, {
+  "s": "assets/pool/p067-s.webp",
+  "l": "assets/pool/p067-l.webp",
+  "alt": "Tecumseh Chess students at the studio in Tecumseh, Ontario (photo 3 of 4 from this Instagram post)"
+}, {
+  "s": "assets/pool/p068-s.webp",
+  "l": "assets/pool/p068-l.webp",
+  "alt": "Tecumseh Chess students at the studio in Tecumseh, Ontario (photo 4 of 4 from this Instagram post)"
+}, {
+  "s": "assets/pool/p069-s.webp",
+  "l": "assets/pool/p069-l.webp",
+  "alt": "Mr. Drew has been superb and a joy to teach over the last year. His growth in chess paired with his cheesy, (photo 1 of 4 from this Instagram post)"
+}, {
+  "s": "assets/pool/p070-s.webp",
+  "l": "assets/pool/p070-l.webp",
+  "alt": "Mr. Drew has been superb and a joy to teach over the last year. His growth in chess paired with his cheesy, (photo 2 of 4 from this Instagram post)"
+}, {
+  "s": "assets/pool/p071-s.webp",
+  "l": "assets/pool/p071-l.webp",
+  "alt": "Mr. Drew has been superb and a joy to teach over the last year. His growth in chess paired with his cheesy, (photo 3 of 4 from this Instagram post)"
+}, {
+  "s": "assets/pool/p072-s.webp",
+  "l": "assets/pool/p072-l.webp",
+  "alt": "Mr. Drew has been superb and a joy to teach over the last year. His growth in chess paired with his cheesy, (photo 4 of 4 from this Instagram post)"
+}, {
+  "s": "assets/pool/p073-s.webp",
+  "l": "assets/pool/p073-l.webp",
+  "alt": "Mr. Lucas has been taking lessons consistently for almost an over year now. His improvement has been"
+}, {
+  "s": "assets/pool/p074-s.webp",
+  "l": "assets/pool/p074-l.webp",
+  "alt": "Mr. Micky has been attending his chess lessons since January and has been learning amazingly. Cultivating his (photo 1 of 4 from this Instagram post)"
+}, {
+  "s": "assets/pool/p075-s.webp",
+  "l": "assets/pool/p075-l.webp",
+  "alt": "Mr. Micky has been attending his chess lessons since January and has been learning amazingly. Cultivating his (photo 2 of 4 from this Instagram post)"
+}, {
+  "s": "assets/pool/p076-s.webp",
+  "l": "assets/pool/p076-l.webp",
+  "alt": "Mr. Micky has been attending his chess lessons since January and has been learning amazingly. Cultivating his (photo 3 of 4 from this Instagram post)"
+}, {
+  "s": "assets/pool/p077-s.webp",
+  "l": "assets/pool/p077-l.webp",
+  "alt": "Mr. Micky has been attending his chess lessons since January and has been learning amazingly. Cultivating his (photo 4 of 4 from this Instagram post)"
+}, {
+  "s": "assets/pool/p078-s.webp",
+  "l": "assets/pool/p078-l.webp",
+  "alt": "Elissa and Ryan playing some chess"
+}, {
+  "s": "assets/pool/p079-s.webp",
+  "l": "assets/pool/p079-l.webp",
+  "alt": "Moments from some lessons this week (photo 1 of 3 from this Instagram post)"
+}, {
+  "s": "assets/pool/p080-s.webp",
+  "l": "assets/pool/p080-l.webp",
+  "alt": "Moments from some lessons this week (photo 2 of 3 from this Instagram post)"
+}, {
+  "s": "assets/pool/p081-s.webp",
+  "l": "assets/pool/p081-l.webp",
+  "alt": "Moments from some lessons this week (photo 3 of 3 from this Instagram post)"
+}, {
+  "s": "assets/pool/p082-s.webp",
+  "l": "assets/pool/p082-l.webp",
+  "alt": "Mr Kevin and I mid puzzles practice"
+}, {
+  "s": "assets/pool/p083-s.webp",
+  "l": "assets/pool/p083-l.webp",
+  "alt": "Michel and Neven go head to head"
+}, {
+  "s": "assets/pool/p084-s.webp",
+  "l": "assets/pool/p084-l.webp",
+  "alt": "A couple practice games with Michael and Sasha"
+}, {
+  "s": "assets/pool/p085-s.webp",
+  "l": "assets/pool/p085-l.webp",
+  "alt": "Just some chess (photo 1 of 3 from this Instagram post)"
+}, {
+  "s": "assets/pool/p086-s.webp",
+  "l": "assets/pool/p086-l.webp",
+  "alt": "Just some chess (photo 2 of 3 from this Instagram post)"
+}, {
+  "s": "assets/pool/p087-s.webp",
+  "l": "assets/pool/p087-l.webp",
+  "alt": "Just some chess (photo 3 of 3 from this Instagram post)"
+}, {
+  "s": "assets/pool/p088-s.webp",
+  "l": "assets/pool/p088-l.webp",
+  "alt": "Last weeks smack-down Saturday mini chess tournament turned out awesome ☄️ (photo 1 of 6 from this Instagram post)"
+}, {
+  "s": "assets/pool/p089-s.webp",
+  "l": "assets/pool/p089-l.webp",
+  "alt": "Last weeks smack-down Saturday mini chess tournament turned out awesome ☄️ (photo 2 of 6 from this Instagram post)"
+}, {
+  "s": "assets/pool/p090-s.webp",
+  "l": "assets/pool/p090-l.webp",
+  "alt": "Last weeks smack-down Saturday mini chess tournament turned out awesome ☄️ (photo 3 of 6 from this Instagram post)"
+}, {
+  "s": "assets/pool/p091-s.webp",
+  "l": "assets/pool/p091-l.webp",
+  "alt": "Last weeks smack-down Saturday mini chess tournament turned out awesome ☄️ (photo 4 of 6 from this Instagram post)"
+}, {
+  "s": "assets/pool/p092-s.webp",
+  "l": "assets/pool/p092-l.webp",
+  "alt": "Last weeks smack-down Saturday mini chess tournament turned out awesome ☄️ (photo 5 of 6 from this Instagram post)"
+}, {
+  "s": "assets/pool/p093-s.webp",
+  "l": "assets/pool/p093-l.webp",
+  "alt": "Last weeks smack-down Saturday mini chess tournament turned out awesome ☄️ (photo 6 of 6 from this Instagram post)"
+}, {
+  "s": "assets/pool/p094-s.webp",
+  "l": "assets/pool/p094-l.webp",
+  "alt": "Adam and Sasha playing some chess (photo 1 of 2 from this Instagram post)"
+}, {
+  "s": "assets/pool/p096-s.webp",
+  "l": "assets/pool/p096-l.webp",
+  "alt": "Awesome Second Sunday Smackdown with some awesome chess played. Everyone has learned so much and improved so (photo 1 of 7 from this Instagram post)"
+}, {
+  "s": "assets/pool/p097-s.webp",
+  "l": "assets/pool/p097-l.webp",
+  "alt": "Awesome Second Sunday Smackdown with some awesome chess played. Everyone has learned so much and improved so (photo 2 of 7 from this Instagram post)"
+}, {
+  "s": "assets/pool/p098-s.webp",
+  "l": "assets/pool/p098-l.webp",
+  "alt": "Awesome Second Sunday Smackdown with some awesome chess played. Everyone has learned so much and improved so (photo 3 of 7 from this Instagram post)"
+}, {
+  "s": "assets/pool/p099-s.webp",
+  "l": "assets/pool/p099-l.webp",
+  "alt": "Awesome Second Sunday Smackdown with some awesome chess played. Everyone has learned so much and improved so (photo 4 of 7 from this Instagram post)"
+}, {
+  "s": "assets/pool/p100-s.webp",
+  "l": "assets/pool/p100-l.webp",
+  "alt": "Awesome Second Sunday Smackdown with some awesome chess played. Everyone has learned so much and improved so (photo 5 of 7 from this Instagram post)"
+}, {
+  "s": "assets/pool/p101-s.webp",
+  "l": "assets/pool/p101-l.webp",
+  "alt": "Awesome Second Sunday Smackdown with some awesome chess played. Everyone has learned so much and improved so (photo 6 of 7 from this Instagram post)"
+}, {
+  "s": "assets/pool/p102-s.webp",
+  "l": "assets/pool/p102-l.webp",
+  "alt": "Awesome Second Sunday Smackdown with some awesome chess played. Everyone has learned so much and improved so (photo 7 of 7 from this Instagram post)"
+}, {
+  "s": "assets/pool/p103-s.webp",
+  "l": "assets/pool/p103-l.webp",
+  "alt": "Tecumseh Chess students at the studio in Tecumseh, Ontario"
+}, {
+  "s": "assets/pool/p104-s.webp",
+  "l": "assets/pool/p104-l.webp",
+  "alt": "Tecumseh Chess students at the studio in Tecumseh, Ontario"
+}, {
+  "s": "assets/pool/p105-s.webp",
+  "l": "assets/pool/p105-l.webp",
+  "alt": "Tecumseh Chess students at the studio in Tecumseh, Ontario"
+}, {
+  "s": "assets/pool/p106-s.webp",
+  "l": "assets/pool/p106-l.webp",
+  "alt": "Tecumseh Chess students at the studio in Tecumseh, Ontario"
+}, {
+  "s": "assets/pool/p107-s.webp",
+  "l": "assets/pool/p107-l.webp",
+  "alt": "Tecumseh Chess students at the studio in Tecumseh, Ontario (photo 1 of 3 from this Instagram post)"
+}, {
+  "s": "assets/pool/p108-s.webp",
+  "l": "assets/pool/p108-l.webp",
+  "alt": "Tecumseh Chess students at the studio in Tecumseh, Ontario (photo 2 of 3 from this Instagram post)"
+}, {
+  "s": "assets/pool/p109-s.webp",
+  "l": "assets/pool/p109-l.webp",
+  "alt": "Tecumseh Chess students at the studio in Tecumseh, Ontario (photo 3 of 3 from this Instagram post)"
+}, {
+  "s": "assets/pool/p110-s.webp",
+  "l": "assets/pool/p110-l.webp",
+  "alt": "Noah and Max playing some chess (photo 1 of 3 from this Instagram post)"
+}, {
+  "s": "assets/pool/p111-s.webp",
+  "l": "assets/pool/p111-l.webp",
+  "alt": "Noah and Max playing some chess (photo 2 of 3 from this Instagram post)"
+}, {
+  "s": "assets/pool/p112-s.webp",
+  "l": "assets/pool/p112-l.webp",
+  "alt": "Noah and Max playing some chess (photo 3 of 3 from this Instagram post)"
+}, {
+  "s": "assets/pool/p113-s.webp",
+  "l": "assets/pool/p113-l.webp",
+  "alt": "Elin and Gihyeon playing some chess"
+}, {
+  "s": "assets/pool/p114-s.webp",
+  "l": "assets/pool/p114-l.webp",
+  "alt": "Sasha’s mom and dad wanted him to learn the game of chess to improve his thinking skills and as a fun hobby!"
+}, {
+  "s": "assets/pool/p115-s.webp",
+  "l": "assets/pool/p115-l.webp",
+  "alt": "Luke and Lexi have been taking both math and chess lessons for the last couple weeks! Their mom Crystal is"
+}, {
+  "s": "assets/pool/p116-s.webp",
+  "l": "assets/pool/p116-l.webp",
+  "alt": "Shaayan and Suvaan both have been learning chess for a couple months now. Having fun and learning at the same"
+}, {
+  "s": "assets/pool/p167-s.webp",
+  "l": "assets/pool/p167-l.webp",
+  "alt": "Ben and his awesome mom Sherri! Ben has been taking math lessons for a couple months preparing for his"
+}, {
+  "s": "assets/pool/p168-s.webp",
+  "l": "assets/pool/p168-l.webp",
+  "alt": "Max and Xavier playin chess. Both have been killing it at their lessons recently."
+}, {
+  "s": "assets/pool/p169-s.webp",
+  "l": "assets/pool/p169-l.webp",
+  "alt": "Michelle and Elliot enjoying some chess (photo 1 of 2 from this Instagram post)"
+}, {
+  "s": "assets/pool/p170-s.webp",
+  "l": "assets/pool/p170-l.webp",
+  "alt": "Michelle and Elliot enjoying some chess (photo 2 of 2 from this Instagram post)"
+}, {
+  "s": "assets/pool/p171-s.webp",
+  "l": "assets/pool/p171-l.webp",
+  "alt": "Thank you to everyone who’s been a part so far!"
+}, {
+  "s": "assets/pool/p172-s.webp",
+  "l": "assets/pool/p172-l.webp",
+  "alt": "Aiden has a passion for chess at his early age, lets see it! (photo 1 of 2 from this Instagram post)"
+}, {
+  "s": "assets/pool/p173-s.webp",
+  "l": "assets/pool/p173-l.webp",
+  "alt": "Aiden has a passion for chess at his early age, lets see it! (photo 2 of 2 from this Instagram post)"
+}, {
+  "s": "assets/pool/p174-s.webp",
+  "l": "assets/pool/p174-l.webp",
+  "alt": "My Lebanese and Italian friends; Chris and Filippo. I teach them chess, they teach me words that I pronounce (photo 1 of 3 from this Instagram post)"
+}, {
+  "s": "assets/pool/p175-s.webp",
+  "l": "assets/pool/p175-l.webp",
+  "alt": "My Lebanese and Italian friends; Chris and Filippo. I teach them chess, they teach me words that I pronounce (photo 2 of 3 from this Instagram post)"
+}, {
+  "s": "assets/pool/p176-s.webp",
+  "l": "assets/pool/p176-l.webp",
+  "alt": "My Lebanese and Italian friends; Chris and Filippo. I teach them chess, they teach me words that I pronounce (photo 3 of 3 from this Instagram post)"
+}, {
+  "s": "assets/pool/p177-s.webp",
+  "l": "assets/pool/p177-l.webp",
+  "alt": "Tuesdays lesson. Practicing over the board games. This is different than the puzzles we do online. Different"
+}, {
+  "s": "assets/pool/p178-s.webp",
+  "l": "assets/pool/p178-l.webp",
+  "alt": "Another fun smackdown Saturday (photo 1 of 6 from this Instagram post)"
+}, {
+  "s": "assets/pool/p179-s.webp",
+  "l": "assets/pool/p179-l.webp",
+  "alt": "Another fun smackdown Saturday (photo 2 of 6 from this Instagram post)"
+}, {
+  "s": "assets/pool/p180-s.webp",
+  "l": "assets/pool/p180-l.webp",
+  "alt": "Another fun smackdown Saturday (photo 3 of 6 from this Instagram post)"
+}, {
+  "s": "assets/pool/p181-s.webp",
+  "l": "assets/pool/p181-l.webp",
+  "alt": "Another fun smackdown Saturday (photo 4 of 6 from this Instagram post)"
+}, {
+  "s": "assets/pool/p182-s.webp",
+  "l": "assets/pool/p182-l.webp",
+  "alt": "Another fun smackdown Saturday (photo 5 of 6 from this Instagram post)"
+}, {
+  "s": "assets/pool/p184-s.webp",
+  "l": "assets/pool/p184-l.webp",
+  "alt": "Rowan, Lucas & Hendricks, the energy I see from these guys playing chess is unseen…"
+}, {
+  "s": "assets/pool/p185-s.webp",
+  "l": "assets/pool/p185-l.webp",
+  "alt": "Jarred & Jalen in their weekly chess match duelling it out! (photo 1 of 4 from this Instagram post)"
+}, {
+  "s": "assets/pool/p186-s.webp",
+  "l": "assets/pool/p186-l.webp",
+  "alt": "Jarred & Jalen in their weekly chess match duelling it out! (photo 2 of 4 from this Instagram post)"
+}, {
+  "s": "assets/pool/p187-s.webp",
+  "l": "assets/pool/p187-l.webp",
+  "alt": "Jarred & Jalen in their weekly chess match duelling it out! (photo 3 of 4 from this Instagram post)"
+}, {
+  "s": "assets/pool/p188-s.webp",
+  "l": "assets/pool/p188-l.webp",
+  "alt": "Jarred & Jalen in their weekly chess match duelling it out! (photo 4 of 4 from this Instagram post)"
+}, {
+  "s": "assets/pool/p189-s.webp",
+  "l": "assets/pool/p189-l.webp",
+  "alt": "Tecumseh Chess students at the studio in Tecumseh, Ontario (photo 1 of 5 from this Instagram post)"
+}, {
+  "s": "assets/pool/p190-s.webp",
+  "l": "assets/pool/p190-l.webp",
+  "alt": "Tecumseh Chess students at the studio in Tecumseh, Ontario (photo 2 of 5 from this Instagram post)"
+}, {
+  "s": "assets/pool/p191-s.webp",
+  "l": "assets/pool/p191-l.webp",
+  "alt": "Tecumseh Chess students at the studio in Tecumseh, Ontario (photo 3 of 5 from this Instagram post)"
+}, {
+  "s": "assets/pool/p192-s.webp",
+  "l": "assets/pool/p192-l.webp",
+  "alt": "Tecumseh Chess students at the studio in Tecumseh, Ontario (photo 4 of 5 from this Instagram post)"
+}, {
+  "s": "assets/pool/p193-s.webp",
+  "l": "assets/pool/p193-l.webp",
+  "alt": "Tecumseh Chess students at the studio in Tecumseh, Ontario (photo 5 of 5 from this Instagram post)"
+}, {
+  "s": "assets/pool/p194-s.webp",
+  "l": "assets/pool/p194-l.webp",
+  "alt": "The OGs playing on the board. The skill level increase from when they started is outstanding from Both Logan"
+}, {
+  "s": "assets/pool/p195-s.webp",
+  "l": "assets/pool/p195-l.webp",
+  "alt": "Tecumseh Chess students at the studio in Tecumseh, Ontario"
+}, {
+  "s": "assets/pool/p196-s.webp",
+  "l": "assets/pool/p196-l.webp",
+  "alt": "Gray coming in for his intro lesson to learn chess and have some croissants 🥐♟️"
+}, {
+  "s": "assets/pool/p197-s.webp",
+  "l": "assets/pool/p197-l.webp",
+  "alt": "Tecumseh Chess students at the studio in Tecumseh, Ontario"
+}, {
+  "s": "assets/pool/p198-s.webp",
+  "l": "assets/pool/p198-l.webp",
+  "alt": "Raman was super excited to come in for his private intro lesson and learn the basics and tactics of the game (photo 1 of 3 from this Instagram post)"
+}, {
+  "s": "assets/pool/p199-s.webp",
+  "l": "assets/pool/p199-l.webp",
+  "alt": "Raman was super excited to come in for his private intro lesson and learn the basics and tactics of the game (photo 2 of 3 from this Instagram post)"
+}, {
+  "s": "assets/pool/p200-s.webp",
+  "l": "assets/pool/p200-l.webp",
+  "alt": "Raman was super excited to come in for his private intro lesson and learn the basics and tactics of the game (photo 3 of 3 from this Instagram post)"
+}, {
+  "s": "assets/pool/p201-s.webp",
+  "l": "assets/pool/p201-l.webp",
+  "alt": "Kyle and Anhad learning some chess earlier this year (photo 1 of 2 from this Instagram post)"
+}, {
+  "s": "assets/pool/p202-s.webp",
+  "l": "assets/pool/p202-l.webp",
+  "alt": "Kyle and Anhad learning some chess earlier this year (photo 2 of 2 from this Instagram post)"
+}, {
+  "s": "assets/pool/p203-s.webp",
+  "l": "assets/pool/p203-l.webp",
+  "alt": "Confidence is the quiet strength within you that believes you can face any challenge, learn from any mistake,"
+}, {
+  "s": "assets/pool/p204-s.webp",
+  "l": "assets/pool/p204-l.webp",
+  "alt": "Emerson and Daniel Battling It Out!!"
+}, {
+  "s": "assets/pool/p205-s.webp",
+  "l": "assets/pool/p205-l.webp",
+  "alt": "Ethan practicing his chess skills on a chilly Thursday"
+}, {
+  "s": "assets/pool/p206-s.webp",
+  "l": "assets/pool/p206-l.webp",
+  "alt": "Tecumseh Chess students at the studio in Tecumseh, Ontario (photo 1 of 4 from this Instagram post)"
+}, {
+  "s": "assets/pool/p210-s.webp",
+  "l": "assets/pool/p210-l.webp",
+  "alt": "Some Saturday Chess (photo 1 of 5 from this Instagram post)"
+}, {
+  "s": "assets/pool/p212-s.webp",
+  "l": "assets/pool/p212-l.webp",
+  "alt": "Some Saturday Chess (photo 3 of 5 from this Instagram post)"
+}, {
+  "s": "assets/pool/p214-s.webp",
+  "l": "assets/pool/p214-l.webp",
+  "alt": "Some Saturday Chess (photo 5 of 5 from this Instagram post)"
+}, {
+  "s": "assets/pool/p215-s.webp",
+  "l": "assets/pool/p215-l.webp",
+  "alt": "Parthiv vs. Anhad Both players bring such finesse to the chess board."
+}, {
+  "s": "assets/pool/p216-s.webp",
+  "l": "assets/pool/p216-l.webp",
+  "alt": "Ethan and Edmon playing some chess together"
+}, {
+  "s": "assets/pool/p217-s.webp",
+  "l": "assets/pool/p217-l.webp",
+  "alt": "In one chess game there is over 10^40 possible positions. Through this never ending forest of uncertainty"
+}, {
+  "s": "assets/pool/p218-s.webp",
+  "l": "assets/pool/p218-l.webp",
+  "alt": "Ethan inscribing the deep tactical strategies of the Guggi Piano into his opponents"
+}, {
+  "s": "assets/pool/p219-s.webp",
+  "l": "assets/pool/p219-l.webp",
+  "alt": "Partiv vs Clarkson; there battle will be legendary"
+}, {
+  "s": "assets/pool/p220-s.webp",
+  "l": "assets/pool/p220-l.webp",
+  "alt": "Just some of the boys training 🥱 #theboardroom (photo 1 of 4 from this Instagram post)"
+}, {
+  "s": "assets/pool/p221-s.webp",
+  "l": "assets/pool/p221-l.webp",
+  "alt": "Just some of the boys training 🥱 #theboardroom (photo 2 of 4 from this Instagram post)"
+}, {
+  "s": "assets/pool/p222-s.webp",
+  "l": "assets/pool/p222-l.webp",
+  "alt": "Just some of the boys training 🥱 #theboardroom (photo 3 of 4 from this Instagram post)"
+}, {
+  "s": "assets/pool/p223-s.webp",
+  "l": "assets/pool/p223-l.webp",
+  "alt": "Just some of the boys training 🥱 #theboardroom (photo 4 of 4 from this Instagram post)"
+}, {
+  "s": "assets/pool/p224-s.webp",
+  "l": "assets/pool/p224-l.webp",
+  "alt": "Avner practicing and playing some games with Lucas #theboardroom"
+}, {
+  "s": "assets/pool/p225-s.webp",
+  "l": "assets/pool/p225-l.webp",
+  "alt": "Sanika gives a wicked mate with the queen!"
+}, {
+  "s": "assets/pool/p226-s.webp",
+  "l": "assets/pool/p226-l.webp",
+  "alt": "Holy what a checkmate from Liam #theboardroom (photo 1 of 2 from this Instagram post)"
+}, {
+  "s": "assets/pool/p227-s.webp",
+  "l": "assets/pool/p227-l.webp",
+  "alt": "Holy what a checkmate from Liam #theboardroom (photo 2 of 2 from this Instagram post)"
+}];
+var POOL_SHOW = 25;
+function poolLightMode() {
+  var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (!c) return false;
+  if (c.saveData) return true;
+  if (c.type === 'cellular') return true;
+  var et = c.effectiveType || '';
+  return et === 'slow-2g' || et === '2g' || et === '3g';
+}
+function poolApplyMode() {
+  var t = carouselTrack();
+  if (!t) return;
+  var light = poolLightMode();
+  var imgs = t.querySelectorAll('img[data-l]');
+  for (var i = 0; i < imgs.length; i++) {
+    var im = imgs[i];
+    if (!im.getAttribute('data-on')) continue;
+    if (im.naturalWidth) continue;
+    if (light) {
+      im.removeAttribute('srcset');
+      im.removeAttribute('sizes');
+      if (im.getAttribute('src') !== im.getAttribute('data-s')) __tunnel.setUrlProp(im, "src", im.getAttribute('data-s'));
+    } else {
+      __tunnel.setAttr(im, 'srcset', im.getAttribute('data-s') + ' 720w, ' + im.getAttribute('data-l') + ' 1280w');
+      __tunnel.setAttr(im, 'sizes', '100vw');
+    }
+  }
+}
+function poolAltEsc(s) {
+  return s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+}
+function buildCarouselSlides() {
+  var t = carouselTrack();
+  if (!t || !PHOTO_POOL.length) return;
+  var idxs = [];
+  for (var i = 0; i < PHOTO_POOL.length; i++) idxs.push(i);
+  for (var fi = idxs.length - 1; fi > 0; fi--) {
+    var fj = Math.floor(Math.random() * (fi + 1));
+    var tmp = idxs[fi];
+    idxs[fi] = idxs[fj];
+    idxs[fj] = tmp;
+  }
+  var show = idxs.slice(0, Math.min(POOL_SHOW, idxs.length));
+  var html = '';
+  for (var k = 0; k < show.length; k++) {
+    var p = PHOTO_POOL[show[k]];
+    html += '<figure class="carousel-slide"><img' + (k === 0 ? ' src="' + p.s + '" data-on="1"' : '') + ' data-s="' + p.s + '" data-l="' + p.l + '" alt="' + poolAltEsc(p.alt) + '" loading="' + (k === 0 ? 'eager' : 'lazy') + '" /></figure>';
+  }
+  __tunnel.setInnerHTML(t, html, "innerHTML");
+  poolApplyMode();
+}
+function carouselInit() {
+  var t = carouselTrack();
+  var inner = document.getElementById('dots-inner');
+  var box = document.querySelector('.front-carousel');
+  if (!t || !inner) return;
+  buildCarouselSlides();
+  var n = t.children.length;
+  if (n < 2) return;
+  carouselN = n;
+  var firstClone = t.children[0].cloneNode(true);
+  var lastClone = t.children[n - 1].cloneNode(true);
+  [firstClone, lastClone].forEach(function (cl) {
+    __tunnel.setAttr(cl, 'aria-hidden', 'true');
+    var img = cl.querySelector('img');
+    if (img) {
+      __tunnel.setAttr(img, 'loading', 'lazy');
+      img.alt = '';
+    }
+  });
+  t.appendChild(firstClone);
+  t.insertBefore(lastClone, t.firstChild);
+  carouselWin = -1;
+  t.scrollLeft = t.clientWidth;
+  var ticking = false;
+  t.addEventListener('scroll', function () {
+    clearTimeout(carouselSettleTimer);
+    carouselSettleTimer = setTimeout(carouselSettle, 130);
+    if (ticking) return;
+    ticking = true;
+    setTimeout(function () {
+      carouselSync();
+      ticking = false;
+    }, 60);
+  }, {
+    passive: true
+  });
+  function hold() {
+    carouselHoldUntil = Date.now() + 10000;
+  }
+  if (box) {
+    box.addEventListener('pointerdown', hold);
+    box.addEventListener('touchstart', hold, {
+      passive: true
+    });
+    box.addEventListener('focusin', hold);
+  }
+  window.addEventListener('resize', function () {
+    carouselJump(carouselIdx + 1);
+  });
+  var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (conn && conn.addEventListener) conn.addEventListener('change', poolApplyMode);
+  carouselSync();
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && n > 1) {
+    setInterval(function () {
+      if (document.hidden) return;
+      if (Date.now() < carouselHoldUntil) return;
+      carouselAdvance();
+    }, 4000);
+  }
+}
+var RAW = [["McLean", 1190], ["Elissa", 829], ["Enzo", 1720], ["Oliver", 1850], ["Gabe", 1611], ["Scott", 1821], ["Luca", 1302], ["Mickey", 1277], ["Zoe", 1921], ["Nicholas", 979], ["Drew", 1560], ["Lincoln", 1024], ["Nico", 1400], ["Xavier", 1338], ["Mubarakah", 1400], ["Kevin", 1630], ["Nailah", 1280], ["London", 1890], ["Lucas J", 1550], ["Grayson", 1030], ["Neven", 1295], ["Marshall", 2190], ["Sasha", 2030], ["Joey", 512], ["Richard", 1345], ["Ian", 1610], ["Fiona", 310], ["Gihyeon", null]];
+var COLORS = ["#2f9e44", "#97742f", "#1f7a6d", "#b3541e", "#3d5a99", "#7a3b69", "#5b7a29", "#9e2f3f", "#1eab4f", "#8a6d3b", "#2f5d8a", "#5e4b8b"];
+var FOCUS = ["Forks and pins", "Checkmate patterns", "Rook endgames", "Opening basics: control the centre", "Pins and skewers", "Thinking before moving", "Keeping pieces safe", "Playing a full game on the clock"];
+var TOPICS = [["♞", "Tactics: Knight forks", "Worked through fork puzzles and looked for forks in a practice game.", "Great focus"], ["♜", "Rook endgames", "Practised pushing a passed pawn with the rook behind it.", "New skill"], ["♟", "Opening basics", "Reviewed controlling the centre and developing pieces before attacking.", "Completed"], ["♛", "Checkmate patterns", "Practised common checkmate patterns and mate in one puzzles.", "Star lesson"], ["♝", "Pins and skewers", "Worked through pin and skewer puzzles, then tried them in a training game.", "In progress"], ["♟", "Keeping pieces safe", "Practised spotting hanging pieces before choosing a move.", "Completed"]];
+function seeded(n) {
+  var x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+}
+function fmt(n) {
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+function levelFor(score) {
+  if (score === null) return "No score yet";
+  if (score < 200) return "Pawn";
+  if (score < 400) return "Pawn+";
+  if (score < 600) return "Knight";
+  if (score < 800) return "Bishop";
+  if (score < 1000) return "Rook";
+  if (score < 1200) return "King";
+  return "Queen";
+}
+var KIDS = [];
+var DATA = {};
+var SUMMARY = {};
+var KEY_INDEX = {};
+function kidKey(name) {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+function genSummary(i, score) {
+  var lessonsDone = 8 + Math.floor(seeded(i * 3 + 1) * 24);
+  var pb = 24 + Math.floor(seeded(i * 5 + 3) * 48);
+  var puzzlesByMonth = [pb, pb + 6 + Math.floor(seeded(i + 11) * 10), pb + 14 + Math.floor(seeded(i + 21) * 12), pb + 22 + Math.floor(seeded(i + 31) * 14)];
+  var puzzlesTotal = puzzlesByMonth.reduce(function (a, b) {
+    return a + b;
+  }, 0);
+  var wins = 7 + Math.floor(seeded(i * 9 + 1) * 12),
+    draws = 2 + Math.floor(seeded(i * 9 + 2) * 5),
+    losses = 4 + Math.floor(seeded(i * 9 + 3) * 7);
+  var puzzleRating = score === null ? 650 + Math.floor(seeded(i * 17 + 5) * 450) : Math.round(score * (0.92 + seeded(i * 17 + 5) * 0.3));
+  var rating = score === null ? [] : [Math.round(score * 0.82), Math.round(score * 0.88), Math.round(score * 0.94), score];
+  var highestGame = rating.length ? Math.max.apply(null, rating) : null;
+  var currentRating = highestGame === null ? null : Math.round((puzzleRating + highestGame) / 2);
+  return {
+    xp: puzzlesTotal * 10 + (wins + draws + losses) * 25 + lessonsDone * 50,
+    currentRating: currentRating,
+    level: levelFor(score)
+  };
+}
+function genData(i) {
+  var name = RAW[i][0],
+    score = RAW[i][1];
+  var key = kidKey(name);
+  var level = levelFor(score);
+  var rating = score === null ? [] : [Math.round(score * 0.82), Math.round(score * 0.88), Math.round(score * 0.94), score];
+  var lessonsDone = 8 + Math.floor(seeded(i * 3 + 1) * 24);
+  var MONTH_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var startD = new Date(2026, 11, 9);
+  startD.setDate(startD.getDate() - (lessonsDone - 1) * 7);
+  var started = MONTH_SHORT[startD.getMonth()] + " " + startD.getDate() + ", " + startD.getFullYear();
+  var streakWks = 2 + Math.floor(seeded(i * 3 + 2) * 5);
+  var pb = 24 + Math.floor(seeded(i * 5 + 3) * 48);
+  var puzzlesByMonth = [pb, pb + 6 + Math.floor(seeded(i + 11) * 10), pb + 14 + Math.floor(seeded(i + 21) * 12), pb + 22 + Math.floor(seeded(i + 31) * 14)];
+  var puzzlesTotal = puzzlesByMonth.reduce(function (a, b) {
+    return a + b;
+  }, 0);
+  var practiceWeekly = [25 + Math.floor(seeded(i * 7 + 1) * 40), 25 + Math.floor(seeded(i * 7 + 2) * 45), 20 + Math.floor(seeded(i * 7 + 3) * 40), 30 + Math.floor(seeded(i * 7 + 4) * 50)];
+  var practiceWeeks = [];
+  var practiceCum = 0;
+  practiceWeekly.forEach(function (v) {
+    practiceCum += v;
+    practiceWeeks.push(practiceCum);
+  });
+  var wins = 7 + Math.floor(seeded(i * 9 + 1) * 12),
+    draws = 2 + Math.floor(seeded(i * 9 + 2) * 5),
+    losses = 4 + Math.floor(seeded(i * 9 + 3) * 7);
+  var sBase = score === null ? 45 : Math.min(78, 34 + Math.round(score / 45));
+  var skills = [["Openings", 0], ["Tactics", 0], ["Checkmates", 0], ["Endgames", 0], ["Thinking before moving", 0]].map(function (s, j) {
+    var v = Math.max(25, Math.min(95, sBase + Math.floor(seeded(i * 13 + j * 7) * 24) - 10));
+    var gain = 6 + Math.floor(seeded(i * 23 + j * 5 + 2) * 12);
+    var start = Math.max(15, v - gain);
+    return [s[0], v, start];
+  });
+  var puzzleRating = score === null ? 650 + Math.floor(seeded(i * 17 + 5) * 450) : Math.round(score * (0.92 + seeded(i * 17 + 5) * 0.3));
+  var puzzleRatingHist = [Math.round(puzzleRating * 0.82), Math.round(puzzleRating * 0.88), Math.round(puzzleRating * 0.94), puzzleRating];
+  var highestGame = rating.length ? Math.max.apply(null, rating) : null;
+  var currentRating = highestGame === null ? null : Math.round((puzzleRating + highestGame) / 2);
+  var tBase = score === null ? 48 : Math.min(80, 36 + Math.round(score / 48));
+  var traits = [["Planning", 0], ["Patience", 0], ["Creativity", 0], ["Resilience", 0], ["Intuition", 0]].map(function (t, j) {
+    var v = Math.max(25, Math.min(96, tBase + Math.floor(seeded(i * 19 + j * 11) * 26) - 12));
+    var gain = 9 + Math.floor(seeded(i * 29 + j * 7 + 3) * 11);
+    var h0 = Math.max(15, v - gain);
+    var h1 = Math.max(15, Math.round(h0 + gain * 0.35));
+    var h2 = Math.max(15, Math.round(h0 + gain * 0.7));
+    return [t[0], v, [h0, h1, h2, v]];
+  });
+  var lessons = [0, 1, 2].map(function (k) {
+    var tp = TOPICS[(i + k) % TOPICS.length];
+    var dates = ["Dec 2", "Nov 25", "Nov 18"];
+    return {
+      icon: tp[0],
+      title: dates[k] + " • " + tp[1],
+      desc: tp[2],
+      tag: tp[3]
+    };
+  });
+  var first = name.split(" ")[0];
+  var notes = [{
+    date: "Dec 9",
+    text: first + " is making steady progress and thinking more before moving. The current focus is " + FOCUS[i % FOCUS.length].toLowerCase() + ", and it is starting to show in practice games."
+  }, {
+    date: "Nov 11",
+    text: "Good habits are building: checking whether pieces are safe, and slowing down in harder positions. We will keep working on patience once the position gets complicated."
+  }, {
+    date: "Oct 14",
+    text: "Solid effort in lessons. " + first + " is developing pieces before attacking and asking good questions when a position is unclear."
+  }];
+  var focus = FOCUS[i % FOCUS.length];
+  var gamesTotal = wins + draws + losses;
+  var gWeights = [0, 1, 2, 3].map(function (m) {
+    return 1 + seeded(i * 41 + m * 3 + 2) * 2;
+  });
+  var gSum = gWeights.reduce(function (a, b) {
+    return a + b;
+  }, 0);
+  var gamesByMonth = [];
+  var gAcc = 0;
+  for (var gm = 0; gm < 3; gm++) {
+    var gv = Math.round(gamesTotal * gWeights[gm] / gSum);
+    gamesByMonth.push(gv);
+    gAcc += gv;
+  }
+  gamesByMonth.push(gamesTotal - gAcc);
+  var acctBase = score === null ? null : score < 400 ? 200 : score < 800 ? 600 : 800;
+  var gameRatingHist = [];
+  if (acctBase !== null) {
+    var gDeltas = [];
+    for (var gm2 = 0; gm2 < 4; gm2++) {
+      var gCount = gamesByMonth[gm2];
+      var gWinShare = 0.35 + seeded(i * 53 + gm2 * 7 + 4) * 0.45;
+      var gWins = Math.round(gCount * gWinShare);
+      var gLosses = gCount - gWins;
+      gDeltas.push(Math.round((gWins - gLosses) * 9 + (seeded(i * 59 + gm2 * 3 + 1) - 0.5) * 16));
+    }
+    if (gDeltas.every(function (x) {
+      return x >= 0;
+    })) {
+      gDeltas[1] = -(10 + Math.floor(seeded(i * 61 + 3) * 18));
+    }
+    var gRating = acctBase;
+    gDeltas.forEach(function (dl) {
+      gRating = Math.max(100, gRating + dl);
+      gameRatingHist.push(gRating);
+    });
+  }
+  var gameRatingMonthly = [];
+  var gameRatingLabels = [];
+  if (acctBase !== null && gameRatingHist.length) {
+    var targetFinal = gameRatingHist[gameRatingHist.length - 1];
+    var endY = 2026,
+      endM = 11;
+    var nMonths = (endY - startD.getFullYear()) * 12 + (endM - startD.getMonth()) + 1;
+    if (nMonths < 2) nMonths = 2;
+    var rawDeltas = [];
+    var rawSum = 0;
+    for (var mo = 1; mo < nMonths; mo++) {
+      var rd = Math.round((seeded(i * 67 + mo * 13 + 5) - 0.45) * 44);
+      rawDeltas.push(rd);
+      rawSum += rd;
+    }
+    var corr = targetFinal - acctBase - rawSum;
+    var per = nMonths > 1 ? Math.round(corr / (nMonths - 1)) : 0;
+    var rem = corr - per * rawDeltas.length;
+    rawDeltas = rawDeltas.map(function (dl) {
+      return dl + per;
+    });
+    if (rawDeltas.length) rawDeltas[rawDeltas.length - 1] += rem;
+    if (rawDeltas.length > 2 && rawDeltas.every(function (x) {
+      return x >= 0;
+    })) {
+      var midM = Math.floor(rawDeltas.length / 2);
+      rawDeltas[midM] -= 30;
+      rawDeltas[rawDeltas.length - 1] += 30;
+    }
+    var mRating = acctBase;
+    for (var mo2 = 0; mo2 < nMonths; mo2++) {
+      if (mo2 > 0) {
+        mRating = Math.max(100, mRating + rawDeltas[mo2 - 1]);
+      }
+      if (mo2 === nMonths - 1) {
+        mRating = targetFinal;
+      }
+      gameRatingMonthly.push(mRating);
+      var mDate = new Date(startD.getFullYear(), startD.getMonth() + mo2, 1);
+      gameRatingLabels.push(MONTH_SHORT[mDate.getMonth()]);
+    }
+  }
+  var xp = puzzlesTotal * 10 + gamesTotal * 25 + lessonsDone * 50;
+  var bestStreak = 6 + Math.floor(seeded(i * 31 + 7) * 13);
+  var mateMoves = 17 + Math.floor(seeded(i * 31 + 8) * 22);
+  var biggestWin = score === null ? 900 + Math.floor(seeded(i * 31 + 9) * 500) : Math.round((score + 120 + seeded(i * 31 + 9) * 260) / 10) * 10;
+  DATA[key] = {
+    started: started,
+    xp: xp,
+    bests: {
+      streak: bestStreak,
+      mate: mateMoves,
+      win: biggestWin
+    },
+    gameScore: score,
+    puzzleRating: puzzleRating,
+    currentRating: currentRating,
+    traits: traits,
+    workingOn: focus,
+    level: level,
+    levelNote: score === null ? "No score was recorded for " + first + " yet, so no level is assigned. It will appear here once a score is recorded." : level + " level is based on a current rating of " + fmt(score) + ".",
+    nextMonth: "Dec",
+    nextDay: String(9 + i % 14),
+    nextDow: "Next",
+    nextTitle: "Next scheduled lesson",
+    nextMeta: "With Coach Hasan • In person • Tecumseh Chess studio",
+    nextFocus: "<b>Focus for the next lesson:</b> " + focus + ".",
+    stats: {
+      lessons: String(lessonsDone),
+      streak: streakWks + " wks",
+      puzzles: String(puzzlesTotal)
+    },
+    rating: rating,
+    gameRatingHist: gameRatingMonthly,
+    gameRatingLabels: gameRatingLabels,
+    acctBase: acctBase,
+    puzzleRatingHist: puzzleRatingHist,
+    puzzlesByMonth: puzzlesByMonth,
+    gamesByMonth: gamesByMonth,
+    practiceWeeks: practiceWeeks,
+    results: {
+      w: wins,
+      d: draws,
+      l: losses
+    },
+    skills: skills,
+    lessons: lessons,
+    notes: notes
+  };
+}
+RAW.forEach(function (r, i) {
+  var name = r[0],
+    score = r[1];
+  var key = kidKey(name);
+  KEY_INDEX[key] = i;
+  var detail = score === null ? "Tecumseh Chess student \u2022 No score on the board yet" : "Tecumseh Chess student \u2022 Rating " + fmt(score);
+  KIDS.push({
+    key: key,
+    name: name,
+    detail: detail,
+    color: COLORS[i % COLORS.length],
+    initial: name.charAt(0)
+  });
+  SUMMARY[key] = genSummary(i, score);
+});
+function ensureData(key) {
+  if (!DATA[key]) genData(KEY_INDEX[key]);
+  return DATA[key];
+}
+var currentKid = "mclean";
+var KID_PHOTOS = {
+  "lincoln": "assets/kids/lincoln.webp",
+  "mclean": "assets/kids/mclean.webp",
+  "lucas-j": "assets/kids/lucas-j.webp",
+  "enzo": "assets/kids/enzo.webp",
+  "marshall": "assets/kids/marshall.webp",
+  "kevin": "assets/kids/kevin.webp",
+  "nico": "assets/kids/nico.webp",
+  "zoe": "assets/kids/zoe.webp",
+  "neven": "assets/kids/neven.webp",
+  "gihyeon": "assets/kids/gihyeon.webp",
+  "drew": "assets/kids/drew.webp",
+  "mickey": "assets/kids/mickey.webp",
+  "elissa": "assets/kids/elissa.webp",
+  "sasha": "assets/kids/sasha.webp",
+  "xavier": "assets/kids/xavier.webp",
+  "oliver": "assets/kids/oliver.webp",
+  "mubarakah": "assets/kids/mubarakah.webp",
+  "nailah": "assets/kids/nailah.webp",
+  "grayson": "assets/kids/grayson.webp"
+};
+var profilePhotoSrc = null;
+var profileInView = false;
+function loadProfilePhoto() {
+  var wrap = document.getElementById('profile-intro');
+  var img = document.getElementById('intro-photo');
+  if (img && profilePhotoSrc) {
+    if (wrap) wrap.hidden = false;
+    if (!img.getAttribute('src')) __tunnel.setUrlProp(img, "src", profilePhotoSrc);
+  }
+}
+function unloadProfilePhoto() {
+  var img = document.getElementById('intro-photo');
+  if (img) img.removeAttribute('src');
+  var wrap = document.getElementById('profile-intro');
+  if (wrap) wrap.hidden = true;
+  if (currentKid && DATA[currentKid]) delete DATA[currentKid];
+}
+function watchProfile() {
+  var host = document.getElementById('profile');
+  if (!host) return;
+  if (!('IntersectionObserver' in window)) {
+    profileInView = true;
+    return;
+  }
+  new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      profileInView = e.isIntersecting;
+      if (profileInView) loadProfilePhoto();else unloadProfilePhoto();
+    });
+  }, {
+    threshold: 0
+  }).observe(host);
+}
+function lineChart(values, labels, caption) {
+  var w = 340,
+    h = 196,
+    pl = 36,
+    pr = 14,
+    pt = 26,
+    pb = 28;
+  var minV = Math.min.apply(null, values),
+    maxV = Math.max.apply(null, values);
+  var lo = Math.floor((minV - 50) / 50) * 50,
+    hi = Math.ceil((maxV + 50) / 50) * 50;
+  if (lo < 0 && minV >= 0) {
+    lo = 0;
+  }
+  if (hi - lo < 100) {
+    hi = lo + 100;
+  }
+  var iw = w - pl - pr,
+    ih = h - pt - pb;
+  function X(i) {
+    return pl + iw * i / (values.length - 1);
+  }
+  function Y(v) {
+    return pt + ih * (1 - (v - lo) / (hi - lo));
+  }
+  var pts = values.map(function (v, i) {
+    return X(i).toFixed(1) + "," + Y(v).toFixed(1);
+  }).join(" ");
+  var dotR = values.length > 10 ? 3 : 5.5;
+  var dots = values.map(function (v, i) {
+    return '<circle cx="' + X(i) + '" cy="' + Y(v) + '" r="' + dotR + '" fill="#2f9e44" stroke="#fff" stroke-width="' + (values.length > 10 ? 1.2 : 2) + '"/>';
+  }).join("");
+  var grid = [lo, Math.round((lo + hi) / 2), hi].map(function (g) {
+    return '<line x1="' + pl + '" y1="' + Y(g) + '" x2="' + (w - pr) + '" y2="' + Y(g) + '" stroke="var(--line)" stroke-width="1"/>' + '<text class="svg-muted" x="' + (pl - 6) + '" y="' + (Y(g) + 4) + '" text-anchor="end" font-size="11" font-weight="700">' + g + '</text>';
+  }).join("");
+  var labStep = Math.max(1, Math.ceil((values.length - 1) / 4));
+  var labs = labels.map(function (m, i) {
+    if (values.length > 5 && i !== 0 && i !== values.length - 1 && i % labStep !== 0) return "";
+    return '<text class="svg-muted" x="' + X(i) + '" y="' + (h - 6) + '" text-anchor="middle" font-size="12" font-weight="700">' + m + '</text>';
+  }).join("");
+  var first = '<text class="svg-ink" x="' + X(0) + '" y="' + (Y(values[0]) - 12) + '" text-anchor="middle" font-size="13" font-weight="800">' + values[0] + '</text>';
+  var last = '<text class="svg-ink" x="' + X(values.length - 1) + '" y="' + (Y(values[values.length - 1]) - 12) + '" text-anchor="middle" font-size="13" font-weight="800">' + values[values.length - 1] + '</text>';
+  return '<svg class="chart" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + caption + '">' + grid + '<polyline fill="none" stroke="#2f9e44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="' + pts + '"/>' + dots + labs + first + last + '</svg>' + '<p style="font-size:14px;color:var(--muted);margin:8px 0 0"><svg width="30" height="23" viewBox="0 0 52 40" fill="none" aria-hidden="true" style="color:var(--sage);vertical-align:-6px;margin-right:5px"><path d="M6 6 C 22 30, 34 32, 44 22" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M36 20 L 45 21 L 42 30" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b style="color:var(--ink)">' + caption + '</b></p>';
+}
+function barChart(values, labels, color, unit, caption) {
+  var w = 340,
+    h = 188,
+    pt = 26,
+    pb = 28,
+    base = h - pb,
+    maxV = Math.max.apply(null, values);
+  var top = Math.ceil(maxV * 1.15 / 10) * 10,
+    ih = base - pt;
+  var slot = w / values.length,
+    bw = Math.min(52, slot * 0.55);
+  var bars = values.map(function (v, i) {
+    var bh = ih * v / top,
+      x = slot * i + (slot - bw) / 2,
+      y = base - bh;
+    return '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw + '" height="' + bh.toFixed(1) + '" rx="7" fill="' + color + '"/>' + '<text class="svg-ink" x="' + (slot * i + slot / 2) + '" y="' + (y - 8) + '" text-anchor="middle" font-size="13" font-weight="800">' + v + (unit || "") + '</text>' + '<text class="svg-muted" x="' + (slot * i + slot / 2) + '" y="' + (h - 6) + '" text-anchor="middle" font-size="12" font-weight="700">' + labels[i] + '</text>';
+  }).join("");
+  return '<svg class="chart" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + caption + '">' + '<line x1="6" y1="' + base + '" x2="' + (w - 6) + '" y2="' + base + '" stroke="var(--line)" stroke-width="1.5"/>' + bars + '</svg>';
+}
+function donutChart(r) {
+  var total = r.w + r.d + r.l,
+    C = 2 * Math.PI * 52,
+    off = 0,
+    segs = "";
+  var parts = [[r.w, "#2f9e44"], [r.d, "#96997c"], [r.l, "#ddd8bd"]];
+  parts.forEach(function (p) {
+    var len = C * p[0] / total;
+    segs += '<circle cx="85" cy="85" r="52" fill="none" stroke="' + p[1] + '" stroke-width="24" stroke-dasharray="' + Math.max(len - 2, 0).toFixed(1) + ' ' + (C - len + 2).toFixed(1) + '" stroke-dashoffset="' + (-off).toFixed(1) + '" transform="rotate(-90 85 85)"/>';
+    off += len;
+  });
+  var winPct = Math.round(r.w / total * 100);
+  return '<svg viewBox="0 0 170 170" role="img" aria-label="Game results: ' + r.w + ' wins, ' + r.d + ' draws, ' + r.l + ' losses">' + '<circle cx="85" cy="85" r="52" fill="none" stroke="var(--surface2)" stroke-width="24"/>' + segs + '<text class="svg-ink" x="85" y="82" text-anchor="middle" font-size="26" font-weight="800">' + winPct + '%</text>' + '<text class="svg-muted" x="85" y="103" text-anchor="middle" font-size="12" font-weight="700">games won</text></svg>';
+}
+function buildKidList() {
+  __tunnel.setInnerHTML(document.getElementById('kid-list'), KIDS.map(function (k) {
+    return '<button class="kid-btn' + (k.key === currentKid ? ' active' : '') + '" id="btn-' + k.key + '" data-name="' + k.name.toLowerCase() + '" onclick="pickKid(\'' + k.key + '\', true)">' + '<span class="avatar" style="background:' + k.color + '">' + k.initial + '</span>' + '<span><b>' + k.name + '</b><span>' + k.detail + '</span></span>' + '<span class="go" aria-hidden="true">›</span></button>';
+  }).join(""), "innerHTML");
+}
+var previewKeys = null;
+function pickPreviewKeys() {
+  var idxs = [];
+  for (var i = 0; i < KIDS.length; i++) idxs.push(i);
+  for (var fi = idxs.length - 1; fi > 0; fi--) {
+    var fj = Math.floor(Math.random() * (fi + 1));
+    var tmp = idxs[fi];
+    idxs[fi] = idxs[fj];
+    idxs[fj] = tmp;
+  }
+  previewKeys = idxs.slice(0, Math.min(3, idxs.length)).map(function (i) {
+    return KIDS[i].key;
+  });
+}
+function filterKids(q) {
+  q = (q || "").trim().toLowerCase();
+  var list = document.getElementById('kid-list');
+  var hint = document.getElementById('search-hint');
+  var noMatch = document.getElementById('no-match');
+  var more = document.getElementById('preview-more');
+  var moreText = document.getElementById('preview-more-text');
+  if (!q) {
+    if (!previewKeys) pickPreviewKeys();
+    __tunnel.setStyle(hint, "display", "none");
+    __tunnel.setStyle(noMatch, "display", "none");
+    KIDS.forEach(function (k) {
+      var el = document.getElementById('btn-' + k.key);
+      __tunnel.setStyle(el, "display", previewKeys.indexOf(k.key) !== -1 ? "" : "none");
+    });
+    if (moreText) {
+      moreText.textContent = "and " + (KIDS.length - previewKeys.length) + " more students — start typing to find yours";
+    }
+    if (more) {
+      __tunnel.setStyle(more, "display", "flex");
+    }
+    __tunnel.setStyle(list, "display", "grid");
+    return;
+  }
+  __tunnel.setStyle(hint, "display", "none");
+  if (more) {
+    __tunnel.setStyle(more, "display", "none");
+  }
+  var any = false;
+  KIDS.forEach(function (k) {
+    var el = document.getElementById('btn-' + k.key);
+    var show = k.name.toLowerCase().indexOf(q) !== -1;
+    __tunnel.setStyle(el, "display", show ? "" : "none");
+    if (show) any = true;
+  });
+  __tunnel.setStyle(list, "display", any ? "grid" : "none");
+  __tunnel.setStyle(noMatch, "display", any ? "none" : "block");
+}
+var profileBuilt = false;
+function ensureProfile() {
+  if (profileBuilt) return;
+  profileBuilt = true;
+  var tpl = document.getElementById('profile-tpl');
+  var host = document.getElementById('profile');
+  if (tpl && host && tpl.content) {
+    host.appendChild(document.importNode(tpl.content, true));
+  }
+}
+function pickKid(key, scroll) {
+  ensureProfile();
+  currentKid = key;
+  KIDS.forEach(function (k) {
+    document.getElementById('btn-' + k.key).classList.toggle('active', k.key === key);
+  });
+  var input = document.getElementById('kid-search');
+  input.value = "";
+  filterKids("");
+  __tunnel.setStyle(document.getElementById('profile'), "display", "block");
+  showKid(key);
+  if (scroll) {
+    document.getElementById('profile').scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  }
+}
+var lbMode = 'rating';
+var lbExpanded = false;
+function setLeaderboard(mode) {
+  lbMode = mode;
+  lbExpanded = false;
+  renderLeaderboard();
+}
+function toggleLeaderboard() {
+  lbExpanded = !lbExpanded;
+  renderLeaderboard();
+}
+function renderLeaderboard() {
+  var tabR = document.getElementById('lb-tab-rating');
+  var tabX = document.getElementById('lb-tab-xp');
+  var list = document.getElementById('lb-list');
+  var note = document.getElementById('lb-note');
+  if (!list) return;
+  if (tabR) {
+    tabR.classList.toggle('on', lbMode === 'rating');
+    __tunnel.setAttr(tabR, 'aria-selected', lbMode === 'rating' ? 'true' : 'false');
+  }
+  if (tabX) {
+    tabX.classList.toggle('on', lbMode === 'xp');
+    __tunnel.setAttr(tabX, 'aria-selected', lbMode === 'xp' ? 'true' : 'false');
+  }
+  var entries = KIDS.map(function (k) {
+    var d = SUMMARY[k.key];
+    return {
+      key: k.key,
+      name: k.name,
+      initial: k.initial,
+      color: k.color,
+      rating: d.currentRating,
+      xp: d.xp,
+      level: d.level
+    };
+  });
+  entries.sort(function (a, b) {
+    if (lbMode === 'xp') return b.xp - a.xp;
+    if (a.rating === null && b.rating === null) return b.xp - a.xp;
+    if (a.rating === null) return 1;
+    if (b.rating === null) return -1;
+    return b.rating - a.rating;
+  });
+  var shown = lbExpanded ? entries : entries.slice(0, 5);
+  var more = document.getElementById('lb-more');
+  if (more) {
+    more.classList.toggle('on', !lbExpanded && entries.length > 5);
+  }
+  var showBtn = document.getElementById('lb-show-btn');
+  if (showBtn) {
+    __tunnel.setStyle(showBtn, "display", entries.length > 5 ? '' : 'none');
+    showBtn.textContent = lbExpanded ? 'Show less' : 'Show all ' + entries.length + ' students';
+    __tunnel.setAttr(showBtn, 'aria-expanded', lbExpanded ? 'true' : 'false');
+  }
+  __tunnel.setInnerHTML(list, shown.map(function (e, i) {
+    var val, sub, unit;
+    if (lbMode === 'xp') {
+      val = fmt(e.xp);
+      unit = 'XP';
+      sub = 'Level ' + (Math.floor(e.xp / 500) + 1);
+    } else {
+      val = e.rating === null ? '–' : fmt(e.rating);
+      unit = 'Rating';
+      sub = e.level === 'No score yet' ? 'No score on the board yet' : e.level + ' level';
+    }
+    return '<button class="lb-row' + (i < 3 ? ' top' : '') + '" type="button" onclick="pickKid(\'' + e.key + '\', true)">' + '<span class="lb-rank" aria-hidden="true">' + (i + 1) + '</span>' + '<span class="avatar" style="background:' + e.color + '">' + e.initial + '</span>' + '<span class="lb-who"><b>' + e.name + '</b><span>' + sub + '</span></span>' + '<span class="lb-val">' + val + '<small>' + unit + '</small></span></button>';
+  }).join(''), "innerHTML");
+  if (note) {
+    note.textContent = lbMode === 'xp' ? 'Ranked by total XP: puzzles solved, games played and lessons attended all add up. Tap a name to open their page.' : 'Ranked by current rating: the average of each student\'s highest puzzle rating and highest game rating. Tap a name to open their page.';
+  }
+}
+function showKid(key) {
+  var d = ensureData(key);
+  var meta = KIDS.filter(function (k) {
+    return k.key === key;
+  })[0];
+  document.getElementById('profile-title').textContent = meta.name.split(" ")[0] + "'s progress";
+  var av = document.getElementById('head-avatar');
+  __tunnel.setStyle(av, "background", meta.color);
+  __tunnel.setStyle(av, "color", "#fff");
+  av.textContent = meta.initial;
+  profilePhotoSrc = KID_PHOTOS[key] || null;
+  var intro = document.getElementById('profile-intro');
+  var introImg = document.getElementById('intro-photo');
+  if (introImg) {
+    introImg.removeAttribute('src');
+    introImg.alt = profilePhotoSrc ? meta.name + ' at a Tecumseh Chess lesson' : '';
+  }
+  if (intro) intro.hidden = true;
+  if (profilePhotoSrc && profileInView) loadProfilePhoto();
+  document.getElementById('head-name').textContent = meta.name;
+  document.getElementById('head-updated').textContent = "Last updated " + d.notes[0].date;
+  document.getElementById('head-rating').textContent = d.currentRating === null ? "Current rating: No score yet" : "Current rating: " + fmt(d.currentRating);
+  var calcEl = document.getElementById('head-rating-calc');
+  if (calcEl) {
+    calcEl.textContent = d.currentRating === null ? "(highest puzzle rating + highest game rating) ÷ 2" : "(" + fmt(d.puzzleRating) + " highest puzzle + " + fmt(d.gameScore) + " highest game) ÷ 2 = " + fmt(d.currentRating);
+  }
+  var ratingTitle = document.getElementById('rating-panel-title');
+  if (ratingTitle) {
+    ratingTitle.textContent = "How " + meta.name.split(" ")[0] + "'s current rating is worked out";
+  }
+  document.getElementById('head-level').textContent = d.level === "No score yet" ? "No score yet" : d.level + " level";
+  var LEVELS = [["♟", "Pawn", "0–200"], ["♟", "Pawn+", "200–400"], ["♞", "Knight", "400–600"], ["♝", "Bishop", "600–800"], ["♜", "Rook", "800–1,000"], ["♚", "King", "1,000–1,200"], ["♛", "Queen", "1,200+"]];
+  __tunnel.setInnerHTML(document.getElementById('levels-strip'), LEVELS.map(function (lv) {
+    var here = lv[1] === d.level;
+    return '<div class="lvl' + (here ? ' here' : '') + '"><span class="piece" aria-hidden="true">' + lv[0] + '</span><b>' + lv[1] + '</b><span>' + lv[2] + '</span></div>';
+  }).join(''), "innerHTML");
+  document.getElementById('sum-xp').textContent = fmt(d.xp);
+  var xpLevel = Math.floor(d.xp / 500) + 1;
+  document.getElementById('sum-xp-sub').textContent = "XP points · Level " + xpLevel;
+  (function () {
+    var xpPuzzles = parseInt(d.stats.puzzles, 10) || 0;
+    var xpGames = d.results.w + d.results.d + d.results.l || 0;
+    var xpLessons = parseInt(d.stats.lessons, 10) || 0;
+    document.getElementById('xp-puzzles-calc').textContent = fmt(xpPuzzles) + " × 10 XP each";
+    document.getElementById('xp-puzzles-total').textContent = fmt(xpPuzzles * 10) + " XP";
+    document.getElementById('xp-games-calc').textContent = fmt(xpGames) + " × 25 XP each";
+    document.getElementById('xp-games-total').textContent = fmt(xpGames * 25) + " XP";
+    document.getElementById('xp-lessons-calc').textContent = fmt(xpLessons) + " × 50 XP each";
+    document.getElementById('xp-lessons-total').textContent = fmt(xpLessons * 50) + " XP";
+    document.getElementById('xp-grand-total').textContent = fmt(d.xp) + " XP";
+  })();
+  document.getElementById('sum-puzzle').textContent = fmt(d.puzzleRating);
+  document.getElementById('sum-puzzles-total').textContent = d.stats.puzzles;
+  document.getElementById('sum-games-total').textContent = d.results.w + d.results.d + d.results.l;
+  var gameEl = document.getElementById('sum-game');
+  if (d.gameScore === null) {
+    gameEl.textContent = "No score yet";
+    gameEl.classList.add('small');
+  } else {
+    gameEl.textContent = fmt(d.gameScore);
+    gameEl.classList.remove('small');
+  }
+  document.getElementById('sum-streak').textContent = d.stats.streak;
+  document.getElementById('sum-started').textContent = d.started;
+  document.getElementById('sum-classes').textContent = d.stats.lessons;
+  document.getElementById('sum-working').textContent = d.workingOn;
+  __tunnel.setInnerHTML(document.getElementById('traits'), d.traits.map(function (t, i) {
+    var hist = t[2].map(function (v, hi) {
+      var cls = hi === t[2].length - 1 ? 'cell latest' : 'cell';
+      return '<span class="' + cls + '"><span class="d">' + TRAIT_DATES[hi] + '</span><span class="v">' + (v / 10).toFixed(1) + '</span></span>';
+    }).join('');
+    var delta = t[1] - t[2][0];
+    var delta10 = Math.abs(delta / 10).toFixed(1);
+    var start10 = (t[2][0] / 10).toFixed(1);
+    var change = delta > 0 ? '<b>Up ' + delta10 + '</b> since September, was ' + start10 : delta < 0 ? '<b>Down ' + delta10 + '</b> since September, was ' + start10 : 'No change since September, was ' + start10;
+    return '<div class="trait-block"><div class="trait-head"><b>' + t[0] + '</b></div>' + '<div class="bar" style="margin-top:8px"><i style="width:' + t[1] + '%"></i></div>' + '<p class="skill-change">' + change + '</p>' + '<div class="trait-history">' + hist + '</div></div>';
+  }).join(''), "innerHTML");
+  var resEl = document.getElementById('resilience-example');
+  if (resEl) {
+    var res = d.traits.filter(function (t) {
+      return t[0] === 'Resilience';
+    })[0];
+    var firstName = meta.name.split(" ")[0];
+    __tunnel.setInnerHTML(resEl, '<b>What it looks like for ' + firstName + ':</b> Early in the term, losing a big piece often felt like the game was over. Now ' + firstName + ' keeps playing after a mistake, looks for a way back, and is more willing to review a lost game and play again. That bounce-back, not the win or loss, is what the score measures.', "innerHTML");
+  }
+  var total = d.results.w + d.results.d + d.results.l;
+  var goal = null;
+  var LEVEL_STEPS = [[200, "Pawn+"], [400, "Knight"], [600, "Bishop"], [800, "Rook"], [1000, "King"], [1200, "Queen"]];
+  if (d.gameScore !== null) {
+    for (var li = 0; li < LEVEL_STEPS.length; li++) {
+      if (d.gameScore < LEVEL_STEPS[li][0]) {
+        var lfloor = li === 0 ? 0 : LEVEL_STEPS[li - 1][0];
+        goal = {
+          text: fmt(LEVEL_STEPS[li][0] - d.gameScore) + " points to " + LEVEL_STEPS[li][1] + " level",
+          kind: "levels",
+          pct: Math.round((d.gameScore - lfloor) / (LEVEL_STEPS[li][0] - lfloor) * 100)
+        };
+        break;
+      }
+    }
+  }
+  if (!goal) {
+    var GAME_STEPS = [1, 5, 10, 25, 50, 100];
+    for (var gi = 0; gi < GAME_STEPS.length; gi++) {
+      if (total < GAME_STEPS[gi]) {
+        var gfloor = gi === 0 ? 0 : GAME_STEPS[gi - 1];
+        var gleft = GAME_STEPS[gi] - total;
+        goal = {
+          text: gleft + (gleft === 1 ? " game" : " games") + " to the " + GAME_STEPS[gi] + " Games Completed badge",
+          kind: "badges",
+          pct: Math.round((total - gfloor) / (GAME_STEPS[gi] - gfloor) * 100)
+        };
+        break;
+      }
+    }
+  }
+  if (!goal) {
+    var PUZ_STEPS = [500, 800, 1000, 1200, 1400, 1600];
+    for (var pi = 0; pi < PUZ_STEPS.length; pi++) {
+      if (d.puzzleRating < PUZ_STEPS[pi]) {
+        var pfloor = pi === 0 ? 200 : PUZ_STEPS[pi - 1];
+        goal = {
+          text: fmt(PUZ_STEPS[pi] - d.puzzleRating) + " puzzle points to the " + fmt(PUZ_STEPS[pi]) + " puzzle badge",
+          kind: "badges",
+          pct: Math.round((d.puzzleRating - pfloor) / (PUZ_STEPS[pi] - pfloor) * 100)
+        };
+        break;
+      }
+    }
+  }
+  if (!goal) {
+    var nextXp = Math.ceil((d.xp + 1) / 500) * 500;
+    goal = {
+      text: "Every badge unlocked. Next stop: Level " + (Math.floor(d.xp / 500) + 2) + " at " + fmt(nextXp) + " XP",
+      kind: "levels",
+      pct: Math.round(d.xp % 500 / 500 * 100)
+    };
+  }
+  document.getElementById('next-goal-text').textContent = goal.text;
+  __tunnel.setStyle(document.getElementById('next-goal-fill'), "width", Math.max(4, Math.min(100, goal.pct)) + '%');
+  document.getElementById('next-goal').dataset.target = goal.kind || "levels";
+  document.getElementById('best-streak').textContent = d.bests.streak + " in a row";
+  document.getElementById('best-mate').textContent = "Mate in " + d.bests.mate + " moves";
+  document.getElementById('best-win').textContent = "Beat a " + fmt(d.bests.win) + " player";
+  var jFirst = meta.name.split(" ")[0];
+  var jScore = d.gameScore;
+  var jNow = -1;
+  if (jScore !== null) {
+    JOURNEY.forEach(function (s, si) {
+      if (jScore >= s[4]) jNow = si;
+    });
+  }
+  var jGoal = jScore !== null && jScore >= 1000;
+  var jPct = jScore === null ? 0 : jGoal ? 100 : Math.round(jNow / JOURNEY.length * 100);
+  var jBar = document.getElementById('journey-bar-fill');
+  if (jBar) {
+    __tunnel.setStyle(jBar, "width", jPct + '%');
+  }
+  __tunnel.setInnerHTML(document.getElementById('journey-where'), jScore === null ? "<b>0% completed.</b> No score recorded yet, so " + jFirst + " is shown at the start of the path." : jGoal ? "<b>100% completed.</b> " + jFirst + " has reached the goal: rating " + fmt(jScore) + ", past 1000 Elo." : "<b>" + jPct + "% completed.</b> Where " + jFirst + " is now: stage " + (jNow + 1) + " of " + JOURNEY.length + ", " + JOURNEY[jNow][1] + " · Rating " + fmt(jScore) + " on the way to 1000.", "innerHTML");
+  __tunnel.setInnerHTML(document.getElementById('journey'), JOURNEY.map(function (s, si) {
+    var state, label;
+    if (jScore === null) {
+      state = si === 0 ? "now" : "later";
+      label = si === 0 ? "Starts here" : "Next";
+    } else if (jGoal || si < jNow) {
+      state = "done";
+      label = Math.round((si + 1) / JOURNEY.length * 100) + '%';
+    } else if (si === jNow) {
+      state = "now";
+      label = "Here now";
+    } else {
+      state = "later";
+      label = "Next";
+    }
+    var desc = state === "now" ? '<p>' + s[3] + '</p>' : '';
+    return '<div class="j-stage ' + state + '"><div class="j-dot" aria-hidden="true">' + s[0] + '</div>' + '<div class="j-body"><div class="j-head"><b>' + JSHORT[si] + '</b>' + '<span class="j-status ' + state + '">' + label + '</span></div>' + desc + '</div></div>';
+  }).join(''), "innerHTML");
+  document.getElementById('next-month').textContent = d.nextMonth;
+  document.getElementById('next-day').textContent = d.nextDay;
+  document.getElementById('next-dow').textContent = d.nextDow;
+  document.getElementById('next-title').textContent = d.nextTitle;
+  document.getElementById('next-meta').textContent = d.nextMeta;
+  __tunnel.setInnerHTML(document.getElementById('next-focus'), d.nextFocus, "innerHTML");
+  if (d.gameRatingHist && d.gameRatingHist.length) {
+    var gNow = d.gameRatingHist[d.gameRatingHist.length - 1];
+    var gNet = gNow - d.acctBase;
+    var gNetTxt = gNet >= 0 ? "up " + gNet + " points" : "down " + Math.abs(gNet) + " points";
+    __tunnel.setInnerHTML(document.getElementById('chart-rating'), lineChart(d.gameRatingHist, d.gameRatingLabels || MONTH_DATES, "Now at " + gNow + " on the designated " + d.acctBase + " account, " + gNetTxt + " since the account started, with wins and losses along the way"), "innerHTML");
+  } else {
+    __tunnel.setInnerHTML(document.getElementById('chart-rating'), '<p style="font-size:15px;color:var(--muted);margin:4px 0 0">No score was recorded for this student yet, so there is no game rating graph yet. It will show here once a score is recorded.</p>', "innerHTML");
+  }
+  var puzzlesCum = [];
+  var puzzlesRun = 0;
+  d.puzzlesByMonth.forEach(function (v) {
+    puzzlesRun += v;
+    puzzlesCum.push(puzzlesRun);
+  });
+  __tunnel.setInnerHTML(document.getElementById('chart-puzzles'), barChart(puzzlesCum, MONTH_DATES, "#2f9e44", "", "Total puzzles solved, climbing to " + puzzlesCum[3] + " by Dec 9"), "innerHTML");
+  var prGain = d.puzzleRatingHist[d.puzzleRatingHist.length - 1] - d.puzzleRatingHist[0];
+  __tunnel.setInnerHTML(document.getElementById('chart-puzzle-rating'), barChart(d.puzzleRatingHist, MONTH_DATES, "#2f9e44", "", "Highest puzzle solved, up " + prGain + " points from Sep 30 to Dec 9, now at " + d.puzzleRatingHist[d.puzzleRatingHist.length - 1]), "innerHTML");
+  var gamesCum = [];
+  var gamesRun = 0;
+  d.gamesByMonth.forEach(function (v) {
+    gamesRun += v;
+    gamesCum.push(gamesRun);
+  });
+  __tunnel.setInnerHTML(document.getElementById('chart-games'), barChart(gamesCum, MONTH_DATES, "#2f9e44", "", "Total games played, climbing to " + gamesCum[3] + " by Dec 9"), "innerHTML");
+  __tunnel.setInnerHTML(document.getElementById('chart-practice'), barChart(d.practiceWeeks, PRACTICE_DATES, "#2f9e44", "", "Total practice minutes for weeks ending Nov 18, Nov 25, Dec 2 and Dec 9, reaching " + d.practiceWeeks[d.practiceWeeks.length - 1] + " minutes in total by Dec 9"), "innerHTML");
+  __tunnel.setInnerHTML(document.getElementById('skills'), d.skills.map(function (s) {
+    var delta = s[1] - s[2];
+    var change = delta > 0 ? '<b>Up ' + delta + '</b> since September, was ' + s[2] + '%' : delta < 0 ? '<b>Down ' + Math.abs(delta) + '</b> since September, was ' + s[2] + '%' : 'No change since September, was ' + s[2] + '%';
+    return '<div class="skill"><div class="skill-head"><b>' + s[0] + '</b><span class="skill-now">' + s[1] + '%</span></div>' + '<div class="bar"><i style="width:' + s[1] + '%"></i></div>' + '<p class="skill-change">' + change + '</p></div>';
+  }).join(''), "innerHTML");
+  __tunnel.setInnerHTML(document.getElementById('lessons'), d.lessons.map(function (l) {
+    return '<div class="lesson"><div class="dot">' + l.icon + '</div><div style="flex:1;min-width:200px"><b>' + l.title + '</b><p>' + l.desc + '</p></div><span class="tag">' + l.tag + '</span></div>';
+  }).join(''), "innerHTML");
+  document.getElementById('note-date').textContent = d.notes[0].date;
+  document.getElementById('note-text').textContent = d.notes[0].text;
+  __tunnel.setInnerHTML(document.getElementById('notes-old'), d.notes.slice(1).map(function (n) {
+    return '<div class="note-old"><div class="when">Coach Hasan • ' + n.date + '</div><p>' + n.text + '</p></div>';
+  }).join(''), "innerHTML");
+  var tacticsSkill = d.skills[1][1],
+    mateSkill = d.skills[2][1];
+  var achGroups = [["Puzzle milestones", [200, 500, 800, 1000, 1200, 1400, 1600].map(function (t) {
+    return {
+      num: true,
+      icon: String(t),
+      name: fmt(t) + "-Rated Puzzle Completed",
+      done: d.puzzleRating >= t
+    };
+  })], ["Games completed", [1, 5, 10, 25, 50, 100].map(function (t) {
+    return {
+      num: true,
+      icon: String(t),
+      name: t === 1 ? "1 Game Completed" : t + " Games Completed",
+      done: total >= t
+    };
+  })], ["Firsts", [{
+    num: false,
+    icon: "★",
+    name: "First Win",
+    done: d.results.w >= 1
+  }, {
+    num: false,
+    icon: "♞",
+    name: "First Tactic in a Game",
+    done: tacticsSkill >= 50 && total >= 5
+  }, {
+    num: false,
+    icon: "♚",
+    name: "First Checkmate",
+    done: mateSkill >= 50 && d.results.w >= 1
+  }]]];
+  var MONTH_FULL = ["September", "October", "November", "December"];
+  __tunnel.setInnerHTML(document.getElementById('month-badge'), '<div class="mb-ico" aria-hidden="true">★</div><div><b>' + MONTH_FULL[3] + ' badge · ' + d.puzzlesByMonth[3] + ' puzzles solved</b>' + '<span>A new badge every month, earned from puzzles solved in lessons that month.</span></div>', "innerHTML");
+  var achTotal = 0,
+    achDone = 0;
+  achGroups.forEach(function (g) {
+    g[1].forEach(function (b) {
+      achTotal++;
+      if (b.done) achDone++;
+    });
+  });
+  __tunnel.setInnerHTML(document.getElementById('ach-count'), "<b>" + achDone + " of " + achTotal + " unlocked</b> so far", "innerHTML");
+  __tunnel.setInnerHTML(document.getElementById('badges'), achGroups.map(function (g) {
+    return '<div class="ach-group">' + g[0] + '</div><div class="badges">' + g[1].map(function (b) {
+      if (b.done) {
+        return '<div class="badge earned"><div class="ico' + (b.num ? ' num' : '') + '">' + b.icon + '</div><b>' + b.name + '</b><span class="earned-txt"><span class="estar">★</span> Unlocked</span></div>';
+      }
+      return '<div class="badge locked"><div class="ico">🔒</div><b>' + b.name + '</b><span>Locked</span></div>';
+    }).join('') + '</div>';
+  }).join(''), "innerHTML");
+}
+buildKidList();
+filterKids("");
+renderLeaderboard();
+carouselInit();
+watchProfile();</script>
+</body>
+</html>
