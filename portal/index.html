@@ -413,8 +413,8 @@
 <body>
 <div class="wrap">
   <header class="topbar">
-    <div class="brand"><img class="logo-mark" data-hatch-src="assets/logo-ig.jpg" alt="Tecumseh Chess Lessons logo: a round cream badge with green and gold chess pieces and gold stars" /><div><b>Tecumseh Chess</b><span>Parent Portal</span></div></div>
-    <img class="piece-king" data-hatch-src="assets/piece-king.webp" alt="" aria-hidden="true" />
+    <div class="brand"><img class="logo-mark" src="assets/logo-ig.jpg" alt="Tecumseh Chess Lessons logo: a round cream badge with green and gold chess pieces and gold stars" /><div><b>Tecumseh Chess</b><span>Parent Portal</span></div></div>
+    <img class="piece-king" src="assets/piece-king.webp" alt="" aria-hidden="true" />
   </header>
 
   <section class="hero">
@@ -435,7 +435,7 @@
   </div>
 
   <!-- STEP 1: FIND MY KID (sits above the leaderboard) -->
-  <div class="step"><div><h2>Find my kid<img class="piece-title" data-hatch-src="assets/piece-queen.webp" alt="" aria-hidden="true" /></h2><p>Start typing your child's name. Matching names appear below, tap one to open their page.</p></div></div>
+  <div class="step"><div><h2>Find my kid<img class="piece-title" src="assets/piece-queen.webp" alt="" aria-hidden="true" /></h2><p>Start typing your child's name. Matching names appear below, tap one to open their page.</p></div></div>
   <section class="card finder">
     <label class="card-label" for="kid-search" style="display:block">Search by name</label>
     <input id="kid-search" type="search" inputmode="search" autocomplete="off" placeholder="Type your child's name…" oninput="filterKids(this.value)" />
@@ -447,7 +447,7 @@
 
 
   <!-- LEADERBOARD: top 5 students by current rating or by XP, with a show-all button for the rest -->
-  <div class="step"><div><h2>Leaderboard<img class="piece-title" data-hatch-src="assets/piece-rook.webp" alt="" aria-hidden="true" /></h2><p>The top 5 students at the studio right now. Switch between current rating and XP, or tap Show all to see everyone.</p></div></div>
+  <div class="step"><div><h2>Leaderboard<img class="piece-title" src="assets/piece-rook.webp" alt="" aria-hidden="true" /></h2><p>The top 5 students at the studio right now. Switch between current rating and XP, or tap Show all to see everyone.</p></div></div>
   <section class="card lb-card" aria-label="Student leaderboard">
     <div class="month-tabs" role="tablist" aria-label="Leaderboard ranking">
       <button class="month-tab on" id="lb-tab-rating" type="button" role="tab" aria-selected="true" onclick="setLeaderboard('rating')">Rating</button>
@@ -479,7 +479,7 @@
           <div class="kid-top-main">
         <div class="kid-head">
           <span class="avatar" id="head-avatar" style="background:#2f9e44;color:#fff">M</span>
-          <div><div class="name-line"><b id="head-name">McLean</b><img class="piece-name" data-hatch-src="assets/piece-bishop.webp" alt="" aria-hidden="true" /><span class="current-rating" id="head-rating">Current rating: 1,243</span></div><span class="last-updated" id="head-updated">Last updated Dec 9</span></div>
+          <div><div class="name-line"><b id="head-name">McLean</b><img class="piece-name" src="assets/piece-bishop.webp" alt="" aria-hidden="true" /><span class="current-rating" id="head-rating">Current rating: 1,243</span></div><span class="last-updated" id="head-updated">Last updated Dec 9</span></div>
           <div class="level-chip" id="head-level">Knight level</div>
         </div>
         <div class="rating-dropdown">
@@ -499,7 +499,7 @@
 
     <div class="stack">
       <article class="card">
-        <h2 class="card-label"><img class="piece-inline" data-hatch-src="assets/face-king.webp" alt="" />Overview</h2>
+        <h2 class="card-label"><img class="piece-inline" src="assets/face-king.webp" alt="" />Overview</h2>
         <div class="hero-stats">
           <div class="hero-stat"><b id="sum-xp">–</b><span id="sum-xp-sub">XP points</span></div>
           <div class="hero-stat gold"><b id="sum-streak">–</b><span>Week streak</span></div>
@@ -533,7 +533,7 @@
 
       <!-- GRAPHS (in order: rating, puzzles, puzzle rating, games, practice, skills, then term stats; the rating chart is a line because it goes up and down, every cumulative chart after it is a bar graph) -->
       <article class="card">
-        <h3><img class="piece-inline" data-hatch-src="assets/face-queen.webp" alt="" />Game rating</h3>
+        <h3><img class="piece-inline" src="assets/face-queen.webp" alt="" />Game rating</h3>
         <div id="chart-rating"></div>
       </article>
 
@@ -552,7 +552,7 @@
       </article>
 
       <article class="card">
-        <h3><img class="piece-inline" data-hatch-src="assets/face-rook.webp" alt="" />Games played in total</h3>
+        <h3><img class="piece-inline" src="assets/face-rook.webp" alt="" />Games played in total</h3>
         <p class="sub">Games played in lessons and practice games, added up month by month. Each bar is the running total of everything played up to the date shown, so it keeps climbing.</p>
         <p class="date-line">Counted to: <b>Sep 30</b> • <b>Oct 31</b> • <b>Nov 30</b> • <b>Dec 9</b></p>
         <div id="chart-games"></div>
@@ -566,7 +566,7 @@
       </article>
 
       <article class="card">
-        <h3><img class="piece-inline" data-hatch-src="assets/face-bishop.webp" alt="" />Character traits</h3>
+        <h3><img class="piece-inline" src="assets/face-bishop.webp" alt="" />Character traits</h3>
         <p class="sub">How Coach Hasan sees them growing as a player and a person, scored out of 10 in lessons. Checked four times a term, so you can see each trait improving over time.</p>
         <p class="date-line">Checked: <b>Sep 16</b> • <b>Oct 14</b> • <b>Nov 11</b> • <b>Dec 9</b> &nbsp;·&nbsp; Latest check: Dec 9</p>
         <div id="traits"></div>
@@ -601,7 +601,7 @@
       </article>
 
       <article class="card">
-        <h3><img class="piece-inline" data-hatch-src="assets/face-knight.webp" alt="" />Personal bests</h3>
+        <h3><img class="piece-inline" src="assets/face-knight.webp" alt="" />Personal bests</h3>
         <p class="sub">Their best moments in lessons and games so far. Records are there to be broken.</p>
         <div class="bests">
           <div class="best"><b id="best-streak">–</b><span>Best puzzle streak</span></div>
@@ -614,7 +614,7 @@
 
     <div class="stack">
       <article class="card journey-card">
-        <h3><img class="piece-inline" data-hatch-src="assets/face-pawn.webp" alt="" />The two-year journey</h3>
+        <h3><img class="piece-inline" src="assets/face-pawn.webp" alt="" />The two-year journey</h3>
         <p class="sub">The whole path on one screen, from first moves to 1000 Elo in about two years of weekly lessons. The % beside each stage shows how much of the journey is complete once that stage is finished.</p>
         <p class="date-line" id="journey-where"></p>
         <div class="bar" style="margin:0 0 10px" role="img" aria-label="Journey completion progress bar"><i id="journey-bar-fill" style="width:0%"></i></div>
@@ -622,12 +622,12 @@
       </article>
 
       <article class="card">
-        <h2 class="card-label"><img class="piece-inline" data-hatch-src="assets/face-king.webp" alt="" />Recent lessons</h2>
+        <h2 class="card-label"><img class="piece-inline" src="assets/face-king.webp" alt="" />Recent lessons</h2>
         <div id="lessons"></div>
       </article>
 
       <article class="card next-lesson-card">
-        <h2 class="card-label">Next lesson<img class="piece-label" data-hatch-src="assets/piece-knight.webp" alt="" aria-hidden="true" /></h2>
+        <h2 class="card-label">Next lesson<img class="piece-label" src="assets/piece-knight.webp" alt="" aria-hidden="true" /></h2>
         <div class="next">
           <div class="datebox"><span id="next-month">Dec</span><b id="next-day">9</b><span id="next-dow">Tue</span></div>
           <div>
@@ -641,7 +641,7 @@
 
 
     <!-- STEP 3: NOTES -->
-    <div class="step"><div><h2>Notes from your coach<img class="piece-title" data-hatch-src="assets/piece-pawn.webp" alt="" aria-hidden="true" /></h2><p>What Coach Hasan saw, in his words.</p></div></div>
+    <div class="step"><div><h2>Notes from your coach<img class="piece-title" src="assets/piece-pawn.webp" alt="" aria-hidden="true" /></h2><p>What Coach Hasan saw, in his words.</p></div></div>
     <div class="stack">
       <article class="card">
         <h2 class="card-label">Latest note</h2>
@@ -653,7 +653,7 @@
       </article>
 
       <article class="card" id="achievements-card">
-        <h2 class="card-label"><img class="piece-inline" data-hatch-src="assets/face-queen.webp" alt="" />Achievements</h2>
+        <h2 class="card-label"><img class="piece-inline" src="assets/face-queen.webp" alt="" />Achievements</h2>
         <p class="sub">Milestones earned in lessons and games. Anything not reached yet stays locked until it is earned.</p>
         <p class="date-line" id="ach-count"></p>
         <div class="month-badge" id="month-badge"></div>
@@ -2236,7 +2236,7 @@ function toggleExplain(id, btn) {
   if (!panel) return;
   var open = panel.classList.toggle('open');
   if (btn) {
-    __tunnel.setAttr(btn, 'aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
 }
 function goToGoal() {
@@ -2286,7 +2286,7 @@ function carouselSync() {
     for (var i = 0; i < inner.children.length; i++) {
       var di = carouselWin + i;
       inner.children[i].classList.toggle('on', di === idx);
-      __tunnel.setAttr(inner.children[i], 'aria-selected', di === idx ? 'true' : 'false');
+      inner.children[i].setAttribute('aria-selected', di === idx ? 'true' : 'false');
     }
   }
   carouselActivate(carouselPos());
@@ -2299,8 +2299,8 @@ function carouselActivate(pos) {
     if (p < 0 || p >= t.children.length) continue;
     var img = t.children[p].querySelector('img');
     if (img && !img.getAttribute('data-on')) {
-      __tunnel.setAttr(img, 'data-on', '1');
-      __tunnel.setUrlProp(img, "src", img.getAttribute('data-s'));
+      img.setAttribute('data-on', '1');
+      img.setAttribute("src", img.getAttribute('data-s'));
       changed = true;
     }
   }
@@ -2340,7 +2340,7 @@ function carouselRenderDots(idx) {
   for (var i = start; i < start + win; i++) {
     html += '<button class="carousel-dot" type="button" role="tab" aria-label="Photo ' + (i + 1) + ' of ' + n + '" aria-selected="false" onclick="carouselGo(' + i + ')"></button>';
   }
-  __tunnel.setInnerHTML(inner, html, "innerHTML");
+  inner.innerHTML = (html);
 }
 function carouselScrollToPos(pos, smooth) {
   var t = carouselTrack();
@@ -3057,10 +3057,10 @@ function poolApplyMode() {
     if (light) {
       im.removeAttribute('srcset');
       im.removeAttribute('sizes');
-      if (im.getAttribute('src') !== im.getAttribute('data-s')) __tunnel.setUrlProp(im, "src", im.getAttribute('data-s'));
+      if (im.getAttribute('src') !== im.getAttribute('data-s')) im.setAttribute("src", im.getAttribute('data-s'));
     } else {
-      __tunnel.setAttr(im, 'srcset', im.getAttribute('data-s') + ' 720w, ' + im.getAttribute('data-l') + ' 1280w');
-      __tunnel.setAttr(im, 'sizes', '100vw');
+      im.setAttribute('srcset', im.getAttribute('data-s') + ' 720w, ' + im.getAttribute('data-l') + ' 1280w');
+      im.setAttribute('sizes', '100vw');
     }
   }
 }
@@ -3084,7 +3084,7 @@ function buildCarouselSlides() {
     var p = PHOTO_POOL[show[k]];
     html += '<figure class="carousel-slide"><img' + (k === 0 ? ' src="' + p.s + '" data-on="1"' : '') + ' data-s="' + p.s + '" data-l="' + p.l + '" alt="' + poolAltEsc(p.alt) + '" loading="' + (k === 0 ? 'eager' : 'lazy') + '" /></figure>';
   }
-  __tunnel.setInnerHTML(t, html, "innerHTML");
+  t.innerHTML = (html);
   poolApplyMode();
 }
 function carouselInit() {
@@ -3099,10 +3099,10 @@ function carouselInit() {
   var firstClone = t.children[0].cloneNode(true);
   var lastClone = t.children[n - 1].cloneNode(true);
   [firstClone, lastClone].forEach(function (cl) {
-    __tunnel.setAttr(cl, 'aria-hidden', 'true');
+    cl.setAttribute('aria-hidden', 'true');
     var img = cl.querySelector('img');
     if (img) {
-      __tunnel.setAttr(img, 'loading', 'lazy');
+      img.setAttribute('loading', 'lazy');
       img.alt = '';
     }
   });
@@ -3440,7 +3440,7 @@ function loadProfilePhoto() {
   var img = document.getElementById('intro-photo');
   if (img && profilePhotoSrc) {
     if (wrap) wrap.hidden = false;
-    if (!img.getAttribute('src')) __tunnel.setUrlProp(img, "src", profilePhotoSrc);
+    if (!img.getAttribute('src')) img.setAttribute("src", profilePhotoSrc);
   }
 }
 function unloadProfilePhoto() {
@@ -3544,9 +3544,9 @@ function donutChart(r) {
   return '<svg viewBox="0 0 170 170" role="img" aria-label="Game results: ' + r.w + ' wins, ' + r.d + ' draws, ' + r.l + ' losses">' + '<circle cx="85" cy="85" r="52" fill="none" stroke="var(--surface2)" stroke-width="24"/>' + segs + '<text class="svg-ink" x="85" y="82" text-anchor="middle" font-size="26" font-weight="800">' + winPct + '%</text>' + '<text class="svg-muted" x="85" y="103" text-anchor="middle" font-size="12" font-weight="700">games won</text></svg>';
 }
 function buildKidList() {
-  __tunnel.setInnerHTML(document.getElementById('kid-list'), KIDS.map(function (k) {
+  document.getElementById('kid-list').innerHTML = (KIDS.map(function (k) {
     return '<button class="kid-btn' + (k.key === currentKid ? ' active' : '') + '" id="btn-' + k.key + '" data-name="' + k.name.toLowerCase() + '" onclick="pickKid(\'' + k.key + '\', true)">' + '<span class="avatar" style="background:' + k.color + '">' + k.initial + '</span>' + '<span><b>' + k.name + '</b><span>' + k.detail + '</span></span>' + '<span class="go" aria-hidden="true">›</span></button>';
-  }).join(""), "innerHTML");
+  }).join(""));
 }
 var previewKeys = null;
 function pickPreviewKeys() {
@@ -3571,34 +3571,34 @@ function filterKids(q) {
   var moreText = document.getElementById('preview-more-text');
   if (!q) {
     if (!previewKeys) pickPreviewKeys();
-    __tunnel.setStyle(hint, "display", "none");
-    __tunnel.setStyle(noMatch, "display", "none");
+    hint.style.setProperty("display", "none");
+    noMatch.style.setProperty("display", "none");
     KIDS.forEach(function (k) {
       var el = document.getElementById('btn-' + k.key);
-      __tunnel.setStyle(el, "display", previewKeys.indexOf(k.key) !== -1 ? "" : "none");
+      el.style.setProperty("display", previewKeys.indexOf(k.key) !== -1 ? "" : "none");
     });
     if (moreText) {
       moreText.textContent = "and " + (KIDS.length - previewKeys.length) + " more students — start typing to find yours";
     }
     if (more) {
-      __tunnel.setStyle(more, "display", "flex");
+      more.style.setProperty("display", "flex");
     }
-    __tunnel.setStyle(list, "display", "grid");
+    list.style.setProperty("display", "grid");
     return;
   }
-  __tunnel.setStyle(hint, "display", "none");
+  hint.style.setProperty("display", "none");
   if (more) {
-    __tunnel.setStyle(more, "display", "none");
+    more.style.setProperty("display", "none");
   }
   var any = false;
   KIDS.forEach(function (k) {
     var el = document.getElementById('btn-' + k.key);
     var show = k.name.toLowerCase().indexOf(q) !== -1;
-    __tunnel.setStyle(el, "display", show ? "" : "none");
+    el.style.setProperty("display", show ? "" : "none");
     if (show) any = true;
   });
-  __tunnel.setStyle(list, "display", any ? "grid" : "none");
-  __tunnel.setStyle(noMatch, "display", any ? "none" : "block");
+  list.style.setProperty("display", any ? "grid" : "none");
+  noMatch.style.setProperty("display", any ? "none" : "block");
 }
 var profileBuilt = false;
 function ensureProfile() {
@@ -3619,7 +3619,7 @@ function pickKid(key, scroll) {
   var input = document.getElementById('kid-search');
   input.value = "";
   filterKids("");
-  __tunnel.setStyle(document.getElementById('profile'), "display", "block");
+  document.getElementById('profile').style.setProperty("display", "block");
   showKid(key);
   if (scroll) {
     document.getElementById('profile').scrollIntoView({
@@ -3647,11 +3647,11 @@ function renderLeaderboard() {
   if (!list) return;
   if (tabR) {
     tabR.classList.toggle('on', lbMode === 'rating');
-    __tunnel.setAttr(tabR, 'aria-selected', lbMode === 'rating' ? 'true' : 'false');
+    tabR.setAttribute('aria-selected', lbMode === 'rating' ? 'true' : 'false');
   }
   if (tabX) {
     tabX.classList.toggle('on', lbMode === 'xp');
-    __tunnel.setAttr(tabX, 'aria-selected', lbMode === 'xp' ? 'true' : 'false');
+    tabX.setAttribute('aria-selected', lbMode === 'xp' ? 'true' : 'false');
   }
   var entries = KIDS.map(function (k) {
     var d = SUMMARY[k.key];
@@ -3679,11 +3679,11 @@ function renderLeaderboard() {
   }
   var showBtn = document.getElementById('lb-show-btn');
   if (showBtn) {
-    __tunnel.setStyle(showBtn, "display", entries.length > 5 ? '' : 'none');
+    showBtn.style.setProperty("display", entries.length > 5 ? '' : 'none');
     showBtn.textContent = lbExpanded ? 'Show less' : 'Show all ' + entries.length + ' students';
-    __tunnel.setAttr(showBtn, 'aria-expanded', lbExpanded ? 'true' : 'false');
+    showBtn.setAttribute('aria-expanded', lbExpanded ? 'true' : 'false');
   }
-  __tunnel.setInnerHTML(list, shown.map(function (e, i) {
+  list.innerHTML = (shown.map(function (e, i) {
     var val, sub, unit;
     if (lbMode === 'xp') {
       val = fmt(e.xp);
@@ -3695,7 +3695,7 @@ function renderLeaderboard() {
       sub = e.level === 'No score yet' ? 'No score on the board yet' : e.level + ' level';
     }
     return '<button class="lb-row' + (i < 3 ? ' top' : '') + '" type="button" onclick="pickKid(\'' + e.key + '\', true)">' + '<span class="lb-rank" aria-hidden="true">' + (i + 1) + '</span>' + '<span class="avatar" style="background:' + e.color + '">' + e.initial + '</span>' + '<span class="lb-who"><b>' + e.name + '</b><span>' + sub + '</span></span>' + '<span class="lb-val">' + val + '<small>' + unit + '</small></span></button>';
-  }).join(''), "innerHTML");
+  }).join(''));
   if (note) {
     note.textContent = lbMode === 'xp' ? 'Ranked by total XP: puzzles solved, games played and lessons attended all add up. Tap a name to open their page.' : 'Ranked by current rating: the average of each student\'s highest puzzle rating and highest game rating. Tap a name to open their page.';
   }
@@ -3707,8 +3707,8 @@ function showKid(key) {
   })[0];
   document.getElementById('profile-title').textContent = meta.name.split(" ")[0] + "'s progress";
   var av = document.getElementById('head-avatar');
-  __tunnel.setStyle(av, "background", meta.color);
-  __tunnel.setStyle(av, "color", "#fff");
+  av.style.setProperty("background", meta.color);
+  av.style.setProperty("color", "#fff");
   av.textContent = meta.initial;
   profilePhotoSrc = KID_PHOTOS[key] || null;
   var intro = document.getElementById('profile-intro');
@@ -3732,10 +3732,10 @@ function showKid(key) {
   }
   document.getElementById('head-level').textContent = d.level === "No score yet" ? "No score yet" : d.level + " level";
   var LEVELS = [["♟", "Pawn", "0–200"], ["♟", "Pawn+", "200–400"], ["♞", "Knight", "400–600"], ["♝", "Bishop", "600–800"], ["♜", "Rook", "800–1,000"], ["♚", "King", "1,000–1,200"], ["♛", "Queen", "1,200+"]];
-  __tunnel.setInnerHTML(document.getElementById('levels-strip'), LEVELS.map(function (lv) {
+  document.getElementById('levels-strip').innerHTML = (LEVELS.map(function (lv) {
     var here = lv[1] === d.level;
     return '<div class="lvl' + (here ? ' here' : '') + '"><span class="piece" aria-hidden="true">' + lv[0] + '</span><b>' + lv[1] + '</b><span>' + lv[2] + '</span></div>';
-  }).join(''), "innerHTML");
+  }).join(''));
   document.getElementById('sum-xp').textContent = fmt(d.xp);
   var xpLevel = Math.floor(d.xp / 500) + 1;
   document.getElementById('sum-xp-sub').textContent = "XP points · Level " + xpLevel;
@@ -3766,7 +3766,7 @@ function showKid(key) {
   document.getElementById('sum-started').textContent = d.started;
   document.getElementById('sum-classes').textContent = d.stats.lessons;
   document.getElementById('sum-working').textContent = d.workingOn;
-  __tunnel.setInnerHTML(document.getElementById('traits'), d.traits.map(function (t, i) {
+  document.getElementById('traits').innerHTML = (d.traits.map(function (t, i) {
     var hist = t[2].map(function (v, hi) {
       var cls = hi === t[2].length - 1 ? 'cell latest' : 'cell';
       return '<span class="' + cls + '"><span class="d">' + TRAIT_DATES[hi] + '</span><span class="v">' + (v / 10).toFixed(1) + '</span></span>';
@@ -3776,14 +3776,14 @@ function showKid(key) {
     var start10 = (t[2][0] / 10).toFixed(1);
     var change = delta > 0 ? '<b>Up ' + delta10 + '</b> since September, was ' + start10 : delta < 0 ? '<b>Down ' + delta10 + '</b> since September, was ' + start10 : 'No change since September, was ' + start10;
     return '<div class="trait-block"><div class="trait-head"><b>' + t[0] + '</b></div>' + '<div class="bar" style="margin-top:8px"><i style="width:' + t[1] + '%"></i></div>' + '<p class="skill-change">' + change + '</p>' + '<div class="trait-history">' + hist + '</div></div>';
-  }).join(''), "innerHTML");
+  }).join(''));
   var resEl = document.getElementById('resilience-example');
   if (resEl) {
     var res = d.traits.filter(function (t) {
       return t[0] === 'Resilience';
     })[0];
     var firstName = meta.name.split(" ")[0];
-    __tunnel.setInnerHTML(resEl, '<b>What it looks like for ' + firstName + ':</b> Early in the term, losing a big piece often felt like the game was over. Now ' + firstName + ' keeps playing after a mistake, looks for a way back, and is more willing to review a lost game and play again. That bounce-back, not the win or loss, is what the score measures.', "innerHTML");
+    resEl.innerHTML = ('<b>What it looks like for ' + firstName + ':</b> Early in the term, losing a big piece often felt like the game was over. Now ' + firstName + ' keeps playing after a mistake, looks for a way back, and is more willing to review a lost game and play again. That bounce-back, not the win or loss, is what the score measures.');
   }
   var total = d.results.w + d.results.d + d.results.l;
   var goal = null;
@@ -3839,7 +3839,7 @@ function showKid(key) {
     };
   }
   document.getElementById('next-goal-text').textContent = goal.text;
-  __tunnel.setStyle(document.getElementById('next-goal-fill'), "width", Math.max(4, Math.min(100, goal.pct)) + '%');
+  document.getElementById('next-goal-fill').style.setProperty("width", Math.max(4, Math.min(100, goal.pct)) + '%');
   document.getElementById('next-goal').dataset.target = goal.kind || "levels";
   document.getElementById('best-streak').textContent = d.bests.streak + " in a row";
   document.getElementById('best-mate').textContent = "Mate in " + d.bests.mate + " moves";
@@ -3856,10 +3856,10 @@ function showKid(key) {
   var jPct = jScore === null ? 0 : jGoal ? 100 : Math.round(jNow / JOURNEY.length * 100);
   var jBar = document.getElementById('journey-bar-fill');
   if (jBar) {
-    __tunnel.setStyle(jBar, "width", jPct + '%');
+    jBar.style.setProperty("width", jPct + '%');
   }
-  __tunnel.setInnerHTML(document.getElementById('journey-where'), jScore === null ? "<b>0% completed.</b> No score recorded yet, so " + jFirst + " is shown at the start of the path." : jGoal ? "<b>100% completed.</b> " + jFirst + " has reached the goal: rating " + fmt(jScore) + ", past 1000 Elo." : "<b>" + jPct + "% completed.</b> Where " + jFirst + " is now: stage " + (jNow + 1) + " of " + JOURNEY.length + ", " + JOURNEY[jNow][1] + " · Rating " + fmt(jScore) + " on the way to 1000.", "innerHTML");
-  __tunnel.setInnerHTML(document.getElementById('journey'), JOURNEY.map(function (s, si) {
+  document.getElementById('journey-where').innerHTML = (jScore === null ? "<b>0% completed.</b> No score recorded yet, so " + jFirst + " is shown at the start of the path." : jGoal ? "<b>100% completed.</b> " + jFirst + " has reached the goal: rating " + fmt(jScore) + ", past 1000 Elo." : "<b>" + jPct + "% completed.</b> Where " + jFirst + " is now: stage " + (jNow + 1) + " of " + JOURNEY.length + ", " + JOURNEY[jNow][1] + " · Rating " + fmt(jScore) + " on the way to 1000.");
+  document.getElementById('journey').innerHTML = (JOURNEY.map(function (s, si) {
     var state, label;
     if (jScore === null) {
       state = si === 0 ? "now" : "later";
@@ -3876,20 +3876,20 @@ function showKid(key) {
     }
     var desc = state === "now" ? '<p>' + s[3] + '</p>' : '';
     return '<div class="j-stage ' + state + '"><div class="j-dot" aria-hidden="true">' + s[0] + '</div>' + '<div class="j-body"><div class="j-head"><b>' + JSHORT[si] + '</b>' + '<span class="j-status ' + state + '">' + label + '</span></div>' + desc + '</div></div>';
-  }).join(''), "innerHTML");
+  }).join(''));
   document.getElementById('next-month').textContent = d.nextMonth;
   document.getElementById('next-day').textContent = d.nextDay;
   document.getElementById('next-dow').textContent = d.nextDow;
   document.getElementById('next-title').textContent = d.nextTitle;
   document.getElementById('next-meta').textContent = d.nextMeta;
-  __tunnel.setInnerHTML(document.getElementById('next-focus'), d.nextFocus, "innerHTML");
+  document.getElementById('next-focus').innerHTML = (d.nextFocus);
   if (d.gameRatingHist && d.gameRatingHist.length) {
     var gNow = d.gameRatingHist[d.gameRatingHist.length - 1];
     var gNet = gNow - d.acctBase;
     var gNetTxt = gNet >= 0 ? "up " + gNet + " points" : "down " + Math.abs(gNet) + " points";
-    __tunnel.setInnerHTML(document.getElementById('chart-rating'), lineChart(d.gameRatingHist, d.gameRatingLabels || MONTH_DATES, "Now at " + gNow + " on the designated " + d.acctBase + " account, " + gNetTxt + " since the account started, with wins and losses along the way"), "innerHTML");
+    document.getElementById('chart-rating').innerHTML = (lineChart(d.gameRatingHist, d.gameRatingLabels || MONTH_DATES, "Now at " + gNow + " on the designated " + d.acctBase + " account, " + gNetTxt + " since the account started, with wins and losses along the way"));
   } else {
-    __tunnel.setInnerHTML(document.getElementById('chart-rating'), '<p style="font-size:15px;color:var(--muted);margin:4px 0 0">No score was recorded for this student yet, so there is no game rating graph yet. It will show here once a score is recorded.</p>', "innerHTML");
+    document.getElementById('chart-rating').innerHTML = ('<p style="font-size:15px;color:var(--muted);margin:4px 0 0">No score was recorded for this student yet, so there is no game rating graph yet. It will show here once a score is recorded.</p>');
   }
   var puzzlesCum = [];
   var puzzlesRun = 0;
@@ -3897,30 +3897,30 @@ function showKid(key) {
     puzzlesRun += v;
     puzzlesCum.push(puzzlesRun);
   });
-  __tunnel.setInnerHTML(document.getElementById('chart-puzzles'), barChart(puzzlesCum, MONTH_DATES, "#2f9e44", "", "Total puzzles solved, climbing to " + puzzlesCum[3] + " by Dec 9"), "innerHTML");
+  document.getElementById('chart-puzzles').innerHTML = (barChart(puzzlesCum, MONTH_DATES, "#2f9e44", "", "Total puzzles solved, climbing to " + puzzlesCum[3] + " by Dec 9"));
   var prGain = d.puzzleRatingHist[d.puzzleRatingHist.length - 1] - d.puzzleRatingHist[0];
-  __tunnel.setInnerHTML(document.getElementById('chart-puzzle-rating'), barChart(d.puzzleRatingHist, MONTH_DATES, "#2f9e44", "", "Highest puzzle solved, up " + prGain + " points from Sep 30 to Dec 9, now at " + d.puzzleRatingHist[d.puzzleRatingHist.length - 1]), "innerHTML");
+  document.getElementById('chart-puzzle-rating').innerHTML = (barChart(d.puzzleRatingHist, MONTH_DATES, "#2f9e44", "", "Highest puzzle solved, up " + prGain + " points from Sep 30 to Dec 9, now at " + d.puzzleRatingHist[d.puzzleRatingHist.length - 1]));
   var gamesCum = [];
   var gamesRun = 0;
   d.gamesByMonth.forEach(function (v) {
     gamesRun += v;
     gamesCum.push(gamesRun);
   });
-  __tunnel.setInnerHTML(document.getElementById('chart-games'), barChart(gamesCum, MONTH_DATES, "#2f9e44", "", "Total games played, climbing to " + gamesCum[3] + " by Dec 9"), "innerHTML");
-  __tunnel.setInnerHTML(document.getElementById('chart-practice'), barChart(d.practiceWeeks, PRACTICE_DATES, "#2f9e44", "", "Total practice minutes for weeks ending Nov 18, Nov 25, Dec 2 and Dec 9, reaching " + d.practiceWeeks[d.practiceWeeks.length - 1] + " minutes in total by Dec 9"), "innerHTML");
-  __tunnel.setInnerHTML(document.getElementById('skills'), d.skills.map(function (s) {
+  document.getElementById('chart-games').innerHTML = (barChart(gamesCum, MONTH_DATES, "#2f9e44", "", "Total games played, climbing to " + gamesCum[3] + " by Dec 9"));
+  document.getElementById('chart-practice').innerHTML = (barChart(d.practiceWeeks, PRACTICE_DATES, "#2f9e44", "", "Total practice minutes for weeks ending Nov 18, Nov 25, Dec 2 and Dec 9, reaching " + d.practiceWeeks[d.practiceWeeks.length - 1] + " minutes in total by Dec 9"));
+  document.getElementById('skills').innerHTML = (d.skills.map(function (s) {
     var delta = s[1] - s[2];
     var change = delta > 0 ? '<b>Up ' + delta + '</b> since September, was ' + s[2] + '%' : delta < 0 ? '<b>Down ' + Math.abs(delta) + '</b> since September, was ' + s[2] + '%' : 'No change since September, was ' + s[2] + '%';
     return '<div class="skill"><div class="skill-head"><b>' + s[0] + '</b><span class="skill-now">' + s[1] + '%</span></div>' + '<div class="bar"><i style="width:' + s[1] + '%"></i></div>' + '<p class="skill-change">' + change + '</p></div>';
-  }).join(''), "innerHTML");
-  __tunnel.setInnerHTML(document.getElementById('lessons'), d.lessons.map(function (l) {
+  }).join(''));
+  document.getElementById('lessons').innerHTML = (d.lessons.map(function (l) {
     return '<div class="lesson"><div class="dot">' + l.icon + '</div><div style="flex:1;min-width:200px"><b>' + l.title + '</b><p>' + l.desc + '</p></div><span class="tag">' + l.tag + '</span></div>';
-  }).join(''), "innerHTML");
+  }).join(''));
   document.getElementById('note-date').textContent = d.notes[0].date;
   document.getElementById('note-text').textContent = d.notes[0].text;
-  __tunnel.setInnerHTML(document.getElementById('notes-old'), d.notes.slice(1).map(function (n) {
+  document.getElementById('notes-old').innerHTML = (d.notes.slice(1).map(function (n) {
     return '<div class="note-old"><div class="when">Coach Hasan • ' + n.date + '</div><p>' + n.text + '</p></div>';
-  }).join(''), "innerHTML");
+  }).join(''));
   var tacticsSkill = d.skills[1][1],
     mateSkill = d.skills[2][1];
   var achGroups = [["Puzzle milestones", [200, 500, 800, 1000, 1200, 1400, 1600].map(function (t) {
@@ -3954,7 +3954,7 @@ function showKid(key) {
     done: mateSkill >= 50 && d.results.w >= 1
   }]]];
   var MONTH_FULL = ["September", "October", "November", "December"];
-  __tunnel.setInnerHTML(document.getElementById('month-badge'), '<div class="mb-ico" aria-hidden="true">★</div><div><b>' + MONTH_FULL[3] + ' badge · ' + d.puzzlesByMonth[3] + ' puzzles solved</b>' + '<span>A new badge every month, earned from puzzles solved in lessons that month.</span></div>', "innerHTML");
+  document.getElementById('month-badge').innerHTML = ('<div class="mb-ico" aria-hidden="true">★</div><div><b>' + MONTH_FULL[3] + ' badge · ' + d.puzzlesByMonth[3] + ' puzzles solved</b>' + '<span>A new badge every month, earned from puzzles solved in lessons that month.</span></div>');
   var achTotal = 0,
     achDone = 0;
   achGroups.forEach(function (g) {
@@ -3963,15 +3963,15 @@ function showKid(key) {
       if (b.done) achDone++;
     });
   });
-  __tunnel.setInnerHTML(document.getElementById('ach-count'), "<b>" + achDone + " of " + achTotal + " unlocked</b> so far", "innerHTML");
-  __tunnel.setInnerHTML(document.getElementById('badges'), achGroups.map(function (g) {
+  document.getElementById('ach-count').innerHTML = ("<b>" + achDone + " of " + achTotal + " unlocked</b> so far");
+  document.getElementById('badges').innerHTML = (achGroups.map(function (g) {
     return '<div class="ach-group">' + g[0] + '</div><div class="badges">' + g[1].map(function (b) {
       if (b.done) {
         return '<div class="badge earned"><div class="ico' + (b.num ? ' num' : '') + '">' + b.icon + '</div><b>' + b.name + '</b><span class="earned-txt"><span class="estar">★</span> Unlocked</span></div>';
       }
       return '<div class="badge locked"><div class="ico">🔒</div><b>' + b.name + '</b><span>Locked</span></div>';
     }).join('') + '</div>';
-  }).join(''), "innerHTML");
+  }).join(''));
 }
 buildKidList();
 filterKids("");
